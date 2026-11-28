@@ -50,6 +50,8 @@
   "version" site.Params.hasc.version
   "status" site.Params.hasc.status
   "url" (site.GetPage "/security/controls").Permalink
+  "license" "CC-BY-4.0"
+  "license_url" "https://creativecommons.org/licenses/by/4.0/"
   "about" (dict
     "id" "Cite a control by its id, such as HASC-CI-4. IDs are never reused. A dropped control stays in this list with withdrawn set to true, level null, and replaced_by listing the controls that cover it now."
     "level" "Each level needs everything in the levels below it."

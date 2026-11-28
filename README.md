@@ -39,3 +39,7 @@ The Publish workflow (`.github/workflows/publish.yml`) then:
 4. deploys that same build to GitHub Pages.
 
 To check a published build, download its `site-<tag>.tar` from the release and run `gh attestation verify site-<tag>.tar --repo ha-barkley/ha-barkley.github.io`.
+
+## License
+
+The text is under CC BY 4.0 and the code under MIT ([LICENSE](LICENSE)). The disclosure.yaml spec is under CC0 1.0, and Barkley's docs, the fonts and the GoatCounter script keep their own licenses. [LICENSE-content.md](LICENSE-content.md) says which folders are under which.
