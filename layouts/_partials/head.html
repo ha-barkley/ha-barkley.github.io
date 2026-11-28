@@ -1,8 +1,10 @@
 <meta charset="utf-8">
 {{- /* The site's whole policy: nothing loads from anywhere else, no inline script or style.
-     GitHub Pages can't send headers, so it's a meta tag (frame-ancestors can't be set this way). */ -}}
+     GitHub Pages can't send headers, so it's a meta tag (frame-ancestors can't be set this way).
+     The one exception: production builds may send page views to GoatCounter (connect-src). */ -}}
 {{- $csp := "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" -}}
-{{- if hugo.IsServer }}{{ $csp = printf "%s; connect-src 'self' ws://localhost:1313" $csp }}{{ end }}
+{{- if hugo.IsServer }}{{ $csp = printf "%s; connect-src 'self' ws://localhost:1313" $csp }}
+{{- else if and hugo.IsProduction site.Params.goatcounter }}{{ $csp = printf "%s; connect-src %s" $csp site.Params.goatcounter }}{{ end }}
 <meta http-equiv="Content-Security-Policy" content="{{ $csp }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
