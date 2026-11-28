@@ -3,7 +3,7 @@ title: "About the scan"
 weight: 100
 navEnd: true
 toc: true
-lede: "The Marketplace's list had 6,759 apps on 22 November 2026, 5,545 integrations and 1,214 cards. Barkley scanned 6,753 of them. Three repositories were gone, and three downloads were over 256 MB. In five more, some checks timed out on a big file."
+lede: "The Marketplace's list had 6,759 apps on November 22, 2026, 5,545 integrations and 1,214 cards. Barkley scanned 6,753 of them. Three repositories were gone, and three downloads were over 256 MB. In five more, some checks timed out on a big file."
 ---
 
 ## How it was done {#how}
@@ -16,7 +16,7 @@ I build Barkley with AI help (Claude), and the numbers on these pages come from 
 
 ## What the numbers can't show {#limits}
 
-Each chart's limits are written under it. A few apply to all of them. Only apps still in the list on 22 November are counted. A scan sees what's in the code and the public repository, not what developers do by hand or on their own machines. Any app can change the day after.
+Each chart's limits are written under it. A few apply to all of them. Only apps still in the list on November 22 are counted. A scan sees what's in the code and the public repository, not what developers do by hand or on their own machines. Any app can change the day after.
 
 ## The data {#data}
 

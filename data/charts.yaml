@@ -76,7 +76,7 @@ levels:
     - { label: "Level 1: policy, update bot and CI scanner", n: habits.security_levels.reached.level1, d: habits.security_levels.apps }
     - { label: "Level 2: and a protected main that a check can block", n: habits.security_levels.reached.level2, d: habits.security_levels.apps }
     - { label: "Level 3: and protected release tags, released by CI", n: habits.security_levels.reached.level3, d: habits.security_levels.apps }
-  shows: "Apps that meet each level's markers, the steps anyone can check from outside the project. Signed commits and pull requests became level 2 markers after the sweep and weren't checked, and only a security policy in the repository itself was counted, not an organization-wide one. Level 3 was read from GitHub on 24 November for the 46 apps at level 2."
+  shows: "Apps that meet each level's markers, the steps anyone can check from outside the project. Signed commits and pull requests became level 2 markers after the sweep and weren't checked, and only a security policy in the repository itself was counted, not an organization-wide one. Level 3 was read from GitHub on November 24 for the 46 apps at level 2."
   cant: "Habits a scan can't see, such as two-factor login, push protection or signed commits."
 
 releases:

@@ -6,7 +6,7 @@ navLabel: "1. Growth and AI tools"
 group: "Findings"
 toc: true
 summary: "4,456 apps joined the list in 2026, against 148 in 2024. 2,223 of the 2026 apps already showed signs of an AI coding tool when they joined."
-lede: "4,456 apps joined the Marketplace's list in 2026, up to 22 November, against 148 in all of 2024. Half of the 2026 apps (2,223 of 4,456) already showed signs of an AI coding tool on the day they joined. The timing lines up, but these numbers can't say whether one caused the other."
+lede: "4,456 apps joined the Marketplace's list in 2026, up to November 22, against 148 in all of 2024. Half of the 2026 apps (2,223 of 4,456) already showed signs of an AI coding tool on the day they joined. The timing lines up, but these numbers can't say whether one caused the other."
 todo:
   - title: "Where to start"
     url: "/security/#where-to-start"
@@ -23,7 +23,7 @@ An app's history has a commit co-authored or made by an AI coding tool, or a fil
 
 {{< limits shows="When apps first appeared in the list, and whether an AI coding tool had left a sign in their history by that day." cant="AI use that leaves no trace, so the magenta part is a lower bound: some tools leave nothing, and squash merges drop co-author lines. Whether AI tools caused the growth. Only apps still listed are counted, and 6,716 of the 6,753 have a join date." >}}
 
-Older apps took the tools up too. In 2026's last quarter, up to 22 November, 2,312 of the 4,663 apps with any commit (49.6%) had at least one AI-assisted commit. Two years earlier it was 2 of 1,004.
+Older apps took the tools up too. In 2026's last quarter (up to November 22), 2,312 of the 4,663 apps with any commit (49.6%) had at least one AI-assisted commit. Two years earlier it was 2 of 1,004.
 
 ## Are AI-assisted apps different? {#compare}
 
