@@ -10,7 +10,7 @@
 {{- $tbl := "" }}{{ $tbl = printf "%s" (partial "joined-table.html" $d) | safeHTML -}}
 <figure class="chart">
   <figcaption><span class="ct">Apps joining the list each year, and how many were AI-assisted when they joined</span>
-  <span class="cs">Number of apps. 2026 runs to 22 November. The list's history starts in October 2019, so 2019 includes everything older.</span></figcaption>
+  <span class="cs">Number of apps. 2026 runs to November 22. The list's history starts in October 2019, so 2019 includes everything older.</span></figcaption>
   <div class="legend"><span><i class="sw c-ai"></i>AI-assisted when it joined</span><span><i class="sw c-base"></i>No sign of AI assistance</span></div>
   <svg class="plot" viewBox="0 0 640 284" role="img" aria-labelledby="{{ $id }}-t">
     <title id="{{ $id }}-t">Apps joining the Marketplace's list each year, 2019 to 2026, split by AI assistance. The table below has the numbers.</title>
@@ -42,4 +42,4 @@
     {{ $tbl }}
   </details>
 </figure>
-<template class="md-only"><p><strong>Apps joining the list each year, and how many were AI-assisted when they joined.</strong> Number of apps. 2026 runs to 22 November. The list's history starts in October 2019, so 2019 includes everything older.</p>{{ $tbl }}</template>
+<template class="md-only"><p><strong>Apps joining the list each year, and how many were AI-assisted when they joined.</strong> Number of apps. 2026 runs to November 22. The list's history starts in October 2019, so 2019 includes everything older.</p>{{ $tbl }}</template>
