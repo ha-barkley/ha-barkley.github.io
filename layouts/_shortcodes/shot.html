@@ -1,0 +1,11 @@
+{{- /* A docs screenshot in light and dark, imported from Barkley's docs by tools/import_docs.py. */ -}}
+{{- $name := .Get "name" -}}
+{{- $l := resources.Get (printf "images/docs/%s-light.png" $name) -}}
+{{- $d := resources.Get (printf "images/docs/%s-dark.png" $name) -}}
+{{- $lw := $l.Resize "1600x webp q85" }}{{ $dw := $d.Resize "1600x webp q85" -}}
+<figure class="shot">
+  <a class="zoom" data-set="docs" href="{{ $lw.RelPermalink }}" data-dark="{{ $dw.RelPermalink }}">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="{{ $dw.RelPermalink }}"><img src="{{ $lw.RelPermalink }}" width="{{ $lw.Width }}" height="{{ $lw.Height }}" alt="{{ .Get "alt" | htmlUnescape }}" loading="lazy"></picture>
+  </a>
+  {{- with .Get "caption" }}<figcaption>{{ . | htmlUnescape }}</figcaption>{{ end }}
+</figure>

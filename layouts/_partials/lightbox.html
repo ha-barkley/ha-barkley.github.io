@@ -1,0 +1,11 @@
+{{- /* One dialog per page for full-size screenshots. lightbox.js fills it; without JavaScript the
+     thumbnails are plain links to the full image. */ -}}
+<dialog class="lightbox" aria-label="Screenshot">
+  <div class="lb-bar">
+    <span class="lb-count" aria-live="polite"></span>
+    <span class="lb-nav"><button type="button" class="lb-prev">← Previous</button><button type="button" class="lb-next">Next →</button></span>
+    <button type="button" class="lb-close" autofocus>Close</button>
+  </div>
+  <img class="lb-img" alt="">
+  <p class="lb-cap"></p>
+</dialog>

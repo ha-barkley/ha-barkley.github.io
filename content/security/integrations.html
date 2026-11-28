@@ -1,0 +1,53 @@
+---
+title: "Integrations"
+weight: 20
+navLabel: "Integrations"
+group: "Controls"
+eyebrow: "Controls · INT"
+family: "INT"
+url: "/security/controls/integrations/"
+lede: "A custom integration runs inside Home Assistant's own Python process and can reach every device, token and file in the config folder. Home Assistant has helpers for logins, storage and web requests, and using them is safer than writing your own."
+---
+<div class="seen"><b>From the 2026 sweep</b>235 integrations add at least one page that opens without logging in to Home Assistant. 69 install a Python package version with a known vulnerability. The <a href="/marketplace/2026/malware-and-ways-in/">Marketplace report</a> has more on this.</div>
+  <p>These steps apply only if you publish an integration.</p>
+  <h2>Controls</h2>
+  <ol class="steps">
+    <li data-id="int-1"><input type="checkbox" aria-label="Done" data-step="int-1" id="int-1"><div><p><a class="cid" href="/security/controls/integrations/#int-1">INT-1</a><span class="lvl">Level 1</span><strong>Never fetch code at run time.</strong> Don't run <code>pip install</code> from inside the integration, and don't download a script and run it. List packages in <code>manifest.json</code> with exact versions, and Home Assistant installs them.</p>
+      <div class="code"><div class="file">manifest.json (part)<button type="button">Copy</button></div><pre>"requirements": ["examplelib==2.4.1"]</pre></div></div></li>
+    <li data-id="int-2"><input type="checkbox" aria-label="Done" data-step="int-2" id="int-2"><div><p><a class="cid" href="/security/controls/integrations/#int-2">INT-2</a><span class="lvl">Level 1</span><strong>Keep the login on every page you add.</strong> <code>HomeAssistantView</code> requires a login unless you turn it off. Only turn it off when the situation calls for it and none of these safer options fits:</p>
+      <ul class="plain">
+        <li>For calls from a device or a cloud service, use a webhook. It uses an id nobody can guess and can be limited to the local network.</li>
+        <li>For a link to something that can't log in, like a speaker playing a sound or an image in a notification, use a signed path from <code>async_sign_path</code>. The page keeps its login check, and the link expires.</li>
+        <li>For signing in to a cloud account, use Home Assistant's OAuth2 config flow helper (<code>config_entry_oauth2_flow</code>), which provides the redirect page for you.</li>
+        <li>For your card's or panel's JavaScript, use <code>hass.http.async_register_static_paths</code>. These files load without a login by design, so put code in them and keep data out.</li>
+      </ul>
+      <div class="pair">
+        <div class="code"><div class="file"><span><span class="tag ok">Do</span> webhook for inbound calls</span><button type="button">Copy</button></div><pre>from homeassistant.components import webhook
+
+webhook.async_register(
+    hass, DOMAIN, "Example device",
+    entry.data[CONF_WEBHOOK_ID], handle_webhook,
+    local_only=True,
+)</pre></div>
+        <div class="code"><div class="file"><span><span class="tag no">Don't</span> a page with the login turned off for no reason</span><button type="button">Copy</button></div><pre>class StatusView(HomeAssistantView):
+    url = "/api/example/status"
+    name = "api:example:status"
+    requires_auth = False   # anyone on the network</pre></div>
+      </div>
+      <p>If you do turn the login off, return nothing sensitive from that page, and check any token or signature yourself in the handler. Create a webhook id in the config flow with <code>webhook.async_generate_id()</code>.</p></div></li>
+    <li data-id="int-3"><input type="checkbox" aria-label="Done" data-step="int-3" id="int-3"><div><p><a class="cid" href="/security/controls/integrations/#int-3">INT-3</a><span class="lvl">Level 1</span><strong>Save settings and state with the storage helper, and never with pickle.</strong> The helper writes JSON safely, versions it, and keeps it where backups find it. Loading a pickle file runs any code inside it, so anything that can write that file can run code in Home Assistant.</p>
+      <p>For other kinds of data: large or binary files (images, firmware, models) go in plain files in your own folder, many records you query go in SQLite, and history belongs in entities, which the recorder already keeps.</p>
+      <div class="code"><div class="file">__init__.py<button type="button">Copy</button></div><pre>from homeassistant.helpers.storage import Store
+
+store = Store(hass, 1, f"{DOMAIN}.cache")
+data = await store.async_load() or {}
+await store.async_save(data)</pre></div></div></li>
+    <li data-id="int-4"><input type="checkbox" aria-label="Done" data-step="int-4" id="int-4"><div><p><a class="cid" href="/security/controls/integrations/#int-4">INT-4</a><span class="lvl">Level 1</span><strong>Use Home Assistant's shared web session</strong> with certificate checks on. Only offer "don't verify SSL" for local devices with self-signed certificates, and default it to off.</p>
+      <div class="code"><div class="file">coordinator.py<button type="button">Copy</button></div><pre>from homeassistant.helpers.aiohttp_client import async_get_clientsession
+
+session = async_get_clientsession(hass)</pre></div></div></li>
+    <li data-id="int-5"><input type="checkbox" aria-label="Done" data-step="int-5" id="int-5"><div><p><a class="cid" href="/security/controls/integrations/#int-5">INT-5</a><span class="lvl">Level 1</span><strong>Avoid the calls that turn data into code:</strong> <code>pickle.load</code>, <code>eval</code>, <code>exec</code>, <code>yaml.load</code> without a safe loader, and <code>subprocess</code> with <code>shell=True</code>.</p></div></li>
+    <li data-id="int-6"><input type="checkbox" aria-label="Done" data-step="int-6" id="int-6"><div><p><a class="cid" href="/security/controls/integrations/#int-6">INT-6</a><span class="lvl">Level 1</span><strong>Send each credential only to its own service.</strong> A Supervisor token goes to the Supervisor, a user's cloud token goes to that cloud, and nothing goes to your own server unless the README says so.</p></div></li>
+  </ol>
+  <div class="check"><h3>Check it worked</h3><p>With Home Assistant running, open each page your integration adds in a private browser window. Every one should ask you to log in, or answer 401, except the ones you opened on purpose for a reason above.</p></div>
+  <p class="barkley">Barkley flags pages that skip the login, credentials sent somewhere other than their owner, code downloaded and run, pickle of stored data, and libraries with known vulnerabilities.</p>

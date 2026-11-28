@@ -1,0 +1,665 @@
+{
+ "_source": "Exported by tools/export_stats.py from the 2026-11-22 sweep's marketplace_stats.json. Aggregates only.",
+ "activity_by_last_push": {
+  "12-24m": {
+   "apps": 263,
+   "deps_bot_%": 6.8,
+   "login_free_page_%": 1.5,
+   "median_stars": 11,
+   "remote_code_%": 3.8,
+   "scanner_%": 5.3,
+   "vuln_%": 7.2
+  },
+  "6-12m": {
+   "apps": 473,
+   "deps_bot_%": 9.1,
+   "login_free_page_%": 1.7,
+   "median_stars": 6,
+   "remote_code_%": 2.5,
+   "scanner_%": 5.7,
+   "vuln_%": 2.5
+  },
+  "<6m": {
+   "apps": 5728,
+   "deps_bot_%": 26.7,
+   "login_free_page_%": 3.8,
+   "median_stars": 3.0,
+   "remote_code_%": 0.6,
+   "scanner_%": 15.0,
+   "vuln_%": 1.4
+  },
+  ">24m": {
+   "apps": 289,
+   "deps_bot_%": 3.1,
+   "login_free_page_%": 1.4,
+   "median_stars": 19,
+   "remote_code_%": 4.8,
+   "scanner_%": 2.4,
+   "vuln_%": 5.2
+  }
+ },
+ "activity_counts": {
+  "12-24m": {
+   "apps": 263,
+   "deps_bot": 18,
+   "scanner": 14,
+   "vuln": 19
+  },
+  "6-12m": {
+   "apps": 473,
+   "deps_bot": 43,
+   "scanner": 27,
+   "vuln": 12
+  },
+  "<6m": {
+   "apps": 5728,
+   "deps_bot": 1532,
+   "scanner": 861,
+   "vuln": 82
+  },
+  ">24m": {
+   "apps": 289,
+   "deps_bot": 9,
+   "scanner": 7,
+   "vuln": 15
+  }
+ },
+ "ai_assisted": {
+  "adoption": {
+   "_note": "A lower bound: squash merges and rewritten history hide co-author lines, and some tools leave no line or file. 2026Q4 runs to 2026-11-22. AI-active counts only commits with a co-author line or an agent account; a marker file alone dates first use but marks no commits.",
+   "active_by_quarter": {
+    "2021Q3": 448,
+    "2021Q4": 546,
+    "2022Q1": 576,
+    "2022Q2": 670,
+    "2022Q3": 558,
+    "2022Q4": 612,
+    "2023Q1": 763,
+    "2023Q2": 756,
+    "2023Q3": 700,
+    "2023Q4": 754,
+    "2024Q1": 891,
+    "2024Q2": 841,
+    "2024Q3": 858,
+    "2024Q4": 1004,
+    "2025Q1": 1118,
+    "2025Q2": 1156,
+    "2025Q3": 1221,
+    "2025Q4": 1540,
+    "2026Q1": 2137,
+    "2026Q2": 2624,
+    "2026Q3": 3636,
+    "2026Q4": 4663
+   },
+   "ai_active_by_quarter": {
+    "2021Q3": 0,
+    "2021Q4": 0,
+    "2022Q1": 0,
+    "2022Q2": 0,
+    "2022Q3": 0,
+    "2022Q4": 0,
+    "2023Q1": 0,
+    "2023Q2": 0,
+    "2023Q3": 0,
+    "2023Q4": 0,
+    "2024Q1": 0,
+    "2024Q2": 0,
+    "2024Q3": 1,
+    "2024Q4": 2,
+    "2025Q1": 5,
+    "2025Q2": 23,
+    "2025Q3": 87,
+    "2025Q4": 178,
+    "2026Q1": 439,
+    "2026Q2": 799,
+    "2026Q3": 1409,
+    "2026Q4": 2312
+   },
+   "ai_commits_by_quarter": {
+    "2021Q3": 0,
+    "2021Q4": 0,
+    "2022Q1": 0,
+    "2022Q2": 0,
+    "2022Q3": 0,
+    "2022Q4": 0,
+    "2023Q1": 0,
+    "2023Q2": 0,
+    "2023Q3": 0,
+    "2023Q4": 0,
+    "2024Q1": 0,
+    "2024Q2": 0,
+    "2024Q3": 2,
+    "2024Q4": 2,
+    "2025Q1": 10,
+    "2025Q2": 390,
+    "2025Q3": 1951,
+    "2025Q4": 3300,
+    "2026Q1": 11748,
+    "2026Q2": 19116,
+    "2026Q3": 36778,
+    "2026Q4": 61782
+   },
+   "all_commits_by_quarter": {
+    "2021Q3": 6981,
+    "2021Q4": 9155,
+    "2022Q1": 12540,
+    "2022Q2": 11300,
+    "2022Q3": 9566,
+    "2022Q4": 11948,
+    "2023Q1": 14674,
+    "2023Q2": 12889,
+    "2023Q3": 12446,
+    "2023Q4": 15595,
+    "2024Q1": 17357,
+    "2024Q2": 14271,
+    "2024Q3": 17154,
+    "2024Q4": 23272,
+    "2025Q1": 26009,
+    "2025Q2": 28167,
+    "2025Q3": 32460,
+    "2025Q4": 47040,
+    "2026Q1": 80558,
+    "2026Q2": 96991,
+    "2026Q3": 153457,
+    "2026Q4": 180614
+   },
+   "cumulative_by_quarter": {
+    "2021Q3": 0,
+    "2021Q4": 0,
+    "2022Q1": 0,
+    "2022Q2": 0,
+    "2022Q3": 0,
+    "2022Q4": 0,
+    "2023Q1": 0,
+    "2023Q2": 0,
+    "2023Q3": 0,
+    "2023Q4": 0,
+    "2024Q1": 0,
+    "2024Q2": 0,
+    "2024Q3": 1,
+    "2024Q4": 4,
+    "2025Q1": 12,
+    "2025Q2": 43,
+    "2025Q3": 155,
+    "2025Q4": 344,
+    "2026Q1": 770,
+    "2026Q2": 1348,
+    "2026Q3": 2235,
+    "2026Q4": 3483
+   },
+   "definition": "the first AI marker in an app's full default-branch history, by author date: the earliest commit with an AI co-author line or by an AI agent account, or the earliest commit that added an AI marker file (the same patterns as ai_assisted); commits by Dependabot, Renovate, github-actions or pre-commit-ci (as author or committer) are left out everywhere: not markers, and not in all_commits_by_quarter or active_by_quarter either; merge commits aren't counted; other bots' commits (for example image optimisers or translation bots) are counted as ordinary commits",
+   "first_ai_by_quarter": {
+    "2021Q3": 0,
+    "2021Q4": 0,
+    "2022Q1": 0,
+    "2022Q2": 0,
+    "2022Q3": 0,
+    "2022Q4": 0,
+    "2023Q1": 0,
+    "2023Q2": 0,
+    "2023Q3": 0,
+    "2023Q4": 0,
+    "2024Q1": 0,
+    "2024Q2": 0,
+    "2024Q3": 1,
+    "2024Q4": 3,
+    "2025Q1": 8,
+    "2025Q2": 31,
+    "2025Q3": 112,
+    "2025Q4": 189,
+    "2026Q1": 426,
+    "2026Q2": 578,
+    "2026Q3": 887,
+    "2026Q4": 1248
+   },
+   "first_signal_kind": {
+    "bot": 117,
+    "file": 694,
+    "trailer": 2672
+   },
+   "popular": {
+    "_note": "Groups ranked by GitHub stars, lifetime GitHub release downloads (2,060 apps have a count) and Home Assistant opt-in analytics installs (integrations only, fetched 2026-11-22; a domain two Marketplace apps share is left out). AI marker and commits as in ai_assisted.adoption, so update-bot commits aren't counted. The AI share is per app over its 2026 commits, among apps with at least one AI-marked commit in 2026; a group's added-up share is skewed by a few busy apps (see largest_app_share), so the per-app median is the measure to show.",
+    "all_apps": {
+     "active_2026": 6087,
+     "ai_commit_in_2026": 3106,
+     "ai_commit_in_2026_%_of_active": 51.0,
+     "ai_commits_2026": 129424,
+     "ai_commits_2026_%": 25.3,
+     "ai_marker_ever": 3483,
+     "ai_marker_ever_%": 51.6,
+     "apps": 6753,
+     "commits_2026": 511620,
+     "largest_app_share_of_group_ai_commits_2026_%": 2.5,
+     "median_ai_share_2026_of_apps_with_ai_commits_%": 44.9,
+     "median_commits_2026_of_apps_with_ai_commits": 40.0,
+     "p25_ai_share_2026_%": 11.1,
+     "p75_ai_share_2026_%": 88.5
+    },
+    "all_cards": {
+     "active_2026": 1008,
+     "ai_commit_in_2026": 444,
+     "ai_commit_in_2026_%_of_active": 44.0,
+     "ai_commits_2026": 15787,
+     "ai_commits_2026_%": 24.4,
+     "ai_marker_ever": 491,
+     "ai_marker_ever_%": 40.5,
+     "apps": 1212,
+     "commits_2026": 64688,
+     "largest_app_share_of_group_ai_commits_2026_%": 9.0,
+     "median_ai_share_2026_of_apps_with_ai_commits_%": 50.0,
+     "median_commits_2026_of_apps_with_ai_commits": 32.0,
+     "p25_ai_share_2026_%": 11.1,
+     "p75_ai_share_2026_%": 94.2
+    },
+    "all_integrations": {
+     "active_2026": 5079,
+     "ai_commit_in_2026": 2662,
+     "ai_commit_in_2026_%_of_active": 52.4,
+     "ai_commits_2026": 113637,
+     "ai_commits_2026_%": 25.4,
+     "ai_marker_ever": 2992,
+     "ai_marker_ever_%": 54.0,
+     "apps": 5541,
+     "commits_2026": 446932,
+     "largest_app_share_of_group_ai_commits_2026_%": 2.9,
+     "median_ai_share_2026_of_apps_with_ai_commits_%": 44.2,
+     "median_commits_2026_of_apps_with_ai_commits": 41.0,
+     "p25_ai_share_2026_%": 11.1,
+     "p75_ai_share_2026_%": 86.9
+    },
+    "apps_with_downloads": 2060,
+    "integrations_with_installs": 4785,
+    "top_10%_by_stars": {
+     "active_2026": 560,
+     "ai_commit_in_2026": 347,
+     "ai_commit_in_2026_%_of_active": 62.0,
+     "ai_commits_2026": 27736,
+     "ai_commits_2026_%": 24.7,
+     "ai_marker_ever": 388,
+     "ai_marker_ever_%": 57.5,
+     "apps": 675,
+     "commits_2026": 112310,
+     "largest_app_share_of_group_ai_commits_2026_%": 11.7,
+     "median_ai_share_2026_of_apps_with_ai_commits_%": 11.9,
+     "median_commits_2026_of_apps_with_ai_commits": 92,
+     "p25_ai_share_2026_%": 4.0,
+     "p75_ai_share_2026_%": 34.8
+    },
+    "top_10%_size": 675,
+    "top_100_by_lifetime_downloads": {
+     "active_2026": 72,
+     "ai_commit_in_2026": 49,
+     "ai_commit_in_2026_%_of_active": 68.1,
+     "ai_commits_2026": 2533,
+     "ai_commits_2026_%": 19.9,
+     "ai_marker_ever": 53,
+     "ai_marker_ever_%": 53.0,
+     "apps": 100,
+     "commits_2026": 12738,
+     "largest_app_share_of_group_ai_commits_2026_%": 55.8,
+     "median_ai_share_2026_of_apps_with_ai_commits_%": 10.0,
+     "median_commits_2026_of_apps_with_ai_commits": 71,
+     "p25_ai_share_2026_%": 4.2,
+     "p75_ai_share_2026_%": 28.0
+    },
+    "top_100_by_stars": {
+     "active_2026": 90,
+     "ai_commit_in_2026": 66,
+     "ai_commit_in_2026_%_of_active": 73.3,
+     "ai_commits_2026": 5927,
+     "ai_commits_2026_%": 24.2,
+     "ai_marker_ever": 69,
+     "ai_marker_ever_%": 69.0,
+     "apps": 100,
+     "commits_2026": 24460,
+     "largest_app_share_of_group_ai_commits_2026_%": 23.8,
+     "median_ai_share_2026_of_apps_with_ai_commits_%": 10.0,
+     "median_commits_2026_of_apps_with_ai_commits": 103.5,
+     "p25_ai_share_2026_%": 3.6,
+     "p75_ai_share_2026_%": 25.4
+    },
+    "top_100_integrations_by_installs": {
+     "active_2026": 95,
+     "ai_commit_in_2026": 77,
+     "ai_commit_in_2026_%_of_active": 81.1,
+     "ai_commits_2026": 4414,
+     "ai_commits_2026_%": 17.7,
+     "ai_marker_ever": 79,
+     "ai_marker_ever_%": 79.0,
+     "apps": 100,
+     "commits_2026": 24923,
+     "largest_app_share_of_group_ai_commits_2026_%": 26.3,
+     "median_ai_share_2026_of_apps_with_ai_commits_%": 10.0,
+     "median_commits_2026_of_apps_with_ai_commits": 116,
+     "p25_ai_share_2026_%": 2.8,
+     "p75_ai_share_2026_%": 22.2
+    }
+   },
+   "reconciliation": {
+    "apps_failed": 0,
+    "apps_listed": 6753,
+    "apps_not_yet_read": 0,
+    "apps_read": 6753,
+    "dates_after_the_run": 0,
+    "failed_by_reason": {},
+    "first_marker_in_2021_06": 0,
+    "found_only_in_full_history": 263,
+    "in_the_series": 3483,
+    "marked_in_full_history": 3483,
+    "marked_old_rule": 3227,
+    "old_rule_confirmed_in_history": 3220,
+    "old_rule_not_found_in_history": 7,
+    "old_rule_not_read": 0,
+    "suspect_early_dates": 0
+   }
+  },
+  "like_with_like_counts": {
+   "2025": {
+    "ai": {
+     "apps": 504,
+     "deps_bot": 187,
+     "page": 25,
+     "remote": 6,
+     "scanner": 126,
+     "vuln": 13
+    },
+    "not": {
+     "apps": 517,
+     "deps_bot": 94,
+     "page": 15,
+     "remote": 9,
+     "scanner": 32,
+     "vuln": 11
+    }
+   },
+   "2026": {
+    "ai": {
+     "apps": 2143,
+     "deps_bot": 552,
+     "page": 85,
+     "remote": 9,
+     "scanner": 285,
+     "vuln": 12
+    },
+    "not": {
+     "apps": 1818,
+     "deps_bot": 301,
+     "page": 67,
+     "remote": 18,
+     "scanner": 148,
+     "vuln": 18
+    }
+   }
+  }
+ },
+ "build_tools": {
+  "cards": 1212,
+  "cards_by_last_push": {
+   "12-24m": {
+    "%": 24.5,
+    "cards": 53,
+    "with_build_tool_vuln": 13
+   },
+   "6-12m": {
+    "%": 14.8,
+    "cards": 108,
+    "with_build_tool_vuln": 16
+   },
+   "<6m": {
+    "%": 3.8,
+    "cards": 930,
+    "with_build_tool_vuln": 35
+   },
+   ">24m": {
+    "%": 24.8,
+    "cards": 121,
+    "with_build_tool_vuln": 30
+   }
+  },
+  "cards_with_build_tool_vuln": 94,
+  "cards_with_build_tool_vuln_pct": 7.8,
+  "cards_with_only_build_tool_vulns": 63,
+  "integrations_with_build_tool_vuln": 0
+ },
+ "exposure": {
+  "cards_remote_code_pinned": 44,
+  "cards_remote_code_version_at_runtime": 30,
+  "cards_with_known_library_bugs": 59,
+  "integrations_login_free_pages": 235,
+  "integrations_with_known_library_bugs": 69
+ },
+ "growth": {
+  "joined_by_year_ai": {
+   "2019": {
+    "ai_sign_on_or_before_joining": 0,
+    "apps": 140
+   },
+   "2020": {
+    "ai_sign_on_or_before_joining": 0,
+    "apps": 286
+   },
+   "2021": {
+    "ai_sign_on_or_before_joining": 0,
+    "apps": 202
+   },
+   "2022": {
+    "ai_sign_on_or_before_joining": 0,
+    "apps": 237
+   },
+   "2023": {
+    "ai_sign_on_or_before_joining": 0,
+    "apps": 218
+   },
+   "2024": {
+    "ai_sign_on_or_before_joining": 0,
+    "apps": 148
+   },
+   "2025": {
+    "ai_sign_on_or_before_joining": 100,
+    "apps": 1029
+   },
+   "2026": {
+    "ai_sign_on_or_before_joining": 2223,
+    "apps": 4456
+   }
+  },
+  "repos_created_by_year": {
+   "2016": 1,
+   "2017": 4,
+   "2018": 65,
+   "2019": 199,
+   "2020": 291,
+   "2021": 233,
+   "2022": 254,
+   "2023": 323,
+   "2024": 401,
+   "2025": 1021,
+   "2026": 3961
+  }
+ },
+ "habits": {
+  "apps_with_a_library_behind": 824,
+  "counts": {
+   "apps": 6753,
+   "dependabot_or_renovate": 1602,
+   "security_policy": 641,
+   "security_scanner_in_ci": 909,
+   "security_scanner_in_ci_%": 13.5,
+   "signature_states": {
+    "developer": 288,
+    "github": 2637,
+    "unsigned": 3705,
+    "unverified": 123
+   }
+  },
+  "issues": {
+   "counts": {
+    "archived": 1,
+    "closed_only_none_open": 1209,
+    "issues_off": 14,
+    "judged": 4846,
+    "listed": 6753,
+    "no_issues_ever": 1025,
+    "not_found": 1,
+    "open_closed_none_in_a_year": 375,
+    "open_closed_within_a_year": 1931,
+    "open_none_closed": 306,
+    "too_new": 1891
+   }
+  },
+  "security_gating": {
+   "blocks_on_results": 86,
+   "blocks_on_results_%": 9.5,
+   "main_protected": 537,
+   "main_protected_%": 59.1
+  },
+  "security_levels": {
+   "apps": 6753,
+   "blocking_check_without_level1": 40,
+   "blocking_check_without_level1_missing": {
+    "ci_scanner": 1,
+    "policy": 38,
+    "update_bot": 9
+   },
+   "level1_parts": {
+    "ci_scanner": 761,
+    "policy": 641,
+    "update_bot": 1602
+   },
+   "level1_parts_present": {
+    "0": 4717,
+    "1": 1290,
+    "2": 524,
+    "3": 222
+   },
+   "level2_parts_among_level1": {
+    "apps": 222,
+    "blocking_check": 46,
+    "main_protected": 187
+   },
+   "level3_parts_among_level2": {
+    "apps": 46,
+    "has_release": 46,
+    "immutable_release": 9,
+    "release_files": 30,
+    "release_files_from_ci": 45,
+    "tag_on_main": 46,
+    "tag_ruleset": 12,
+    "tags_protected": 15
+   },
+   "reached": {
+    "level1": 222,
+    "level2": 46,
+    "level3": 14
+   }
+  },
+  "security_policy_pct": 10
+ },
+ "libraries": {
+  "packages_total": 1827,
+  "packages_used_by_one_app": 1416
+ },
+ "owners": {
+  "5plus_single_publisher_%": 52.6,
+  "accounts": 4424,
+  "accounts_5plus": 137,
+  "apps_5plus": 1192,
+  "max_apps": 89,
+  "organization_accounts": 307,
+  "orgs_among_5plus": 17,
+  "reach": {
+   "concentration_counts": {
+    "top_10": 541535,
+    "top_100": 1241393,
+    "top_50": 1040891
+   },
+   "installs_total": 1772632,
+   "wide_reach_accounts": 31,
+   "wide_reach_bar_installs": 10000,
+   "wide_reach_with_1_app": 16
+  },
+  "with_one_app": 3398
+ },
+ "release_integrity_and_ownership": {
+  "new_maintainer_release": 17,
+  "no_releases": 85,
+  "release_adds_code_not_in_repo": 9,
+  "release_differs_from_source": 84,
+  "tag_off_default_branch": 85,
+  "transferred": 53
+ },
+ "run": {
+  "cards": 1214,
+  "date": "2026-11-22",
+  "failed": {
+   "download_over_256MB": 3,
+   "repository_gone": 3
+  },
+  "incomplete_rule_timeouts": 5,
+  "integrations": 5545,
+  "listed": 6759,
+  "scanned": 6753
+ },
+ "secrets": {
+  "apps_scanned": 6743,
+  "apps_with_any_gitleaks_hit": 907,
+  "apps_with_strong_format_key_in_shipped_code": 53,
+  "kinds": {
+   "demo/dev/library default token": 3,
+   "developer's public web key": 1,
+   "expired link with key id only": 2,
+   "expired vendor token still sent": 1,
+   "false positive or placeholder": 5,
+   "real personal token": 2,
+   "shared local server TLS key": 2,
+   "unused sample key in bundled code": 1,
+   "vendor Firebase/Google client key copied from the vendor's app": 26,
+   "vendor OAuth client id and secret": 4,
+   "vendor app client certificate and key, same for every user": 11
+  },
+  "private_reporting_enabled_of_58": 13,
+  "reviewed": 58
+ },
+ "threats": {
+  "flagged": 92,
+  "flagged_pct": 1.4,
+  "malicious_after_review": 0,
+  "what_the_code_did": [
+   [
+    "Card sends login token off-box",
+    27,
+    "token went to Home Assistant's own address in 26; to a server the user typed in 1"
+   ],
+   [
+    "Sensitive data leaves the machine",
+    36,
+    "mostly the Supervisor key to the Supervisor, own settings, links counted as destinations; 1 token to a voice assistant (its purpose)"
+   ],
+   [
+    "Hidden or encoded code",
+    14,
+    "images, keys, lookup tables; a rot13 joke; one installer's packed payload; one scrambled card that reaches nothing"
+   ],
+   [
+    "Code downloaded and run",
+    9,
+    "8 the same map library's optional plugin loader; 1 rule mistake"
+   ],
+   [
+    "Saved data unpacked with pickle",
+    4,
+    "each unpacks data it saved itself"
+   ],
+   [
+    "Lookalike package name",
+    3,
+    "each is the device's own library"
+   ],
+   [
+    "Known-malicious package",
+    2,
+    "npm's empty stand-in; an old build tool that never ships"
+   ]
+  ]
+ }
+}

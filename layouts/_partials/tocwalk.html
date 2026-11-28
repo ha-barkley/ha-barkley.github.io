@@ -1,0 +1,1 @@
+{{- range . }}{{ if eq .Level 2 }}<a class="sub" href="#{{ .ID }}">{{ .Title | safeHTML }}</a>{{ end }}{{ partial "tocwalk.html" .Headings }}{{ end -}}

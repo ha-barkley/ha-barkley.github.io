@@ -1,0 +1,59 @@
+---
+title: "Your GitHub account"
+weight: 10
+navLabel: "Your GitHub account"
+group: "Controls"
+eyebrow: "Controls · ACC"
+family: "ACC"
+url: "/security/controls/account/"
+lede: "Whoever controls your GitHub account controls what every user of your app installs next. Nothing in the repository can protect against a stolen login."
+---
+<div class="seen"><b>From the 2026 sweep</b>Of the 137 accounts that publish five or more apps, 72 (52.6%) have only ever had one account publish releases. If that one login is stolen, there's no second maintainer to notice or step in. The <a href="/marketplace/2026/accounts-and-reach/">Marketplace report</a> has more on this.</div>
+  <h2>Controls</h2>
+  <ol class="steps">
+    <li data-id="acc-1"><input type="checkbox" aria-label="Done" data-step="acc-1" id="acc-1"><div><p><a class="cid" href="/security/controls/account/#acc-1">ACC-1</a><span class="lvl">Level 1</span><strong>Turn on two-factor login with a passkey or a security key.</strong></p>
+      <p class="why"><b>Why</b> A common way to take over an account is a page that looks like a real login. A password and an authenticator code work on any site you type them into, and a lookalike can pass them straight on to the real one. A passkey or security key only works on the site it was made for. In 2025, phishing like this was used to publish malware from maintainers' accounts on both PyPI and npm (<a href="/security/attacks/#phishing">how it happened</a>).</p>
+      <p>Settings → Password and authentication. An authenticator app is fine as a second method. Avoid SMS. Store the recovery codes somewhere offline.</p></div></li>
+    <li data-id="acc-2"><input type="checkbox" aria-label="Done" data-step="acc-2" id="acc-2"><div><p><a class="cid" href="/security/controls/account/#acc-2">ACC-2</a><span class="lvl">Level 1</span><strong>Replace classic personal access tokens with fine-grained ones.</strong></p>
+      <p class="why"><b>Why</b> A token works for anyone who has a copy, with no password or 2FA, and copies end up in CI secrets, <code>.env</code> files and old laptops. A classic token can act on every repository you can reach and never expires. A fine-grained one only reaches the repository and permissions you gave it, until its expiry date. The Shai-Hulud worm collected tokens like these from developers' machines and CI in 2025 (<a href="/security/attacks/#shai-hulud">how it happened</a>).</p>
+      <p>Settings → Developer settings → Personal access tokens. Give each token one repository, only the permissions it needs, and an expiry date. Delete tokens you no longer use.</p></div></li>
+    <li data-id="acc-3"><input type="checkbox" aria-label="Done" data-step="acc-3" id="acc-3"><div><p><a class="cid" href="/security/controls/account/#acc-3">ACC-3</a><span class="lvl">Level 1</span><strong>Review what can act for you.</strong></p>
+      <p class="why"><b>Why</b> Every OAuth app, GitHub App, SSH key and signed-in session can act for you without your password, and each is another way into your account. Some were probably added years ago for something you no longer use. After the Shai-Hulud worm, CISA's advice included removing the GitHub Apps and OAuth apps you don't need (<a href="/security/attacks/#shai-hulud">how it happened</a>).</p>
+      <p>Settings → Applications (OAuth apps and GitHub Apps), SSH keys, and Sessions. Remove anything you don't recognize or no longer use.</p></div></li>
+    <li data-id="acc-4"><input type="checkbox" aria-label="Done" data-step="acc-4" id="acc-4"><div><p><a class="cid" href="/security/controls/account/#acc-4">ACC-4</a><span class="lvl">Level 2</span><a class="vis" href="/security/#levels">Level marker</a><strong>Sign your commits.</strong></p>
+      <p class="why"><b>Why</b> Git lets anyone put any name and email on a commit. A signature can't be made without your key, so signed commits let people tell your work from a commit pushed with a stolen token or written to look like yours. In 2021, two malicious commits were pushed to PHP's source code in the names of two of its core developers (<a href="https://news-web.php.net/php.internals/113838">PHP's announcement</a>).</p>
+      <p>An SSH key is the simplest way. You can use the one you already push with.</p>
+      <ol>
+        <li>If you don't have an SSH key, run <code>ssh-keygen -t ed25519</code>. It saves the public half as <code>~/.ssh/id_ed25519.pub</code>.</li>
+        <li>Tell Git to sign every commit and tag with it.
+          <div class="code"><div class="file">Terminal<button type="button">Copy</button></div><pre>git config --global gpg.format ssh
+git config --global user.signingkey ~/.ssh/id_ed25519.pub
+git config --global commit.gpgsign true
+git config --global tag.gpgsign true</pre></div>
+          Change the path if your key has a different name.</li>
+        <li>Give GitHub the public key, so it can check your signatures. Until you do, your signed commits show "Unverified". In Settings → SSH and GPG keys, choose New SSH key, set Key type to <em>Signing Key</em>, and paste the line that <code>cat ~/.ssh/id_ed25519.pub</code> prints. Only share the file ending in <code>.pub</code>. The one without <code>.pub</code> is your private key. From a terminal, the GitHub CLI can do it instead:
+          <div class="code"><div class="file">Terminal<button type="button">Copy</button></div><pre>gh auth refresh -h github.com -s admin:ssh_signing_key
+gh ssh-key add ~/.ssh/id_ed25519.pub --type signing --title "My laptop"</pre></div>
+          A key you already added for pushing has to be added again as a signing key.</li>
+      </ol>
+      <p>Where the private key is kept decides what someone gets if they copy your files or run code on your machine:</p>
+      <table class="stack">
+        <thead><tr><th>Where the key is</th><th>Someone copies your files</th><th>Malware runs as you</th><th>Day to day</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Where the key is">A file with no passphrase</td><td data-label="Someone copies your files">They have your key</td><td data-label="Malware runs as you">Can sign</td><td data-label="Day to day">Nothing to type</td></tr>
+          <tr><td data-label="Where the key is">A file with a passphrase, loaded into the SSH agent</td><td data-label="Someone copies your files">Useless without the passphrase</td><td data-label="Malware runs as you">Can sign while the key is loaded</td><td data-label="Day to day">Unlock once per login. macOS can keep the passphrase in Keychain.</td></tr>
+          <tr><td data-label="Where the key is">A password manager's SSH agent</td><td data-label="Someone copies your files">There's no key file</td><td data-label="Malware runs as you">Asks before each app uses the key</td><td data-label="Day to day">Approve each app</td></tr>
+          <tr><td data-label="Where the key is">A security key (<code>ssh-keygen -t ed25519-sk</code>)</td><td data-label="Someone copies your files">The key never leaves the hardware</td><td data-label="Malware runs as you">Needs a touch for every signature</td><td data-label="Day to day">A touch for every commit, so a rebase of 20 commits is 20 touches</td></tr>
+        </tbody>
+      </table>
+      <p>With a password manager, its own instructions give the value for <code>user.signingkey</code>. GPG keys work too, with GitHub's GPG instructions.</p>
+      <p>In a codespace you don't need a key of your own. Turn on Settings → Codespaces → GPG verification for the repositories you trust, and GitHub signs the commits you make there. Commits you make on GitHub's website are signed by GitHub already.</p></div></li>
+    <li data-id="acc-5"><input type="checkbox" aria-label="Done" data-step="acc-5" id="acc-5"><div><p><a class="cid" href="/security/controls/account/#acc-5">ACC-5</a><span class="lvl">Level 2</span><strong>Then turn on vigilant mode.</strong></p>
+      <p class="why"><b>Why</b> Signing only helps if an unsigned commit in your name stands out. Without vigilant mode, GitHub shows an unsigned commit with no label, like most commits. With it on, an unsigned commit in your name shows "Unverified".</p>
+      <p>On the same page, tick "Flag unsigned commits as unverified". Any commit with your name that you didn't sign then shows "Unverified", including one pushed with a stolen token. Wait until a commit you push shows "Verified", or your own commits show "Unverified" too.</p></div></li>
+    <li data-id="acc-6"><input type="checkbox" aria-label="Done" data-step="acc-6" id="acc-6"><div><p><a class="cid" href="/security/controls/account/#acc-6">ACC-6</a><span class="lvl">Level 2</span><strong>Give the project a second maintainer, or at least a plan.</strong></p>
+      <p class="why"><b>Why</b> When one person can publish, nobody notices an odd release from that account, and nobody can step in if that person loses access or moves on. If its maintainer leaves without a plan, a project can pass to whoever asks for it. In 2018, someone posing as a maintainer took over the event-stream package on npm and added code that stole from bitcoin wallets (<a href="/security/attacks/#event-stream">how it happened</a>).</p>
+      <p>A free GitHub organization lets several people share a project and can require two-factor login for all of them. <a href="/security/controls/organizations/">Organizations</a> covers when it's worth it. If you're on your own, write down in the README who can take over.</p></div></li>
+  </ol>
+  <div class="check"><h3>Check it worked</h3><p>Settings → Password and authentication lists a passkey or security key. Settings → Developer settings shows no classic tokens. Your recent commits show "Verified".</p></div>
+  <p class="barkley">Barkley shows who has published an app's releases and flags a release from a new publisher. It can't see how an account is protected.</p>

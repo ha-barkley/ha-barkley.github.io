@@ -1,0 +1,8 @@
+{{- $root := partial "bookroot.html" . -}}
+{{- if .Params.finding -}}
+<div class="crumb">{{ $root.Params.sideTitle }} › finding {{ .Params.finding }} of {{ len (where $root.RegularPages "Params.finding" "!=" nil) }}</div>
+{{- else if .Params.eyebrow -}}
+<div class="crumb">{{ .Params.eyebrow }}</div>
+{{- else if ne . $root -}}
+<div class="crumb">{{ $root.Params.sideTitle | default $root.Title }}{{ with .Params.group }} › {{ . }}{{ end }}</div>
+{{- end -}}

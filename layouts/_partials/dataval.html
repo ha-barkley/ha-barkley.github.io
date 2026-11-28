@@ -1,0 +1,11 @@
+{{- /* The value at a dotted path in a data map, such as "owners.reach.installs_total" or
+     "threats.what_the_code_did.1.1" (numbers index into lists). Fails the build if the path
+     doesn't exist, so a chart can't show a number that isn't in the data. */ -}}
+{{- $v := .data -}}
+{{- range split .path "." -}}
+  {{- $k := . -}}
+  {{- if reflect.IsSlice $v }}{{ $k = int . }}{{ if ge $k (len $v) }}{{ errorf "data path %q: index %d out of range" $.path $k }}{{ end -}}
+  {{- else if not (isset $v $k) }}{{ errorf "data path %q not found (at %q)" $.path $k }}{{ end -}}
+  {{- $v = index $v $k -}}
+{{- end -}}
+{{- return $v -}}

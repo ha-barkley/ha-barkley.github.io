@@ -1,0 +1,3 @@
+{{- /* Walk-through text written in Markdown, inline, with straight quotes like the guides' own text.
+  Hugo's typographer curls them, as characters or as entities such as &rsquo;. */ -}}
+{{- . | markdownify | replaceRE `[“”]|&[lr]dquo;` "&#34;" | replaceRE `[‘’]|&[lr]squo;` "'" | safeHTML -}}

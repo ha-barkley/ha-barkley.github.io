@@ -1,0 +1,14 @@
+{{- /* The target level bar, pinned at the top of every Security page. guides.js shows it (without
+  JavaScript there's nothing to remember the choice, so it stays hidden), keeps the choice in this
+  browser, and sets data-target on <html>: the CSS hides controls above it in the walk-throughs
+  and the checklist, and dims them on the control pages. */ -}}
+<div class="target unset" id="target" hidden>
+  <span class="t-label" id="t-label">Target level</span>
+  <div class="seg" role="radiogroup" aria-labelledby="t-label">
+    {{- range seq 3 }}<input type="radio" name="target" id="t-{{ . }}" value="{{ . }}"><label for="t-{{ . }}"><span class="t-lv">Level </span>{{ . }}</label>{{ end }}
+  </div>
+  <span class="t-note">None chosen yet, so every level is shown.</span>
+  <span class="t-answers" hidden></span>
+</div>
+{{- /* Where ticks go, under the bar rather than in it, so the pinned bar stays small on a phone. */}}
+<p class="t-saved" hidden>Your ticks and choices are saved in this browser only.<button type="button" class="t-clear" hidden>Clear my ticks</button></p>

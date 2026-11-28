@@ -1,0 +1,32 @@
+{{- /* The checklist as Markdown, in pieces that checklist.html puts beside each level, stage and
+  row, so "Copy as Markdown" copies what the page shows. "full", for index.md, has every row. */ -}}
+{{- $p := . -}}
+{{- $steps := (partialCached "hasc/controls.html" "all").byId -}}
+{{- $kn := dict "integration" "integrations" "card" "cards" "app" "apps" -}}
+{{- $head := partial "md/head.html" $p -}}
+{{- $parts := slice $head -}}
+{{- $levels := slice -}}
+{{- range $l := hugo.Data.path.levels }}
+  {{- $lmd := partial "md/convert.html" (printf "<h2>Level %d · %s</h2><p>%s</p>" $l.level $l.title $l.goal) }}
+  {{- $parts = $parts | append $lmd }}
+  {{- $stages := slice }}
+  {{- range $l.stages }}
+    {{- $h := printf "<h3>%s</h3>" .title }}
+    {{- if .org }}{{ $h = printf "%s<p><em>Only for projects in a GitHub organization</em></p>" $h }}{{ end }}
+    {{- $smd := partial "md/convert.html" $h }}
+    {{- $parts = $parts | append $smd }}
+    {{- $rows := slice }}
+    {{- range .steps }}{{ $s := index $steps . }}
+      {{- $meta := slice $s.lvl }}{{ with $s.vis }}{{ $meta = $meta | append . }}{{ end }}
+      {{- with $s.kinds }}{{ $k := slice }}{{ range . }}{{ $k = $k | append (index $kn .) }}{{ end }}{{ $meta = $meta | append (printf "Applies to %s" (delimit $k ", " " and ")) }}{{ end }}
+      {{- $t := $s.title | replaceRE `[.:,]$` "" }}
+      {{- $r := partial "md/convert.html" (printf `<p><a href="%s#%s">%s</a>: %s. <em>%s</em></p>` $s.url . $s.cid $t (delimit $meta " · ")) }}
+      {{- $r = printf "- [ ] %s" $r }}
+      {{- $rows = $rows | append (dict "id" . "md" $r) }}
+    {{- end }}
+    {{- $parts = $parts | append (delimit (apply $rows "index" "." "md") "\n") }}
+    {{- $stages = $stages | append (dict "md" $smd "rows" $rows) }}
+  {{- end }}
+  {{- $levels = $levels | append (dict "md" $lmd "stages" $stages) }}
+{{- end -}}
+{{- return dict "head" $head "levels" $levels "full" (printf "%s\n" (delimit $parts "\n\n")) -}}

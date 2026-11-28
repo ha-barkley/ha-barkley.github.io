@@ -1,0 +1,125 @@
+# Runbooks: what to do when something has already happened, one per answer. See new-org.yaml for the
+# format. Most steps here are actions rather than controls; each cites GitHub's docs where it
+# depends on how GitHub behaves.
+label: "What happened"
+questions:
+  - id: what
+    legend: "What happened?"
+    options:
+      - { value: report, label: "Someone reported a vulnerability", default: true }
+      - { value: account, label: "Someone got into my GitHub account" }
+      - { value: secret, label: "A token or key leaked" }
+      - { value: release, label: "A bad release went out" }
+phases:
+  - title: "Look at the report"
+    when: "what:report"
+    intro: "Keep it private until the fix is out, so nobody can use it against your users in the meantime."
+    steps:
+      - id: j-rb-accept
+        level: 1
+        title: "Accept the report as a draft advisory."
+        body: "A report sent through private vulnerability reporting is on your repository's Security and quality tab, under Advisories. You can ask the reporter questions there, reject it, or choose **Accept and open as draft**, which keeps it private ([GitHub's docs](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/managing-privately-reported-security-vulnerabilities)). If the report came another way, such as an email, start a draft advisory yourself on the same page and copy the details in."
+      - control: pol-4
+        note: "Publishing the advisory deletes its private fork, so merge the fix first ([GitHub's docs](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/publishing-a-repository-security-advisory))."
+
+  - title: "Afterwards"
+    when: "what:report"
+    intro: "If the report didn't come through GitHub, set these up so the next one does."
+    steps:
+      - control: pol-1
+      - control: pol-2
+      - control: repo-2
+
+  - title: "Lock them out"
+    when: "what:account"
+    intro: "Do these first, from a device you trust. If you can't sign in, or someone changed your email or two-factor settings, contact GitHub Support ([GitHub's docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/preventing-unauthorized-access))."
+    steps:
+      - id: j-rb-password
+        level: 1
+        title: "Change your password and check your email addresses."
+        body: "Settings → Password and authentication, then Settings → Emails. Remove any address you didn't add."
+      - control: acc-1
+        note: "A lookalike login page can pass on an authenticator app's code as well as your password. Add a passkey or a security key, and generate new recovery codes on the same page."
+      - control: acc-3
+        note: "Sign out every session you don't recognize, and remove every SSH key and app you didn't add. A new password doesn't stop any of them."
+      - control: acc-2
+        note: "Delete every token you don't recognize and every token that was on the affected machine, then create new ones."
+
+  - title: "Find out what was done"
+    when: "what:account"
+    intro: "Check what was changed while they had access."
+    steps:
+      - id: j-rb-log
+        level: 1
+        title: "Read your security log."
+        body: "Settings → Security log lists what was done with your account in the last 90 days. Look for new tokens, keys, apps and email addresses, and for changes to repositories ([GitHub's docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log)). In an organization, an owner can also read its audit log, which goes back 180 days ([GitHub's docs](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization))."
+      - id: j-rb-repos
+        level: 1
+        title: "Check every repository you can write to."
+        body: "Look at recent commits on every branch, and at collaborators, deploy keys, webhooks and workflows. If a release or a tag changed, also pick *A bad release went out* above."
+      - id: j-rb-rotate
+        level: 1
+        title: "Replace the repositories' secrets."
+        body: "Anyone who can push a workflow can use a repository's Actions secrets, so treat them as leaked. Get a new credential from wherever each one came from, such as PyPI or npm, update the secret, then revoke the old one."
+
+  - title: "Afterwards"
+    when: "what:account"
+    intro: "With signed commits, a commit pushed with a stolen token shows \"Unverified\". With no stored secrets, CI has nothing to take."
+    steps:
+      - control: acc-4
+      - control: acc-5
+      - control: sec-4
+
+  - title: "Revoke it"
+    when: "what:secret"
+    intro: "Revoke it before anything else. Cleaning it out of the code or the history can wait."
+    steps:
+      - control: sec-5
+      - id: j-rb-used
+        level: 1
+        title: "Check what it was used for."
+        body: "For a GitHub token, your security log shows what was done with it ([GitHub's docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log)). For a PyPI or npm token, look at the package's release history for versions you didn't publish. For another service's key, check that service's logs. If a release changed, also pick *A bad release went out* above."
+      - id: j-rb-how
+        level: 1
+        title: "Find out how it got out."
+        body: "It might have been a commit, a workflow log or a lost laptop. Fix that too, or the new key can leak the same way."
+
+  - title: "Afterwards"
+    when: "what:secret"
+    intro: "These keep the next key out of the repository, and leave fewer keys to leak."
+    steps:
+      - control: repo-3
+      - control: ci-3
+      - control: acc-2
+      - control: sec-4
+
+  - title: "Take it down"
+    when: "what:release"
+    intro: "If someone else published it, lock them out first. Pick *Someone got into my GitHub account* or *A token or key leaked* above, then come back."
+    steps:
+      - id: j-rb-which
+        level: 1
+        title: "Work out which versions are bad."
+        body: "Compare each recent release's files and tag with main. A tag on a commit that isn't on main, or a file your workflow didn't build, is suspect. If your releases are attested, `gh attestation verify` fails for a file your workflow didn't build ([Releases](/security/controls/releases/))."
+      - id: j-rb-remove
+        level: 1
+        title: "Delete the bad releases."
+        body: "Delete each one, and its tag, on the repository's Releases page. An immutable release can be deleted too, but its tag name can't be used again ([GitHub's docs](https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/immutable-releases)). For an app, also delete the image version on the package's page ([GitHub's docs](https://docs.github.com/en/packages/learn-github-packages/deleting-and-restoring-a-package)). If you published to PyPI or npm, remove it there as well."
+      - id: j-rb-fixed
+        level: 1
+        title: "Release a fixed version with a higher number."
+        body: "A higher version than the bad one moves everyone past it on their next update. Build it from main with your release workflow."
+      - id: j-rb-tell
+        level: 1
+        title: "Tell your users."
+        body: "Publish a security advisory that lists the bad versions and the fixed one ([Security policy](/security/controls/security-policy/#pol-4)), and pin an issue that says the same. If the bad version could have taken something from users, such as passwords or tokens, say what, so they can change it."
+
+  - title: "Afterwards"
+    when: "what:release"
+    intro: "These tie each release to a workflow run on main, so a release made any other way is easy to spot."
+    steps:
+      - control: rel-1
+      - control: br-4
+      - control: rel-3
+      - control: sec-4
+next: "When it's over, the [checklist](/security/checklist/) shows what else is missing."

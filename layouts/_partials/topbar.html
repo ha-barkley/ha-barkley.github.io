@@ -1,0 +1,14 @@
+{{- $logo := (resources.Get "images/logo.png").Resize "72x72 png" -}}
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="{{ "/" | relURL }}"><img src="{{ $logo.RelPermalink }}" alt="" width="36" height="36">Barkley</a>
+    <nav aria-label="Site" class="site-nav">
+      {{- $page := . }}
+      {{- range site.Menus.main }}
+      {{- $on := or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) (and .Page (or (eq $page .Page) ($page.IsDescendant .Page))) }}
+      <a href="{{ .URL }}"{{ if $on }} aria-current="page"{{ end }}{{ if .Params.mono }} class="mono"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    <a class="ext" href="{{ site.Params.repo }}">GitHub<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg></a>
+  </div>
+</header>

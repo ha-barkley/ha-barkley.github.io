@@ -1,0 +1,32 @@
+{{- /* All controls, by family, from the family pages (partials/hasc/controls.html). */ -}}
+{{- $all := partialCached "hasc/controls.html" "all" -}}
+{{- $names := dict "integration" "Integrations" "card" "Cards" "app" "Apps" -}}
+{{- $total := 0 }}{{ $gone := 0 -}}
+{{- range $fam := $all.families }}{{ $f := $fam.page }}
+<h2 id="{{ lower $f.Params.family }}"><span class="fam">{{ $f.Params.family }}</span> {{ $f.Title }}</h2>
+<table class="stack catalog">
+  <thead><tr><th>ID</th><th>Control</th><th>Level</th><th>Applies to</th><th>Anyone can check</th></tr></thead>
+  <tbody>
+  {{- range $fam.ids }}{{ $c := index $all.byId . }}{{ if $c.withdrawn }}{{ $gone = add $gone 1 }}{{ else }}{{ $total = add $total 1 }}{{ end }}
+    {{- if $c.withdrawn }}
+    <tr class="withdrawn">
+      <td data-label="ID"><a class="cid" href="{{ $f.RelPermalink }}#{{ $c.id }}">{{ $c.cid }}</a></td>
+      <td data-label="Control">{{ $c.title | replaceRE `[.:,]$` "" | safeHTML }}. Withdrawn, covered by {{ range $i, $r := $c.replacedBy }}{{ if $i }} and {{ end }}{{ (index $all.byId $r).cid }}{{ end }}</td>
+      <td data-label="Level">Withdrawn</td>
+      <td data-label="Applies to"></td>
+      <td data-label="Anyone can check"></td>
+    </tr>
+    {{- else }}
+    <tr data-level="{{ $c.level }}">
+      <td data-label="ID"><a class="cid" href="{{ $f.RelPermalink }}#{{ $c.id }}">{{ $c.cid }}</a></td>
+      <td data-label="Control">{{ $c.title | replaceRE `[.:,]$` "" | safeHTML }}</td>
+      <td data-label="Level">{{ $c.lvl | replaceRE `^Level ` "" }}</td>
+      <td data-label="Applies to">{{ with $c.kinds }}{{ range $i, $n := . }}{{ if $i }}, {{ end }}{{ index $names $n }}{{ end }}{{ else }}All{{ end }}</td>
+      <td data-label="Anyone can check">{{ if $c.vis }}Yes{{ else }}No{{ end }}</td>
+    </tr>
+    {{- end }}
+  {{- end }}
+  </tbody>
+</table>
+{{- end }}
+<p class="catalog-total">{{ $total }} controls in {{ len $all.families }} families{{ with $gone }}, plus {{ . }} withdrawn{{ end }}.</p>

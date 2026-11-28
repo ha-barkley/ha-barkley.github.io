@@ -1,0 +1,6 @@
+{{ define "main" }}{{ partial "book.html" . }}{{ if eq .Section "docs" }}{{ partial "lightbox.html" . }}{{ end }}{{ end }}
+{{ define "scripts" }}
+{{- partial "script.html" "js/md.js" }}
+{{- if eq .Section "security" }}{{ partial "script.html" "js/guides.js" }}{{ end }}
+{{- if eq .Section "docs" }}{{ partial "script.html" "js/lightbox.js" }}{{ end }}
+{{ end }}

@@ -1,0 +1,17 @@
+# Keep the pinned action SHAs and the Hugo image current. The 7-day cooldown waits out a bad
+# release before it reaches this site; security updates aren't delayed. The Hugo image is named
+# in tools/hugo/Dockerfile, which exists only so Dependabot can read it.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+  - package-ecosystem: docker
+    directory: /tools/hugo
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

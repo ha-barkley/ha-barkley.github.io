@@ -1,0 +1,28 @@
+{{- $cur := . -}}
+{{- $root := partial "bookroot.html" . -}}
+<nav class="side" aria-label="{{ $root.Params.sideTitle | default $root.Title }}">
+  <div class="side-title">{{ $root.Params.sideTitle | default $root.Title }}</div>
+  {{- $group := "" }}
+  {{- $endStarted := false }}
+  {{- $boxed := false }}
+  {{- range partial "bookpages.html" $root }}
+    {{- if and .Params.navEnd (not $endStarted) }}{{ $endStarted = true }}<div class="side-gap"></div>{{ end }}
+    {{- $g := .Params.group | default "" }}
+    {{- /* Pages that set navFeature (Get started and the walk-throughs) share one panel, each group
+      under its own heading; the controls below it are reference. */}}
+    {{- if and $boxed (not .Params.navFeature) }}</div>{{ $boxed = false }}{{ end }}
+    {{- if and .Params.navFeature (not $boxed) }}<div class="side-feature">{{ $boxed = true }}{{ end }}
+    {{- if and (ne $g $group) (not .Params.navEnd) }}
+      {{- $group = $g }}
+      {{- with $g }}<div class="side-group">{{ . }}</div>{{ end }}
+    {{- end }}
+    {{- $on := eq . $cur }}
+    {{- if .Params.navFeature }}
+    <a class="feat" href="{{ .RelPermalink }}"{{ if $on }} aria-current="page"{{ end }}>{{ .Params.navLabel | default .Title }}{{ with .Params.navHint }}<small>{{ . }}</small>{{ end }}</a>
+    {{- else }}
+    <a href="{{ .RelPermalink }}"{{ if $on }} aria-current="page"{{ end }}>{{ .Params.navLabel | default .Title }}</a>
+    {{- end }}
+    {{- if and $on .Params.toc }}{{ partial "tocwalk.html" .Fragments.Headings }}{{ end }}
+  {{- end }}
+  {{- if $boxed }}</div>{{ end }}
+</nav>

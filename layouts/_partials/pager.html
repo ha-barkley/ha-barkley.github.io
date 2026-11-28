@@ -1,0 +1,9 @@
+{{- $cur := . -}}
+{{- $seq := partial "bookpages.html" (partial "bookroot.html" .) -}}
+{{- $i := -1 }}{{ range $k, $p := $seq }}{{ if eq $p $cur }}{{ $i = $k }}{{ end }}{{ end -}}
+{{- if ge $i 0 }}
+<nav class="pager" aria-label="Previous and next">
+  {{- if gt $i 0 }}{{ with index $seq (sub $i 1) }}<a rel="prev" href="{{ .RelPermalink }}">← {{ .Params.navLabel | default .Title }}</a>{{ end }}{{ else }}<span></span>{{ end }}
+  {{- if lt $i (sub (len $seq) 1) }}{{ with index $seq (add $i 1) }}<a rel="next" href="{{ .RelPermalink }}">{{ .Params.navLabel | default .Title }} →</a>{{ end }}{{ end }}
+</nav>
+{{- end }}

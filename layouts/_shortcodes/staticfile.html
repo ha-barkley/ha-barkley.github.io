@@ -1,0 +1,4 @@
+{{- /* Show a file from static/ exactly as the site publishes it, in a code block with a download link. */ -}}
+{{- $path := .Get "path" -}}
+{{- $text := readFile (printf "static/%s" $path) -}}
+<div class="code"><div class="file"><span>{{ path.Base $path }}</span><a href="/{{ $path }}" download>Download</a></div><pre><code>{{ $text }}</code></pre></div>

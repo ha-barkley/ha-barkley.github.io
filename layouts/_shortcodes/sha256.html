@@ -1,0 +1,2 @@
+{{- /* The SHA-256 of a file in static/, computed from the published bytes at build time. */ -}}
+<code class="hash">{{ readFile (printf "static/%s" (.Get "path")) | sha256 }}</code>

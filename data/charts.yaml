@@ -1,0 +1,157 @@
+# Bar charts for the Marketplace report. Numbers are paths into data/marketplace2026.json.
+# Each chart's limits sit with it here, so they always appear right under the chart.
+
+concentration:
+  title: "Share of all integration installs, by the accounts that publish the apps"
+  sub: "Accounts ranked by installs. Out of 1,772,632 installs counted by Home Assistant's opt-in analytics."
+  mode: pct
+  scale: 100
+  rows:
+    - { label: "The 10 most-installed accounts", n: owners.reach.concentration_counts.top_10, d: owners.reach.installs_total, hl: true }
+    - { label: "The 50 most-installed accounts", n: owners.reach.concentration_counts.top_50, d: owners.reach.installs_total }
+    - { label: "The 100 most-installed accounts", n: owners.reach.concentration_counts.top_100, d: owners.reach.installs_total }
+  shows: "How integration installs are spread across the 4,424 accounts that publish apps."
+  cant: "Installs on Home Assistant installations that don't share analytics, so the real numbers are higher, though the shares still compare. Cards have no install counts, so an account that mostly publishes cards looks smaller here than it is."
+
+flagged:
+  title: "What the code behind each flag does"
+  sub: "Number of the 92 flagged apps. Some apps are in two rows."
+  mode: count
+  scale: 40
+  rows:
+    - { label: "Sensitive data leaves the machine", n: threats.what_the_code_did.1.1, note: "Mostly the Supervisor's key going to the Supervisor, the app's own settings, and links counted as destinations. One sent a token to a voice assistant, which is its job." }
+    - { label: "A card sends the login token elsewhere", n: threats.what_the_code_did.0.1, note: "26 sent it to Home Assistant's own address, and 1 to a server the user typed in." }
+    - { label: "Hidden or encoded code", n: threats.what_the_code_did.2.1, note: "Images, keys and lookup tables, a rot13 joke, one installer's packed payload, and one scrambled card that reaches nothing." }
+    - { label: "Code downloaded and run", n: threats.what_the_code_did.3.1, note: "8 are the same map library's optional plugin loader, and 1 was a mistake in Barkley's rule." }
+    - { label: "Saved data unpacked with pickle", n: threats.what_the_code_did.4.1, note: "Each unpacks data it saved itself." }
+    - { label: "A lookalike package name", n: threats.what_the_code_did.5.1, note: "Each is the device maker's own library." }
+    - { label: "A known-malicious package", n: threats.what_the_code_did.6.1, note: "npm's empty stand-in, and an old build tool that never ships." }
+  shows: "What the code behind each flag does. An AI (Claude) read the code of all 92 apps, and I spot-checked its verdicts."
+  cant: "Malware that Barkley's rules don't catch, since it would never be flagged. An update can also bring new code at any time."
+
+waysin:
+  title: "Login-free pages, code from other sites and vulnerable libraries, by kind of app"
+  sub: "Each bar is a share of its own kind of app: 1,214 cards or 5,545 integrations."
+  mode: pct
+  scale: 10
+  rows:
+    - { label: "Cards that load code from another site, version picked while the card runs", n: exposure.cards_remote_code_version_at_runtime, d: run.cards }
+    - { label: "Cards that load one fixed version of code from another site", n: exposure.cards_remote_code_pinned, d: run.cards }
+    - { label: "Integrations that add a page that opens without a login", n: exposure.integrations_login_free_pages, d: run.integrations }
+    - { label: "Cards with a library version that has a known vulnerability", n: exposure.cards_with_known_library_bugs, d: run.cards }
+    - { label: "Integrations with a library version that has a known vulnerability", n: exposure.integrations_with_known_library_bugs, d: run.integrations }
+  shows: "What's in the code: what loads from other sites, what answers without a login, and which library versions have a known vulnerability. Build tools are left out here."
+  cant: "Whether anyone uses them, whether a login-free page checks its own token in every case, whether an app reaches the vulnerable part of a library, or whether a library a card lists ends up in the file your browser loads."
+
+level1:
+  title: "Apps with each level-1 habit, and with all three"
+  sub: "Share of all 6,753 apps."
+  mode: pct
+  scale: 30
+  rows:
+    - { label: "A security policy", n: habits.security_levels.level1_parts.policy, d: habits.security_levels.apps }
+    - { label: "Dependabot or Renovate", n: habits.security_levels.level1_parts.update_bot, d: habits.security_levels.apps }
+    - { label: "A security scanner in CI", n: habits.security_levels.level1_parts.ci_scanner, d: habits.security_levels.apps }
+    - { label: "All three", n: habits.security_levels.reached.level1, d: habits.security_levels.apps, hl: true }
+  shows: "Habits anyone can see from outside the project. A scanner counts only when a CI workflow runs it; pre-commit hooks alone don't count, since they can be skipped."
+  cant: "Habits a scan can't see, such as two-factor login or push protection, or whether anyone acts on what a scanner finds."
+
+gating:
+  title: "The main branch of apps that run a security check"
+  sub: "Share of the 909 apps that run one. Branch rules were read from GitHub after the scan."
+  mode: pct
+  scale: 100
+  rows:
+    - { label: "Main is protected", n: habits.security_gating.main_protected, d: habits.counts.security_scanner_in_ci }
+    - { label: "Main requires a check that fails on what it finds", n: habits.security_gating.blocks_on_results, d: habits.counts.security_scanner_in_ci, hl: true }
+  shows: "Whether main is protected, and whether a security check has to pass before code reaches it."
+  cant: "Rules GitHub doesn't show the public. Older-style branch protection shows only its required checks, so some protection may be missed. Release tags have rules of their own, counted under level 3."
+
+levels:
+  title: "Apps at each level"
+  sub: "Number of apps. Each level needs everything in the one below."
+  mode: count
+  scale: 250
+  rows:
+    - { label: "Level 1: policy, update bot and CI scanner", n: habits.security_levels.reached.level1, d: habits.security_levels.apps }
+    - { label: "Level 2: and a protected main that a check can block", n: habits.security_levels.reached.level2, d: habits.security_levels.apps }
+    - { label: "Level 3: and protected release tags, released by CI", n: habits.security_levels.reached.level3, d: habits.security_levels.apps }
+  shows: "Apps that meet each level's markers, the steps anyone can check from outside the project. Signed commits and pull requests became level 2 markers after the sweep and weren't checked, and only a security policy in the repository itself was counted, not an organization-wide one. Level 3 was read from GitHub on 24 November for the 46 apps at level 2."
+  cant: "Habits a scan can't see, such as two-factor login, push protection or signed commits."
+
+releases:
+  title: "Releases that don't line up with the repository"
+  sub: "Number of apps, out of 6,753."
+  mode: count
+  scale: 100
+  rows:
+    - { label: "The release tag's commit isn't on the main branch", n: release_integrity_and_ownership.tag_off_default_branch }
+    - { label: "The release's code differs from the repository at its tag", n: release_integrity_and_ownership.release_differs_from_source }
+    - { label: "The release adds code the repository doesn't have", n: release_integrity_and_ownership.release_adds_code_not_in_repo }
+  shows: "Releases whose code differs from the repository at their tag, and tags whose commit isn't on main."
+  cant: "Why they differ. A build step that bundles files is the usual reason, and the repository alone can't confirm it."
+
+signing:
+  title: "How the scanned version's commit is signed"
+  sub: "Share of all 6,753 apps."
+  mode: pct
+  scale: 60
+  rows:
+    - { label: "Signed by GitHub (made on github.com)", n: habits.counts.signature_states.github, d: habits.security_levels.apps }
+    - { label: "Signed with the developer's own key", n: habits.counts.signature_states.developer, d: habits.security_levels.apps }
+    - { label: "A signature GitHub can't verify", n: habits.counts.signature_states.unverified, d: habits.security_levels.apps }
+    - { label: "Not signed", n: habits.counts.signature_states.unsigned, d: habits.security_levels.apps, hl: true }
+  shows: "How the commit behind the version the Marketplace installs is signed."
+  cant: "Who held the key. Not signed is common and says nothing bad on its own."
+
+keyfunnel:
+  title: "Apps with a possible key, from any match to a key in shipped code"
+  sub: "Number of apps."
+  mode: count
+  scale: 6743
+  rows:
+    - { label: "Scanned with Gitleaks", n: secrets.apps_scanned }
+    - { label: "Something that looks like a key, anywhere in the repository", n: secrets.apps_with_any_gitleaks_hit }
+    - { label: "A key in the code the app ships", n: secrets.reviewed, hl: true }
+  shows: "Gitleaks 8.30.1 with its default rules and values redacted. The last row is 53 keys in a known format plus 5 generic-looking keys in a file named for credentials or settings."
+  cant: "Whether a key still works. None was tried against any service."
+
+keykinds:
+  title: "What the 58 keys turned out to be"
+  sub: "Sorted by what the code around each match does, with AI's help and without the key itself."
+  mode: count
+  scale: 45
+  rows:
+    - { label: "A vendor's client key or certificate, the same for every user", n: ["secrets.kinds.vendor Firebase/Google client key copied from the vendor's app", "secrets.kinds.vendor app client certificate and key, same for every user", "secrets.kinds.vendor OAuth client id and secret"], hl: true }
+    - { label: "A false positive or a placeholder", n: "secrets.kinds.false positive or placeholder" }
+    - { label: "A demo, development or library default", n: "secrets.kinds.demo/dev/library default token" }
+    - { label: "Expired, or only a key's id", n: ["secrets.kinds.expired link with key id only", "secrets.kinds.expired vendor token still sent"] }
+    - { label: "A shared key for a local server's encryption", n: "secrets.kinds.shared local server TLS key" }
+    - { label: "What looks like a developer's own working token", n: "secrets.kinds.real personal token" }
+    - { label: "A public key, or a sample key nothing uses", n: ["secrets.kinds.developer's public web key", "secrets.kinds.unused sample key in bundled code"] }
+  shows: "What kind of key each match is, judged from the code around it."
+  cant: "Whether a key still works, or what it could reach. Nothing here says where a key is."
+
+quietvuln:
+  title: "Apps with a library version that has a known vulnerability, by last change"
+  sub: "Share of the apps in each group."
+  mode: pct
+  scale: 10
+  rows:
+    - { label: "Changed in the last 6 months", n: "activity_counts.<6m.vuln", d: "activity_counts.<6m.apps" }
+    - { label: "6 to 12 months ago", n: "activity_counts.6-12m.vuln", d: "activity_counts.6-12m.apps" }
+    - { label: "1 to 2 years ago", n: "activity_counts.12-24m.vuln", d: "activity_counts.12-24m.apps", hl: true }
+    - { label: "Over 2 years ago", n: "activity_counts.>24m.vuln", d: "activity_counts.>24m.apps", hl: true }
+
+quietscanner:
+  title: "Apps that run a security scanner, by last change"
+  sub: "Share of the apps in each group."
+  mode: pct
+  scale: 20
+  rows:
+    - { label: "Changed in the last 6 months", n: "activity_counts.<6m.scanner", d: "activity_counts.<6m.apps" }
+    - { label: "6 to 12 months ago", n: "activity_counts.6-12m.scanner", d: "activity_counts.6-12m.apps" }
+    - { label: "1 to 2 years ago", n: "activity_counts.12-24m.scanner", d: "activity_counts.12-24m.apps" }
+    - { label: "Over 2 years ago", n: "activity_counts.>24m.scanner", d: "activity_counts.>24m.apps", hl: true }
+  shows: "When each app's repository last changed, and what the scan found in it. The same groups as the chart above."
+  cant: "Why an app went quiet. Some are simply finished. Whether an app reaches the vulnerable part of a library."

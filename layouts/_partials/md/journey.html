@@ -1,0 +1,47 @@
+{{- /* A walk-through as Markdown, in pieces: journey.html puts each piece beside the phase or step
+  it belongs to, so "Copy as Markdown" can copy only what the reader's answers and target level
+  show. "full", for index.md, has every phase and step, each marked with the answer it's for. */ -}}
+{{- $p := . -}}
+{{- $j := index hugo.Data.journeys $p.Params.journey -}}
+{{- $controls := (partialCached "hasc/controls.html" "all").byId -}}
+{{- $labels := dict -}}
+{{- range $j.questions }}{{ $q := . }}{{ range .options }}{{ $labels = merge $labels (dict (printf "%s:%s" $q.id .value) .label) }}{{ end }}{{ end -}}
+{{- $md := "journey-md.html" -}}
+{{- $head := partial "md/head.html" $p -}}
+{{- $qs := "" -}}
+{{- with $j.questions }}
+  {{- $h := `<h2>Your answers</h2><p>Some steps depend on these answers. Those steps say which answer they're for.</p><ul>` }}
+  {{- range . }}{{ $o := slice }}{{ range .options }}{{ $o = $o | append (printf "%q" .label) }}{{ end }}{{ $h = printf "%s<li>%s %s</li>" $h .legend (delimit $o ", " " or ") }}{{ end }}
+  {{- $qs = partial "md/convert.html" (printf "%s</ul>" $h) }}
+{{- end -}}
+{{- $phases := slice -}}
+{{- $parts := slice $head $qs -}}
+{{- range $phase := $j.phases }}
+  {{- $only := "" }}{{ with .when }}{{ $l := slice }}{{ range split . " " }}{{ $l = $l | append (index $labels .) }}{{ end }}{{ $only = delimit $l " or " }}{{ end }}
+  {{- $h := printf "<h2>%s</h2>" .title }}
+  {{- with $only }}{{ $h = printf "%s<p><em>Only for: %s</em></p>" $h . }}{{ end }}
+  {{- with .intro }}{{ $h = printf "%s<p>%s</p>" $h (partial $md .) }}{{ end }}
+  {{- $ph := partial "md/convert.html" $h }}
+  {{- $parts = $parts | append $ph }}
+  {{- $steps := slice }}
+  {{- range .steps }}
+    {{- $sonly := "" }}{{ with .when }}{{ $l := slice }}{{ range split . " " }}{{ $l = $l | append (index $labels .) }}{{ end }}{{ $sonly = delimit $l " or " }}{{ end }}
+    {{- $x := "" }}
+    {{- with .note }}{{ $x = printf "%s<blockquote><p>%s</p></blockquote>" $x (partial $md .) }}{{ end }}
+    {{- with .breaks }}{{ $x = printf "%s<p><strong>What can break:</strong> %s</p>" $x (partial $md .) }}{{ end }}
+    {{- with .undo }}{{ $x = printf "%s<p><strong>To undo:</strong> %s</p>" $x (partial $md .) }}{{ end }}
+    {{- $c := dict }}
+    {{- if .control }}{{ $c = index $controls .control }}
+    {{- else }}{{ $c = dict "cid" "" "lvl" (printf "Level %d" .level) "vis" "" "kinds" slice "title" .title "body" (printf "<p><strong>%s</strong> %s</p>" .title (partial $md .body)) }}
+    {{- end }}
+    {{- $s := partial "md/convert.html" (partial "md/control.html" (dict "c" $c "only" $sonly "extra" $x)) }}
+    {{- $steps = $steps | append $s }}
+    {{- $parts = $parts | append $s }}
+  {{- end }}
+  {{- $phases = $phases | append (dict "md" $ph "steps" $steps) }}
+{{- end -}}
+{{- $next := "" -}}
+{{- with $j.next }}{{ $next = partial "md/convert.html" (printf "<h2>Next</h2><p>%s</p>" (partial $md .)) }}{{ end -}}
+{{- $parts = $parts | append $next -}}
+{{- $nonEmpty := slice }}{{ range $parts }}{{ if . }}{{ $nonEmpty = $nonEmpty | append . }}{{ end }}{{ end -}}
+{{- return dict "head" $head "phases" $phases "next" $next "full" (printf "%s\n" (delimit $nonEmpty "\n\n")) -}}

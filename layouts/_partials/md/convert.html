@@ -1,0 +1,25 @@
+{{- /* Turn a page's HTML into Markdown for its index.md and its "Copy as Markdown" button. Parts
+  that only make sense on screen are dropped first: tick boxes, Copy buttons and charts (each chart
+  carries a plain table for this in <template class="md-only">). Links become absolute, so a copy
+  pasted somewhere else still works. Hugo's transform.HTMLToMarkdown does the rest. */ -}}
+{{- $h := . -}}
+{{- $h = replaceRE `(?s)<figure class="chart">.*?</figure>` "" $h -}}
+{{- $h = replaceRE `(?s)<template class="md-only">(.*?)</template>` "$1" $h -}}
+{{- $h = replaceRE `(?s)<template[\s>].*?</template>` "" $h -}}
+{{- $h = replaceRE `(?s)<button[^>]*>.*?</button>` "" $h -}}
+{{- $h = replaceRE `<input[^>]*>` "" $h -}}
+{{- /* A code block's file name, the "From the 2026 sweep" box, and the labels on notes and limits. */ -}}
+{{- $h = replaceRE `(?s)<div class="file">(.*?)</div>` "<p><code>$1</code></p>" $h -}}
+{{- $h = replaceRE `(?s)<div class="seen"><b>(.*?)</b>(.*?)</div>` "<blockquote><p><strong>$1.</strong> $2</p></blockquote>" $h -}}
+{{- $h = replaceRE `(?s)<div class="label">(.*?)</div>` "<p><strong>$1</strong></p>" $h -}}
+{{- $h = replaceRE `<p class="why"><b>Why</b>\s*` "<p><strong>Why:</strong> " $h -}}
+{{- /* Link cards (title, then a line about the page) become a list; a family code joins its name. */ -}}
+{{- $h = replaceRE `(?s)<div class="cards">(.*?)</div>` "<ul>$1</ul>" $h -}}
+{{- $h = replaceRE `(?s)<a href="([^"]*)"><strong>(.*?)</strong><span>(.*?)</span></a>` `<li><a href="$1">$2</a>: $3</li>` $h -}}
+{{- $h = replaceRE `(?s)<a href="([^"]*)"><span class="num">[^<]*</span><span><span class="ft">(.*?)</span><span class="fs">(.*?)</span></span></a>` `<a href="$1">$2</a>: $3` $h -}}
+{{- $h = replaceRE `<span class="fam">([^<]*)</span>\s*` "$1 · " $h -}}
+{{- $h = replaceRE `<!--.*?-->` "" $h -}}
+{{- $h = replaceRE `(href|src)="/` (printf `${1}="%s` site.BaseURL) $h -}}
+{{- /* Straight quotes, like the rest of the site's source text (the page itself curls them). */ -}}
+{{- $md := transform.HTMLToMarkdown $h | replaceRE `[“”]` `"` | replaceRE `[‘’]` "'" -}}
+{{- return (strings.TrimSpace $md) -}}

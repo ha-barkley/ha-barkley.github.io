@@ -1,0 +1,21 @@
+<meta charset="utf-8">
+{{- /* The site's whole policy: nothing loads from anywhere else, no inline script or style.
+     GitHub Pages can't send headers, so it's a meta tag (frame-ancestors can't be set this way). */ -}}
+{{- $csp := "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'" -}}
+{{- if hugo.IsServer }}{{ $csp = printf "%s; connect-src 'self' ws://localhost:1313" $csp }}{{ end }}
+<meta http-equiv="Content-Security-Policy" content="{{ $csp }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ if .IsHome }}{{ site.Title }}: {{ .Params.tagline }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+{{- /* site.css, then the walk-throughs' answer rules generated from data/journeys/ (journeys.css). */}}
+{{- $gen := resources.Get "css/journeys.css" | resources.ExecuteAsTemplate "css/journeys.gen.css" . }}
+{{- $css := slice (resources.Get "css/site.css") $gen | resources.Concat "css/style.css" | minify | fingerprint "sha384" }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+{{- $icon := (resources.Get "images/logo.png").Resize "64x64 png" }}
+{{- with .OutputFormats.Get "markdown" }}
+<link rel="alternate" type="text/markdown" href="{{ .RelPermalink }}">
+{{- end }}
+<link rel="icon" href="{{ $icon.RelPermalink }}" type="image/png">

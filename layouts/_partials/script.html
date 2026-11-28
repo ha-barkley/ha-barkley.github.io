@@ -1,0 +1,2 @@
+{{- $js := resources.Get . | minify | fingerprint "sha384" -}}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

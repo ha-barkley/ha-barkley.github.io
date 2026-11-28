@@ -1,0 +1,18 @@
+{{- /* The side panel. Links to other Security pages open in it, so you never leave the page you're on.
+  Call it with (dict "pages" <the pages a link can open>). A walk-through passes every control family
+  and every page that sets peek; a family page passes only the peek pages.
+  Every guide is built into this page as an inert <template> (no fetch, no HTML strings): guides.js
+  clones the one a link points to. The panel shows the guide itself, so a tick there is the same tick.
+  Without JavaScript, or with Ctrl, Cmd or Shift held, the links are ordinary links. */}}
+<dialog class="peek" aria-labelledby="peek-title">
+  <div class="peek-bar">
+    <button type="button" class="peek-back" hidden>← Back</button>
+    <span class="peek-title" id="peek-title"></span>
+    <a class="peek-open" href="">Open the full page</a>
+    <button type="button" class="peek-close" autofocus>Close</button>
+  </div>
+  <div class="peek-body prose"></div>
+</dialog>
+{{- range .pages }}{{ if not (in (slice "journey" "checklist" "catalog") .Layout) }}
+<template data-peek="{{ .RelPermalink }}" data-title="{{ .Title }}"><h1>{{ .Title }}</h1>{{ with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}{{ .Content }}</template>
+{{- end }}{{ end }}

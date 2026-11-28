@@ -1,0 +1,29 @@
+---
+title: "Apps (add-ons)"
+weight: 23
+navLabel: "Apps (add-ons)"
+group: "Controls"
+eyebrow: "Controls · APP"
+family: "APP"
+url: "/security/controls/apps/"
+lede: "An app runs in its own container, but its config file decides how much of the host and of Home Assistant it can reach. Home Assistant shows users a security rating built from those settings."
+---
+<p>These steps apply only if you publish an app (add-on).</p>
+  <h2>Controls</h2>
+  <ol class="steps">
+    <li data-id="app-1"><input type="checkbox" aria-label="Done" data-step="app-1" id="app-1"><div><p><a class="cid" href="/security/controls/apps/#app-1">APP-1</a><span class="lvl">Level 1</span><strong>Ask only for the access the app uses.</strong> Leave out <code>privileged</code>, <code>full_access</code>, <code>host_network</code>, <code>host_pid</code> and <code>docker_api</code> unless the app can't work without them, and say why in the README when it does.</p>
+      <div class="code"><div class="file">config.yaml<button type="button">Copy</button></div><pre>name: Example
+version: "1.0.0"
+slug: example
+arch: [aarch64, amd64]
+ingress: true
+ingress_port: 8099
+homeassistant_api: true   # only if the app calls Home Assistant's API
+# Leave these out unless the app can't work without them:
+# privileged, full_access, host_network, host_pid, docker_api</pre></div></div></li>
+    <li data-id="app-2"><input type="checkbox" aria-label="Done" data-step="app-2" id="app-2"><div><p><a class="cid" href="/security/controls/apps/#app-2">APP-2</a><span class="lvl">Level 1</span><strong>Use ingress instead of open ports.</strong> Ingress puts the app's web page behind Home Assistant's login. An open port is reachable by anything on the network.</p></div></li>
+    <li data-id="app-3"><input type="checkbox" aria-label="Done" data-step="app-3" id="app-3"><div><p><a class="cid" href="/security/controls/apps/#app-3">APP-3</a><span class="lvl">Level 2</span><strong>Keep AppArmor on</strong> and ship a profile that allows only what the app does.</p></div></li>
+    <li data-id="app-4"><input type="checkbox" aria-label="Done" data-step="app-4" id="app-4"><div><p><a class="cid" href="/security/controls/apps/#app-4">APP-4</a><span class="lvl">Level 2</span><strong>Build on Home Assistant's base images,</strong> pin their versions, rebuild when they update, and don't run as root inside the container when you don't need to.</p></div></li>
+  </ol>
+  <div class="check"><h3>Check it worked</h3><p>Install the app and open its page in Settings → Apps. The security rating should be as high as the app's job allows.</p></div>
+  <p class="barkley">Barkley scans integrations and cards. It doesn't scan apps yet; these controls follow Home Assistant's developer documentation.</p>

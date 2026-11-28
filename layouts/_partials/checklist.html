@@ -1,0 +1,77 @@
+{{- /* The checklist: pick a level and a kind of project, and get the steps in order.
+  Control titles, IDs and levels come from the control pages (partials/hasc/controls.html); the order, stages and
+  which kinds of project a step applies to come from data/path.yaml. Filtering is CSS only
+  (radio buttons and :has()), so it works without JavaScript; guides.js adds counts and the
+  address. */ -}}
+{{- $steps := (partialCached "hasc/controls.html" "all").byId -}}
+{{- $path := hugo.Data.path -}}
+{{- $md := partial "md/checklist.html" . -}}
+{{- $listed := slice -}}
+{{- range $path.levels }}{{ $lv := .level }}{{ range .stages }}{{ range .steps }}
+  {{- $listed = $listed | append . -}}
+  {{- $s := index $steps . -}}
+  {{- if not $s }}{{ errorf "checklist: step %q in data/path.yaml isn't on any control page" . }}{{ end -}}
+  {{- if $s.withdrawn }}{{ errorf "checklist: step %q in data/path.yaml is withdrawn" . }}{{ end -}}
+  {{- if not (hasPrefix $s.lvl (printf "Level %d" $lv)) }}{{ errorf "checklist: step %q is %q on its control page but listed under level %d" . $s.lvl $lv }}{{ end -}}
+{{- end }}{{ end }}{{ end -}}
+{{- range $id, $c := $steps }}{{ if and (not $c.withdrawn) (not (in $listed $id)) }}{{ errorf "checklist: control %q is missing from data/path.yaml" $id }}{{ end }}{{ end -}}
+{{- if ne (len $listed) (len (uniq $listed)) }}{{ errorf "checklist: a step is listed twice in data/path.yaml" }}{{ end -}}
+<div class="path" id="path">
+  <template class="md-chunk" data-head>{{ $md.head }}</template>
+  <form class="pick" aria-label="Choose your level and kind of project">
+    <fieldset class="lv-pick">
+      <legend>Which level are you aiming for?</legend>
+      <div class="seg">
+        {{- range $path.levels }}
+        <input type="radio" name="level" id="go{{ .level }}" value="{{ .level }}"{{ if eq .level 1 }} checked{{ end }}><label for="go{{ .level }}">Level {{ .level }}</label>
+        {{- end }}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>What do you publish?</legend>
+      <div class="seg">
+        <input type="radio" name="kind" id="k-integration" value="integration" checked><label for="k-integration">Integration</label>
+        <input type="radio" name="kind" id="k-card" value="card"><label for="k-card">Dashboard card</label>
+        <input type="radio" name="kind" id="k-app" value="app"><label for="k-app">App (add-on)</label>
+      </div>
+      <label class="orgbox"><input type="checkbox" id="k-org" name="org" value="1"> It's in a GitHub organization</label>
+    </fieldset>
+  </form>
+  {{- range $i, $l := $path.levels }}
+  <section class="lv" data-level="{{ $l.level }}" aria-labelledby="lv{{ $l.level }}">
+    {{- $lmd := index $md.levels $i }}
+    <template class="md-chunk">{{ $lmd.md }}</template>
+    <div class="lv-head">
+      <h2 id="lv{{ $l.level }}">Level {{ $l.level }} · {{ $l.title }}</h2>
+      {{- with $l.climb }}
+      <p class="lv-climb">{{ . }}</p>
+      {{- end }}
+      <p class="lv-goal">{{ $l.goal }}</p>
+      <p class="progress" data-prog="{{ $l.level }}"></p>
+      <button type="button" class="lv-show">Show the steps</button>
+      {{- if lt (add $i 1) (len $path.levels) }}{{ with index $path.levels (add $i 1) }}
+      <p class="lv-next">All done. <button type="button" data-go="{{ .level }}">Climb to level {{ .level }}</button></p>
+      {{- end }}{{ end }}
+    </div>
+    {{- range $si, $st := $l.stages }}{{ $smd := index $lmd.stages $si }}
+    <div class="stage"{{ if .org }} data-org{{ end }}>
+      <template class="md-chunk">{{ $smd.md }}</template>
+      <h3>{{ .title }}</h3>
+      <ul class="cl-list">
+        {{- range $ri, $_ := .steps }}{{ $s := index $steps . }}{{ $k := index $path.kinds . }}
+        {{- $alt := $s.lvl | replaceRE `^Level \d\s*` "" | replaceRE `^\((.*)\)$` "$1" | replaceRE `^· ` "" }}
+        <li class="cl-item"{{ with $k }} data-kind="{{ delimit . " " }}"{{ end }}>
+          <input type="checkbox" data-step="{{ . }}" id="cl-{{ . }}">
+          <div class="cl-body">
+            <label for="cl-{{ . }}">{{ $s.title | replaceRE `[.:,]$` "" | safeHTML }}</label>
+            <span class="cl-meta">{{ with $s.vis }}<a class="vis" href="/security/#levels">{{ . }}</a>{{ end }}{{ if and $alt (ne $alt "optional") }}<span class="alt">{{ $alt }}</span>{{ end }}<a href="{{ $s.url }}#{{ . }}">{{ $s.cid }} · {{ $s.guide }}</a></span>
+          </div>
+          <template class="md-chunk" data-tight data-step="{{ . }}">{{ (index $smd.rows $ri).md }}</template>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+</div>

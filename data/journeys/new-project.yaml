@@ -1,0 +1,165 @@
+# Walk-through: start a new integration, card or app. See new-org.yaml for the format. Steps can also
+# take `when` (shown only for that answer), and `note` (Markdown, shown under the guide's text).
+label: "About your project"
+questions:
+  - id: kind
+    legend: "What are you building?"
+    options:
+      - { value: integration, label: "An integration", default: true }
+      - { value: card, label: "A dashboard card" }
+      - { value: app, label: "An app (add-on)" }
+  - id: home
+    legend: "Where will the repository live?"
+    options:
+      - { value: personal, label: "My own account", default: true }
+      - { value: org, label: "An organization with a security configuration" }
+phases:
+  - title: "Before you create the repository"
+    intro: "Lock down your account first. If you sign commits (level 2), set it up now, so every commit in the project is signed. [Your GitHub account](/security/controls/account/) has every account control."
+    steps:
+      - control: acc-1
+      - control: acc-4
+      - control: acc-5
+
+  - title: "Start with these files"
+    intro: "Put them in the first commit, so the repository never holds a secret and people can report a problem from day one."
+    steps:
+      - control: repo-3
+      - control: pol-2
+      - control: repo-2
+      - control: repo-1
+
+  - title: "Turn on GitHub's checks"
+    when: "home:personal"
+    intro: "They're free for public repositories, and they're all in the repository's Settings → Advanced Security."
+    steps:
+      - control: pol-1
+      - control: ci-1
+      - control: ci-3
+      - control: ci-2
+      - control: dep-4
+        note: "The `dependabot.yml` above already sets a 7-day cooldown."
+
+  - title: "Check what your organization turned on"
+    when: "home:org"
+    intro: "Your organization's configuration turned most of these on when you created the repository. Open the repository's Settings → Advanced Security to see them, and tick each one you find."
+    steps:
+      - control: pol-1
+        note: "Already on through your organization's configuration."
+      - control: ci-1
+        note: "Already on through your organization's configuration."
+      - control: ci-3
+        note: "Already on through your organization's configuration."
+      - control: ci-2
+        note: "Alerts and security updates are already on. Add the `dependabot.yml` file yourself, because the configuration doesn't set up version updates."
+      - control: dep-4
+        note: "The `dependabot.yml` above already sets a 7-day cooldown."
+
+  - title: "Add your workflows"
+    intro: "Every workflow runs with a token, so the first five steps are about writing them safely. Then add the two workflows and check them."
+    steps:
+      - control: ci-7
+      - control: ci-8
+      - control: ci-9
+      - control: ci-10
+        when: "home:personal"
+      - control: ci-10
+        when: "home:org"
+        note: "If your organization requires pinned actions, a workflow that uses a tag such as `@v7` fails, so pin the workflows below before you commit them."
+      - control: ci-11
+      - control: ci-4
+        when: "kind:integration kind:card"
+      - control: ci-4
+        when: "kind:app"
+        note: "For an app, keep the dependency review job, and point the audit job at the app's own `requirements.txt` or `package.json`, if it has one. `manifest.json` is an integration's file."
+      - control: dep-5
+        note: "The security workflow above does this."
+      - control: ci-5
+        when: "kind:integration kind:card"
+      - control: ci-5
+        when: "kind:app"
+        note: "For an app, leave out both jobs. hassfest only checks integrations, and the Marketplace action only checks integrations and cards. `frenck/action-addon-linter` checks an app's `config.yaml` instead."
+      - control: ci-13
+      - control: ci-12
+
+  - title: "Write the integration safely"
+    when: "kind:integration"
+    intro: "Each of these closes a way an integration can leak a login or run code it shouldn't."
+    steps:
+      - control: int-1
+      - control: int-2
+      - control: int-3
+      - control: int-4
+      - control: int-5
+      - control: int-6
+      - control: sec-1
+      - control: sec-2
+
+  - title: "Write the card safely"
+    when: "kind:card"
+    intro: "A card runs in the user's browser, logged in to their Home Assistant."
+    steps:
+      - control: card-1
+      - control: card-2
+      - control: card-3
+      - control: card-4
+
+  - title: "Write the app safely"
+    when: "kind:app"
+    intro: "Home Assistant shows users a security rating built from your app's config file. Ask for as little as the app needs from the first version, because taking access away later can break setups that rely on it."
+    steps:
+      - control: app-1
+      - control: app-2
+      - control: app-3
+      - control: app-4
+
+  - title: "Choose dependencies carefully"
+    intro: "Every package you add runs with the same access as your own code."
+    steps:
+      - control: dep-1
+        when: "kind:integration"
+      - control: dep-2
+      - control: dep-3
+
+  - title: "Protect main"
+    intro: "Do this after your workflows have run at least once. A check only shows up in the ruleset's list after it has run."
+    steps:
+      - control: br-1
+      - control: gate-1
+      - control: gate-2
+      - control: gate-3
+      - control: br-3
+      - control: gate-4
+
+  - title: "Set up releases before the first one"
+    intro: "Protect your tags and turn on immutable releases first, because both only apply from then on. Then add the release workflow and publish."
+    steps:
+      - control: br-4
+      - control: rel-3
+      - control: rel-1
+        when: "kind:integration kind:card"
+      - control: rel-1
+        when: "kind:app"
+        note: "For an app, the release is its container image. Build and push the image in this workflow and name it as `image` in `config.yaml`. Without `image`, each user's Home Assistant builds the Dockerfile itself, and nothing ties what they run to your workflow."
+      - control: rel-4
+        when: "kind:card"
+      - control: rel-2
+      - control: sec-4
+      - id: j-np-release
+        level: 3
+        title: "Publish your first release from a tag on main."
+        body: "Run `git tag -s v1.0.0 -m \"v1.0.0\"` and `git push origin v1.0.0`. When the workflow has finished, download the release's file and check it with `gh attestation verify`, as [Releases](/security/controls/releases/) shows."
+
+  - title: "Tell people what to expect"
+    intro: "Before you list it in the Marketplace."
+    steps:
+      - control: repo-5
+      - control: acc-6
+
+  - title: "Once people use it"
+    intro: "These come up later, when reports, issues and old packages arrive."
+    steps:
+      - control: pol-4
+      - control: repo-4
+      - control: dep-6
+next: "Check where you stand on the [checklist](/security/checklist/?level=3). It lists every step, including the few this walk-through leaves out."

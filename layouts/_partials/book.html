@@ -1,0 +1,39 @@
+<div class="wrap book">
+  {{ partial "sidebar.html" . }}
+  <main id="main" class="col">
+    {{- if eq .Section "security" }}{{ partial "target.html" . }}{{ end }}
+    <div class="page-head">
+      {{ partial "crumb.html" . }}
+      {{- with .OutputFormats.Get "markdown" }}
+      <div class="md-tools"><button type="button" class="md-copy" hidden>Copy as Markdown</button><a href="{{ .RelPermalink }}" type="text/markdown">Markdown file</a></div>
+      {{- end }}
+    </div>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.lede }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+    <div class="prose">
+      {{ .Content }}
+      {{- if eq .Layout "checklist" }}{{ partial "checklist.html" . }}{{ end }}
+      {{- if eq .Layout "journey" }}{{ partial "journey.html" . }}{{ end }}
+      {{- if eq .Layout "catalog" }}{{ partial "catalog.html" . }}{{ end }}
+      {{- if and .IsSection (where .RegularPages "Params.finding" "!=" nil) }}{{ partial "findings.html" . }}{{ end }}
+      {{- with .Params.todo }}
+      <aside class="todo"><div class="label">What to do</div>
+        {{- range . }}{{ with .text }}<p>{{ . | markdownify }}</p>{{ end }}{{ end }}
+        {{- if not (index . 0).text }}<p>The controls that cover this: {{ range $i, $g := . }}{{ if $i }} and {{ end }}<a href="{{ $g.url }}">{{ $g.title }}</a>{{ end }}.</p>{{ end }}
+      </aside>
+      {{- end }}
+    </div>
+    {{ partial "pager.html" . }}
+    {{- /* Family pages open links to background pages (peek: true),
+      such as the attacks page, in the side panel. Walk-throughs build their own panel. */}}
+    {{- if and (eq .Section "security") .Params.family }}
+    {{- $peeks := slice }}{{ range partial "bookpages.html" .CurrentSection }}{{ if and .Params.peek (ne . $) }}{{ $peeks = $peeks | append . }}{{ end }}{{ end }}
+    {{- with $peeks }}{{ partial "peek.html" (dict "pages" .) }}{{ end }}
+    {{- end }}
+    {{- /* What "Copy as Markdown" copies (md.js): the same text as index.md, built in so nothing is
+      fetched. Walk-throughs and the checklist carry it in pieces instead, beside what they show. */}}
+    {{- if and (.OutputFormats.Get "markdown") (not (in (slice "journey" "checklist") .Layout)) }}
+    <template id="md-full">{{ partial "md/page.html" . }}</template>
+    {{- end }}
+  </main>
+</div>

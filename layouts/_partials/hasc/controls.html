@@ -1,0 +1,51 @@
+{{- /* Every HASC control, read from the family pages' HTML at build time, so the catalog, the
+  checklist, the walk-throughs, the Markdown copies and hasc.json all read the same thing.
+  Call it as (partialCached "hasc/controls.html" "all"). Returns:
+    byId:     id -> control
+    families: [{page, ids}] in sidebar order, each with its controls in page order
+  A control has id (ci-4), cid (CI-4), lvl (the badge: "Level 1 (or CodeQL)"), level (1-3),
+  lvlNote ("or CodeQL", or ""), vis (the level marker badge's text, or ""), title (the bold
+  title's HTML), body (the HTML inside its <div>), why (its "Why" paragraph's HTML, or ""), url, guide (the family page's short name),
+  family (CI) and kinds (from data/path.yaml; empty means every kind).
+  A withdrawn control (<li class="withdrawn">, no checkbox, badge "Withdrawn") has withdrawn true,
+  level 0 and replacedBy, the IDs its text links to. It's never reused, and the checklist and the
+  walk-throughs refuse it. */ -}}
+{{- $sec := site.GetPage "/security" -}}
+{{- $fams := where (partial "bookpages.html" $sec) "Params.family" "!=" nil -}}
+{{- $li := `(?s)<li data-id="([a-z0-9-]+)"([^>]*)>(?:<input[^>]*>)?<div>(.*?)</div></li>` -}}
+{{- $head := `(?s)^<p>(?:<a class="cid"[^>]*>([^<]*)</a>)?(?:<span class="lvl">([^<]*)</span>)?(?:<(?:span|a) class="vis"[^>]*>([^<]*)</(?:span|a)>)?<strong>(.*?)</strong>` -}}
+{{- $kinds := hugo.Data.path.kinds -}}
+{{- $byId := dict -}}
+{{- $families := slice -}}
+{{- range $g := $fams }}
+  {{- $ids := slice }}
+  {{- range $m := findRESubmatch $li $g.Content }}
+    {{- $id := index $m 1 }}{{ $b := index $m 3 }}{{ $gone := in (index $m 2) "withdrawn" }}
+    {{- /* A control's body ends at its first "</div></li>". A nested list item that ends with a
+      </div> cuts it short, so check that the body's tags balance. */ -}}
+    {{- range $t := slice "div" "li" "ol" "ul" "table" }}
+      {{- $open := findRE (printf `<%s[\s>]` $t) $b }}{{ $close := findRE (printf `</%s>` $t) $b }}
+      {{- if ne (len $open) (len $close) }}{{ errorf "%s, control %s: its <%s> tags don't balance, so its text is cut short. End a nested list item with text, not a </div>." $g.File.Path $id $t }}{{ end }}
+    {{- end }}
+    {{- $h := index (findRESubmatch $head $b 1) 0 }}
+    {{- if not $h }}{{ errorf "%s, control %s: it doesn't start with its ID, level and bold title" $g.File.Path $id }}{{ end }}
+    {{- $lvl := index $h 2 }}
+    {{- if $gone }}{{ if ne $lvl "Withdrawn" }}{{ errorf "%s, control %s: a withdrawn control's badge must say \"Withdrawn\"" $g.File.Path $id }}{{ end }}
+    {{- else if not (findRE `^Level [1-3]` $lvl) }}{{ errorf "%s, control %s: its level badge %q doesn't start with \"Level 1\", 2 or 3" $g.File.Path $id $lvl }}{{ end }}
+    {{- if index $byId $id }}{{ errorf "control %s is on two pages" $id }}{{ end }}
+    {{- $why := "" }}{{ with index (findRESubmatch `(?s)<p class="why"><b>Why</b>\s*(.*?)</p>` $b 1) 0 }}{{ $why = index . 1 }}{{ end }}
+    {{- $replaced := slice }}{{ if $gone }}{{ range findRESubmatch `class="cid" href="[^"]*#([a-z]+-\d+)"` $b }}{{ if ne (index . 1) $id }}{{ $replaced = $replaced | append (index . 1) }}{{ end }}{{ end }}
+      {{- if not $replaced }}{{ errorf "%s, control %s: say which controls cover it now, with links" $g.File.Path $id }}{{ end }}{{ end }}
+    {{- $level := 0 }}{{ if not $gone }}{{ $level = int (substr $lvl 6 1) }}{{ end }}
+    {{- $note := $lvl | replaceRE `^Level \d\s*` "" | replaceRE `^\((.*)\)$` "$1" | replaceRE `^· ` "" }}
+    {{- $byId = merge $byId (dict $id (dict
+      "id" $id "cid" (index $h 1) "lvl" $lvl "level" $level "lvlNote" (cond $gone "" $note)
+      "withdrawn" $gone "replacedBy" $replaced
+      "vis" (index $h 3) "title" (index $h 4) "body" $b "why" $why
+      "url" $g.RelPermalink "guide" ($g.Params.navLabel | default $g.Title)
+      "family" $g.Params.family "kinds" (index $kinds $id | default slice))) }}
+    {{- $ids = $ids | append $id }}
+  {{- end }}
+  {{- $families = $families | append (dict "page" $g "ids" $ids) }}
+{{- end -}}
+{{- return (dict "byId" $byId "families" $families) -}}

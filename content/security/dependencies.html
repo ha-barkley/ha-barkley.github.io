@@ -1,0 +1,34 @@
+---
+title: "Dependencies"
+weight: 22
+navLabel: "Dependencies"
+group: "Controls"
+eyebrow: "Controls · DEP"
+family: "DEP"
+url: "/security/controls/dependencies/"
+lede: "Every package you add runs with the same access as your own code, and its maintainers can ship a new version at any time."
+---
+<div class="seen"><b>From the 2026 sweep</b>Marketplace apps install 1,827 distinct packages, and 1,416 of them are used by only one app. 128 apps use a run-time library version with a known vulnerability. The <a href="/marketplace/2026/malware-and-ways-in/">Marketplace report</a> has more on this.</div>
+  <h2>Controls</h2>
+  <ol class="steps">
+    <li data-id="dep-1"><input type="checkbox" aria-label="Done" data-step="dep-1" id="dep-1"><div><p><a class="cid" href="/security/controls/dependencies/#dep-1">DEP-1</a><span class="lvl">Level 1</span><strong>Use what Home Assistant already ships first.</strong></p>
+      <p class="why"><b>Why</b> Each package you add is code from more people you have to trust, and one more account that can be taken over. Home Assistant already ships and updates the common ones, so using them doesn't add anyone new for your users to trust.</p>
+      <p>aiohttp, voluptuous and many device libraries are already installed. Don't list those in <code>requirements</code>. Home Assistant's own version wins, and a different pin can stop your integration from installing.</p></div></li>
+    <li data-id="dep-2"><input type="checkbox" aria-label="Done" data-step="dep-2" id="dep-2"><div><p><a class="cid" href="/security/controls/dependencies/#dep-2">DEP-2</a><span class="lvl">Level 1</span><strong>Check a package before you add it.</strong></p>
+      <p class="why"><b>Why</b> Some packages are published under a name one letter away from a popular one, so that a typo installs them. Others change hands without anyone noticing. In 2018, someone posing as a maintainer took over event-stream and added code aimed at one bitcoin wallet app (<a href="/security/attacks/#event-stream">how it happened</a>).</p>
+      <p>Look for a release in the last year, more than one maintainer, a linked source repository, and the exact spelling of the name.</p></div></li>
+    <li data-id="dep-3"><input type="checkbox" aria-label="Done" data-step="dep-3" id="dep-3"><div><p><a class="cid" href="/security/controls/dependencies/#dep-3">DEP-3</a><span class="lvl">Level 1</span><strong>Pin exact versions.</strong></p>
+      <p class="why"><b>Why</b> With a range such as <code>&gt;=2.0</code>, every new install takes whatever was published last, including a version published from a stolen account an hour ago. With an exact pin, a new version only reaches your users after you merge a pull request for it (<a href="/security/attacks/#phishing">phished logins</a>, <a href="/security/attacks/#shai-hulud">Shai-Hulud</a>).</p>
+      <p>Use <code>==</code> in <code>manifest.json</code>, and commit the lockfile for a card. Dependabot proposes updates for a card's lockfile. For <code>manifest.json</code>, Renovate can do it with a custom manager, or pip-audit in CI tells you when a pinned version has a known vulnerability.</p></div></li>
+    <li data-id="dep-4"><input type="checkbox" aria-label="Done" data-step="dep-4" id="dep-4"><div><p><a class="cid" href="/security/controls/dependencies/#dep-4">DEP-4</a><span class="lvl">Level 1</span><strong>Wait at least 7 days before taking a new release.</strong></p>
+      <p class="why"><b>Why</b> Malicious versions are usually found and removed fast. npm removed the September 2025 phishing versions the same day, and TanStack's within about four and a half hours. With a 7-day cooldown, Dependabot only offers a release once it has been public for a week, so versions like these have been removed before it offers them (<a href="/security/attacks/#phishing">how it happened</a>).</p>
+      <p>Set <code>cooldown: default-days: 7</code> in <code>dependabot.yml</code> (Dependabot waits 3 days if you set nothing), or <code>"minimumReleaseAge": "7 days"</code> in Renovate. Security updates aren't delayed.</p></div></li>
+    <li data-id="dep-5"><input type="checkbox" aria-label="Done" data-step="dep-5" id="dep-5"><div><p><a class="cid" href="/security/controls/dependencies/#dep-5">DEP-5</a><span class="lvl">Level 1</span><strong>Check for known vulnerabilities in CI.</strong></p>
+      <p class="why"><b>Why</b> Most vulnerable code in an app is an old version of a library that already has a fix. A check in CI tells you when a package you use gets an advisory, before a user reports it.</p>
+      <p>Use pip-audit or npm audit (see <a href="/security/controls/ci/">Checks in CI</a>).</p></div></li>
+    <li data-id="dep-6"><input type="checkbox" aria-label="Done" data-step="dep-6" id="dep-6"><div><p><a class="cid" href="/security/controls/dependencies/#dep-6">DEP-6</a><span class="lvl">Level 2</span><strong>Replace dead packages.</strong></p>
+      <p class="why"><b>Why</b> A package nobody maintains gets no security fixes, and nobody is watching when it changes hands.</p>
+      <p>If a library hasn't had a release in years and has open security reports, switch to a maintained one or take over a fork in the open.</p></div></li>
+  </ol>
+  <div class="check"><h3>Check it worked</h3><p>pip-audit or npm audit passes on main, and you merge Dependabot's pull requests as they come in.</p></div>
+  <p class="barkley">Barkley checks each library version against known vulnerabilities, notes libraries with newer releases, and flags lookalike package names.</p>

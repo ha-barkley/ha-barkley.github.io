@@ -1,0 +1,10 @@
+# Local only: mock-ups (screenshots, aggregation scripts, old templates) and session notes
+mockups/
+CLAUDE.md
+HANDOFF.md
+.DS_Store
+
+# Hugo build output
+public/
+resources/_gen/
+.hugo_build.lock

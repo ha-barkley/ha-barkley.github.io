@@ -1,0 +1,40 @@
+{{- /* A horizontal bar chart described in data/charts.yaml. Every number is read from
+     data/marketplace2026.json by path, so the page can't drift from the data.
+     mode "pct": each bar is n / d as a percentage (both counts shown); "count": the bar is n.
+     A row's n may be a list of paths, which are added up. Rows with hl: true get the color
+     (the group the finding is about) and the rest are gray; with no hl row, all bars are colored.
+     The page's Markdown copy gets the same numbers as a table (<template class="md-only">). */ -}}
+{{- $id := .Get "id" -}}
+{{- $c := index hugo.Data.charts $id -}}
+{{- if not $c }}{{ errorf "chart %q is not in data/charts.yaml" $id }}{{ end -}}
+{{- $data := hugo.Data.marketplace2026 -}}
+{{- $mode := $c.mode | default "pct" -}}
+{{- $scale := float $c.scale -}}
+{{- $anyHl := where $c.rows "hl" true -}}
+{{- $md := slice -}}
+<figure class="chart">
+  <figcaption><span class="ct">{{ $c.title }}</span>{{ with $c.sub }}<span class="cs">{{ . }}</span>{{ end }}</figcaption>
+  <div class="hchart gen {{ $mode }}">
+    {{- range $c.rows }}
+    {{- $n := 0.0 }}
+    {{- $paths := .n }}{{ if not (reflect.IsSlice .n) }}{{ $paths = slice .n }}{{ end }}{{ range $paths }}{{ $n = add $n (float (partial "dataval.html" (dict "data" $data "path" .))) }}{{ end }}
+    {{- $d := 0.0 }}{{ with .d }}{{ if eq (printf "%T" .) "string" }}{{ $d = float (partial "dataval.html" (dict "data" $data "path" .)) }}{{ else }}{{ $d = float . }}{{ end }}{{ end }}
+    {{- $v := $n }}{{ if eq $mode "pct" }}{{ $v = mul 100.0 (div $n $d) }}{{ end }}
+    {{- $cls := cond (or .hl (not $anyHl)) "c-main" "c-base" }}
+    {{- $val := "" }}{{ if eq $mode "pct" }}{{ $val = printf "<td>%s%%</td><td>%s of %s</td>" (lang.FormatNumber 1 $v) (lang.FormatNumber 0 $n) (lang.FormatNumber 0 $d) }}{{ else }}{{ $val = printf "<td>%s</td>" (lang.FormatNumber 0 $n) }}{{ with $d }}{{ $val = printf "%s<td>of %s</td>" $val (lang.FormatNumber 0 .) }}{{ end }}{{ end }}
+    {{- $md = $md | append (printf "<tr><td>%s%s</td>%s</tr>" .label (cond (ne (.note | default "") "") (printf " (%s)" .note) "") $val) }}
+    <div class="hrow one"><div class="hlabel">{{ .label }}{{ with .note }}<span class="hnote">{{ . }}</span>{{ end }}</div>
+      <div class="hline"><svg class="hbar" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="{{ $cls }}" width="{{ math.Max 0.6 (math.Min 100.0 (mul 100.0 (div $v $scale))) }}" height="10"/></svg>
+      <span class="hval">{{ if eq $mode "pct" }}{{ lang.FormatNumber 1 $v }}% <span class="muted">· {{ lang.FormatNumber 0 $n }} of {{ lang.FormatNumber 0 $d }}</span>{{ else }}{{ lang.FormatNumber 0 $n }}{{ with $d }} <span class="muted">of {{ lang.FormatNumber 0 . }}</span>{{ end }}{{ end }}</span></div>
+    </div>
+    {{- end }}
+    <div class="hscale"><span>0{{ if eq $mode "pct" }}%{{ end }}</span><span>{{ lang.FormatNumber 0 $scale }}{{ if eq $mode "pct" }}%{{ end }}</span></div>
+  </div>
+</figure>
+<template class="md-only"><p><strong>{{ $c.title }}.</strong>{{ with $c.sub }} {{ . }}{{ end }}</p><table><thead><tr><th></th>{{ if eq $mode "pct" }}<th>Share</th><th>Count</th>{{ else }}<th>Count</th>{{ if (index $c.rows 0).d }}<th></th>{{ end }}{{ end }}</tr></thead><tbody>{{ delimit $md "" | safeHTML }}</tbody></table></template>
+{{- if or $c.shows $c.cant }}
+<div class="limits">
+  <div><div class="label">Shows</div>{{ $c.shows | markdownify }}</div>
+  <div><div class="label">Can't show</div>{{ $c.cant | markdownify }}</div>
+</div>
+{{- end }}

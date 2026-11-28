@@ -1,0 +1,64 @@
+{{- /* /security/hasc.json: the HASC catalog as data, for tools and coding assistants. Built from
+  the same sources as the pages: the family pages (partials/hasc/controls.html), data/path.yaml
+  for levels and the organization-only stages, and data/journeys/ for the walk-throughs. Bump
+  params.hasc.version when a control is added, withdrawn or moves level. */ -}}
+{{- $all := partialCached "hasc/controls.html" "all" -}}
+{{- $path := hugo.Data.path -}}
+{{- $orgOnly := slice -}}
+{{- range $path.levels }}{{ range .stages }}{{ if .org }}{{ $orgOnly = $orgOnly | append .steps }}{{ end }}{{ end }}{{ end -}}
+{{- $plain := `(?s)<[^>]+>` -}}
+{{- $levels := slice -}}
+{{- range $path.levels }}{{ $levels = $levels | append (dict "level" .level "title" .title "goal" .goal) }}{{ end -}}
+{{- $families := slice -}}
+{{- $controls := slice -}}
+{{- range $all.families }}{{ $f := .page }}
+  {{- $families = $families | append (dict "code" $f.Params.family "title" $f.Title "url" $f.Permalink "markdown" ($f.OutputFormats.Get "markdown").Permalink) }}
+  {{- range .ids }}{{ $c := index $all.byId . }}
+    {{- $rb := slice }}{{ range $c.replacedBy }}{{ $rb = $rb | append (printf "HASC-%s" (upper .)) }}{{ end }}
+    {{- $controls = $controls | append (dict
+      "id" (printf "HASC-%s" $c.cid) "key" $c.id "family" $c.family
+      "title" ($c.title | replaceRE $plain "" | htmlUnescape | replaceRE `[.:,]$` "")
+      "why" ($c.why | replaceRE $plain "" | htmlUnescape)
+      "level" (cond $c.withdrawn nil $c.level) "level_note" $c.lvlNote "level_marker" (ne $c.vis "")
+      "applies_to" (cond $c.withdrawn slice ($c.kinds | default (slice "integration" "card" "app")))
+      "organizations_only" (in $orgOnly $c.id) "withdrawn" $c.withdrawn
+      "replaced_by" $rb
+      "url" (printf "%s#%s" ($f.Permalink) $c.id)) }}
+  {{- end }}
+{{- end -}}
+{{- $walks := slice -}}
+{{- range where (partial "bookpages.html" .) "Layout" "journey" }}
+  {{- $j := index hugo.Data.journeys .Params.journey }}
+  {{- $qs := slice }}{{ range $j.questions }}{{ $o := slice }}{{ range .options }}{{ $o = $o | append (dict "value" .value "label" .label) }}{{ end }}{{ $qs = $qs | append (dict "id" .id "question" .legend "options" $o) }}{{ end }}
+  {{- $phases := slice }}
+  {{- range $j.phases }}
+    {{- $steps := slice }}
+    {{- range .steps }}
+      {{- $s := dict "when" (split (.when | default "") " " | complement (slice "")) }}
+      {{- if .control }}{{ $c := index $all.byId .control }}{{ $s = merge $s (dict "control" (printf "HASC-%s" $c.cid) "level" $c.level) }}
+      {{- else }}{{ $s = merge $s (dict "title" (.title | replaceRE `[.:,]$` "") "level" .level) }}{{ end }}
+      {{- $steps = $steps | append $s }}
+    {{- end }}
+    {{- $phases = $phases | append (dict "title" .title "when" (split (.when | default "") " " | complement (slice "")) "steps" $steps) }}
+  {{- end }}
+  {{- $walks = $walks | append (dict "title" .Title "url" .Permalink "markdown" (.OutputFormats.Get "markdown").Permalink "questions" $qs "phases" $phases) }}
+{{- end -}}
+{{- dict
+  "schema" 1
+  "name" "HASC: Home Assistant Security Controls for integrations, cards and apps"
+  "note" "A community catalog, not an official Home Assistant or Open Home Foundation project."
+  "version" site.Params.hasc.version
+  "status" site.Params.hasc.status
+  "url" (site.GetPage "/security/controls").Permalink
+  "about" (dict
+    "id" "Cite a control by its id, such as HASC-CI-4. IDs are never reused. A dropped control stays in this list with withdrawn set to true, level null, and replaced_by listing the controls that cover it now."
+    "level" "Each level needs everything in the levels below it."
+    "level_marker" "True when anyone can check the control from outside the project. A level is graded on these controls only."
+    "applies_to" "The kinds of project the control applies to."
+    "why" "What goes wrong without the control, with a real incident where one fits. Empty for controls not written up yet."
+    "when" "A walk-through step or phase with when applies only for those answers, written question:answer. Any one of them is enough. Empty means always.")
+  "levels" $levels
+  "families" $families
+  "controls" $controls
+  "walk_throughs" $walks
+  | jsonify (dict "indent" "  ") -}}

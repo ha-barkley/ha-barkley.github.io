@@ -1,0 +1,4 @@
+{{- /* An SVG path for a bar with rounded top corners. Takes x, y (top), w, h, r. */ -}}
+{{- $r := math.Min .r .h -}}
+{{- $x := .x }}{{ $y := .y }}{{ $w := .w }}{{ $h := .h -}}
+{{- return printf "M%.1f %.1fV%.1fQ%.1f %.1f %.1f %.1fH%.1fQ%.1f %.1f %.1f %.1fV%.1fZ" $x (add $y $h) (add $y $r) $x $y (add $x $r) $y (sub (add $x $w) $r) (add $x $w) $y (add $x $w) (add $y $r) (add $y $h) -}}

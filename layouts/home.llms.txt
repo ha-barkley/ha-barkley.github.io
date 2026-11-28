@@ -1,0 +1,22 @@
+{{- /* /llms.txt (llmstxt.org): an index of the site's Markdown copies for coding assistants, in
+  the order of the top menu and each section's sidebar. */ -}}
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+This site has Barkley's docs, HASC (the Home Assistant Security Controls for integrations, cards and apps), a report on the Home Assistant Marketplace in 2026 and the disclosure.yaml spec. HASC is a community catalog, not an official Home Assistant or Open Home Foundation project. Every page below is plain Markdown. The HTML version of each is at the same address without index.md.
+{{ range site.Menus.main }}{{ with .Page }}
+## {{ if eq .Section "security" }}Security controls (HASC){{ else if eq .Section "docs" }}Barkley docs{{ else }}{{ .Title }}{{ end }}
+{{ range partial "bookpages.html" . }}
+{{- $md := .OutputFormats.Get "markdown" -}}
+{{- $d := .Params.lede | default .Params.summary | default .Description -}}
+{{- /* A page without a lede or summary is described by the first sentence of its first paragraph. */ -}}
+{{- if $d }}{{ $d = $d | markdownify | plainify | htmlUnescape }}{{ else }}
+  {{- with index (findRESubmatch `(?s)<p>(.*?)</p>` .Content 1) 0 }}{{ $d = index (findRE `(?s)^.*?[.!?](?:\s|$)` (index . 1 | plainify | htmlUnescape) 1) 0 | default "" | strings.TrimSpace }}{{ end }}
+{{- end }}
+- [{{ .Title }}]({{ $md.Permalink }}){{ with $d }}: {{ . | replaceRE `\s+` " " | replaceRE `[“”]` `"` | replaceRE `[‘’]` "'" }}{{ end }}
+{{- end }}
+{{- if eq .Section "security" }}
+- [The catalog as JSON]({{ (.OutputFormats.Get "hasc").Permalink }}): every control's ID, title, family, level, whether it's a level marker, what it applies to and its page, plus each walk-through's steps in order.
+{{- end }}
+{{ end }}{{ end -}}

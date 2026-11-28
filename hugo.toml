@@ -1,0 +1,74 @@
+baseURL = "https://ha-barkley.github.io/"
+locale = "en"
+title = "Barkley"
+# No theme: every layout is in this repo, so nothing third-party renders the pages.
+disableKinds = ["taxonomy", "term", "rss"]
+enableRobotsTXT = true
+
+# Every page also has a Markdown copy (index.md) for people who use a coding assistant, and the
+# home page has /llms.txt, an index of those copies. The Security section adds /security/hasc.json.
+[outputFormats.markdown]
+  mediaType = "text/markdown"
+  baseName = "index"
+  isPlainText = true
+  rel = "alternate"
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+[outputFormats.hasc]
+  mediaType = "application/json"
+  baseName = "hasc"
+  isPlainText = true
+  notAlternative = true
+[outputs]
+  home = ["html", "llms"]
+  section = ["html", "markdown"]
+  page = ["html", "markdown"]
+
+[markup.goldmark.renderer]
+  # Markdown may not carry raw HTML. Boxes and charts come from shortcodes in layouts/.
+  unsafe = false
+[markup.goldmark.parser.attribute]
+  block = true
+[markup.highlight]
+  # No syntax coloring: it would need inline styles or another stylesheet.
+  codeFences = false
+
+[params]
+  repo = "https://github.com/SeriesOfTubez/ha-barkley"
+  # The HASC catalog's version, in /security/hasc.json. Bump it when a control is added,
+  # withdrawn or changes level.
+  hasc = { version = "0.1", status = "draft" }
+  description = "Barkley reads the code of Home Assistant Marketplace integrations and cards and tells you what it found."
+
+[[menus.main]]
+  name = "Docs"
+  pageRef = "/docs"
+  weight = 10
+[[menus.main]]
+  name = "Security"
+  pageRef = "/security"
+  weight = 20
+[[menus.main]]
+  name = "Marketplace 2026"
+  pageRef = "/marketplace/2026"
+  weight = 30
+[[menus.main]]
+  name = "disclosure.yaml"
+  pageRef = "/disclosure"
+  weight = 40
+  [menus.main.params]
+    mono = true
+
+[security]
+  # The security pages are our own HTML (content/security/*.html), so HTML content is allowed.
+  # Org stays blocked, as in Hugo's default.
+  allowContent = ["! ^text/org$"]
+[security.exec]
+  # The build runs no external programs (no Sass, PostCSS or Node).
+  allow = ["^$"]
+[security.http]
+  # Hugo never needs to fetch anything while building this site.
+  urls = ["none://"]

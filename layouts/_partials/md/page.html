@@ -1,0 +1,23 @@
+{{- /* A page as Markdown: its index.md, and what "Copy as Markdown" copies on most pages.
+  Walk-throughs and the checklist are built from their data (md/journey.html, md/checklist.html),
+  so a copy can follow the reader's answers and target level. */ -}}
+{{- $p := . -}}
+{{- if eq $p.Layout "journey" }}{{ return (partial "md/journey.html" $p).full }}{{ end -}}
+{{- if eq $p.Layout "checklist" }}{{ return (partial "md/checklist.html" $p).full }}{{ end -}}
+{{- $b := $p.Content | string -}}
+{{- /* On a family page, each control gets a heading with its ID and a line with its level. */ -}}
+{{- if $p.Params.family }}
+  {{- $all := (partialCached "hasc/controls.html" "all").byId }}
+  {{- range findRESubmatch `(?s)<li data-id="([a-z0-9-]+)"[^>]*>(?:<input[^>]*>)?<div>(.*?)</div></li>` $b }}
+    {{- $b = replace $b (index . 0) (printf "<!--c-->%s<!--/c-->" (partial "md/control.html" (dict "c" (index $all (index . 1))))) 1 }}
+  {{- end }}
+  {{- $b = replaceRE `<ol class="steps">\s*<!--c-->` "" $b | replaceRE `<!--/c-->\s*</ol>` "" }}
+{{- end -}}
+{{- if eq $p.Layout "catalog" }}{{ $b = printf "%s%s" $b (partial "catalog.html" $p) }}{{ end -}}
+{{- if and $p.IsSection (where $p.RegularPages "Params.finding" "!=" nil) }}{{ $b = printf "%s%s" $b (partial "findings.html" $p) }}{{ end -}}
+{{- with $p.Params.todo }}
+  {{- $b = printf "%s<h2>What to do</h2>" $b }}
+  {{- range . }}{{ with .text }}{{ $b = printf "%s<p>%s</p>" $b (. | markdownify) }}{{ end }}{{ end }}
+  {{- if not (index . 0).text }}{{ $l := slice }}{{ range . }}{{ $l = $l | append (printf `<a href="%s">%s</a>` .url .title) }}{{ end }}{{ $b = printf "%s<p>The controls that cover this: %s.</p>" $b (delimit $l ", " " and ") }}{{ end }}
+{{- end -}}
+{{- return (printf "%s\n\n%s\n" (partial "md/head.html" $p) (partial "md/convert.html" $b)) -}}

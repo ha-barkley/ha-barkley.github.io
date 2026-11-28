@@ -1,0 +1,133 @@
+---
+title: "Checks in CI"
+weight: 12
+navLabel: "Checks in CI"
+group: "Controls"
+eyebrow: "Controls · CI"
+family: "CI"
+url: "/security/controls/ci/"
+lede: "GitHub runs most of these for free on public repositories. Some are a switch in Settings; the rest are a short workflow file."
+---
+<div class="seen"><b>From the 2026 sweep</b>909 of 6,753 apps (13.5%) run a security scanner, and 1,602 (23.7%) use Dependabot or Renovate to keep libraries current. 824 apps (12%) use a library version with a newer release out. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
+  <h2>Controls</h2>
+  <ol class="steps">
+    <li data-id="ci-1"><input type="checkbox" aria-label="Done" data-step="ci-1" id="ci-1"><div><p><a class="cid" href="/security/controls/ci/#ci-1">CI-1</a><span class="lvl">Level 1 (or a security workflow)</span><a class="vis" href="/security/#levels">Level marker</a><strong>Turn on CodeQL default setup.</strong> Settings → Advanced Security → Code scanning → CodeQL analysis → Set up → Default. It picks up Python, JavaScript and TypeScript, and your workflow files, and runs on every pull request.</p></div></li>
+    <li data-id="ci-2"><input type="checkbox" aria-label="Done" data-step="ci-2" id="ci-2"><div><p><a class="cid" href="/security/controls/ci/#ci-2">CI-2</a><span class="lvl">Level 1</span><a class="vis" href="/security/#levels">Level marker</a><strong>Turn on Dependabot alerts and security updates</strong> in the same Settings page, then add version updates for your package files and your workflow actions.</p>
+      <div class="code"><div class="file">.github/dependabot.yml<button type="button">Copy</button></div><pre>version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "npm"        # cards: package.json and its lockfile
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7</pre></div>
+      <p>Dependabot doesn't read an integration's <code>manifest.json</code>. The workflow below checks those requirements with pip-audit instead.</p>
+      <p><code>cooldown</code> makes Dependabot wait until a release is 7 days old before proposing it. It only delays version updates; security updates still arrive straight away.</p></div></li>
+    <li data-id="ci-3"><input type="checkbox" aria-label="Done" data-step="ci-3" id="ci-3"><div><p><a class="cid" href="/security/controls/ci/#ci-3">CI-3</a><span class="lvl">Level 1</span><strong>Turn on secret scanning and push protection.</strong> Settings → Advanced Security. Push protection stops a push that contains a known token format before it reaches GitHub.</p></div></li>
+    <li data-id="ci-4"><input type="checkbox" aria-label="Done" data-step="ci-4" id="ci-4"><div><p><a class="cid" href="/security/controls/ci/#ci-4">CI-4</a><span class="lvl">Level 1 (or CodeQL)</span><a class="vis" href="/security/#levels">Level marker</a><strong>Add a security workflow</strong> that runs on pull requests and on main. This one is for an integration; for a card, swap pip-audit for <code>npm audit --omit=dev</code>.</p>
+      <div class="code"><div class="file">.github/workflows/security.yaml<button type="button">Copy</button></div><pre>name: Security
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  dependency-review:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: moderate
+  pip-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pip-audit==2.10.1
+      - name: Check the integration's requirements
+        run: |
+          jq -r '.requirements // [] | .[]' custom_components/your_domain/manifest.json > requirements.txt
+          if [ -s requirements.txt ]; then pip-audit -r requirements.txt; fi
+  ruff-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/ruff-action@v4.1.0
+        with:
+          args: check --select S</pre></div>
+      <p>ruff-action has no <code>v4</code> tag, only exact versions such as <code>v4.1.0</code>, so it's pinned to one here.</p>
+      <p>pip-audit sometimes reports a vulnerability that has no fixed version yet, so there's nothing to upgrade to and the job keeps failing. Check whether it affects how your integration uses the library. If it doesn't, skip that one finding with <code>--ignore-vuln ID</code> and a comment saying why. An unpinned requirement resolves to its newest version on every run, so the result can change without a commit. <a href="/security/controls/dependencies/">Dependencies</a> covers pinning.</p></div></li>
+    <li data-id="ci-5"><input type="checkbox" aria-label="Done" data-step="ci-5" id="ci-5"><div><p><a class="cid" href="/security/controls/ci/#ci-5">CI-5</a><span class="lvl">Level 1</span><strong>Validate against Home Assistant's own rules</strong> with hassfest and the Marketplace's validation action.</p>
+      <div class="code"><div class="file">.github/workflows/validate.yaml<button type="button">Copy</button></div><pre>name: Validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  hassfest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: home-assistant/actions/hassfest@master
+  marketplace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: integration</pre></div>
+      <p>For a card, leave out the hassfest job, which only checks integrations, and set <code>category: plugin</code>, the Marketplace's name for dashboard cards.</p></div></li>
+    <li data-id="ci-6"><input type="checkbox" aria-label="Done" data-step="ci-6" id="ci-6"><div><p><a class="cid" href="/security/controls/ci/#ci-6">CI-6</a><span class="lvl">Level 1 · optional</span><strong>Optional: catch problems before you commit.</strong> pre-commit hooks run on your machine, so they're a convenience and can be skipped. Keep the CI checks too.</p>
+      <div class="code"><div class="file">.pre-commit-config.yaml<button type="button">Copy</button></div><pre>repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6         # use the newest release
+    hooks:
+      - id: ruff-check
+        args: [--extend-select, S]
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks</pre></div></div></li>
+  </ol>
+  <h2>Keep the workflows and their tokens safe</h2>
+  <p>Every workflow run gets a token that can act on your repository, and every action and script in the run can use it. These steps keep that token weak and keep strangers' text from running as code.</p>
+  <ol class="steps">
+    <li data-id="ci-7"><input type="checkbox" aria-label="Done" data-step="ci-7" id="ci-7"><div><p><a class="cid" href="/security/controls/ci/#ci-7">CI-7</a><span class="lvl">Level 1</span><strong>Give workflows read-only tokens.</strong> Set <code>permissions: contents: read</code> at the top of every workflow and widen it only in the job that needs more. Then make read-only the default under Settings → Actions → General → Workflow permissions, and untick <em>Allow GitHub Actions to create and approve pull requests</em>. Repositories created since 2023 start read-only, but older ones may still give every workflow write access.</p></div></li>
+    <li data-id="ci-8"><input type="checkbox" aria-label="Done" data-step="ci-8" id="ci-8"><div><p><a class="cid" href="/security/controls/ci/#ci-8">CI-8</a><span class="lvl">Level 1</span><strong>Keep untrusted text out of <code>run:</code> lines.</strong> An issue title, a pull request title or a branch name is chosen by whoever opens it. Written straight into a <code>run:</code> line with <code>${{ }}</code>, it runs as a shell command with your token. Pass it through <code>env:</code> instead, so the shell treats it as text.</p>
+      <div class="pair">
+        <div class="code"><div class="file"><span><span class="tag ok">Do</span> pass it as a variable</span><button type="button">Copy</button></div><pre>- name: Log the new issue
+  env:
+    TITLE: ${{ github.event.issue.title }}
+  run: echo "New issue: $TITLE"</pre></div>
+        <div class="code"><div class="file"><span><span class="tag no">Don't</span> write it into the command</span><button type="button">Copy</button></div><pre>- name: Log the new issue
+  run: echo "New issue: ${{ github.event.issue.title }}"</pre></div>
+      </div></div></li>
+    <li data-id="ci-9"><input type="checkbox" aria-label="Done" data-step="ci-9" id="ci-9"><div><p><a class="cid" href="/security/controls/ci/#ci-9">CI-9</a><span class="lvl">Level 1</span><strong>Never run a pull request's code in a <code>pull_request_target</code> workflow.</strong> That trigger runs with your secrets and a token that can write, so checking out the pull request's code hands both to whoever opened it. Use <code>pull_request</code> for anything that builds or tests contributed code. <code>actions/checkout</code> v7 refuses this by default.</p></div></li>
+    <li data-id="ci-10"><input type="checkbox" aria-label="Done" data-step="ci-10" id="ci-10"><div><p><a class="cid" href="/security/controls/ci/#ci-10">CI-10</a><span class="lvl">Level 2</span><strong>Pin actions to a full commit SHA.</strong> A tag like <code>@v7</code> can be moved to different code by whoever controls the action, and your next run uses it with your token. The examples here use version tags and branch names so they're easier to read. Dependabot keeps pinned SHAs current when an action publishes new releases.</p><p>Some Home Assistant actions are updated on a branch instead. <code>hacs/action</code> hasn't tagged a release since 2022, and hassfest only started tagging in November 2026. Pin these to a commit SHA from their default branch, not to the old release, and check them for new commits every month or so.</p></div></li>
+    <li data-id="ci-11"><input type="checkbox" aria-label="Done" data-step="ci-11" id="ci-11"><div><p><a class="cid" href="/security/controls/ci/#ci-11">CI-11</a><span class="lvl">Level 2</span><strong>Don't leave the token behind after checkout.</strong> <code>actions/checkout</code> saves the token so later <code>git</code> commands work, which also hands it to every later step. Turn that off unless a later step pushes.</p>
+      <div class="code"><div class="file">.github/workflows/security.yaml (part)<button type="button">Copy</button></div><pre>- uses: actions/checkout@v7
+  with:
+    persist-credentials: false</pre></div></div></li>
+    <li data-id="ci-12"><input type="checkbox" aria-label="Done" data-step="ci-12" id="ci-12"><div><p><a class="cid" href="/security/controls/ci/#ci-12">CI-12</a><span class="lvl">Level 2</span><strong>Use a GitHub App token instead of a personal access token.</strong> When the built-in token can't do something, such as triggering another workflow, create a GitHub App with only the permissions it needs and install it on the repositories that need it. <code>actions/create-github-app-token</code> turns it into a token that expires after an hour. The app's private key is still a stored secret, but each token reaches only what you picked, and nothing is tied to your own account.</p></div></li>
+    <li data-id="ci-13"><input type="checkbox" aria-label="Done" data-step="ci-13" id="ci-13"><div><p><a class="cid" href="/security/controls/ci/#ci-13">CI-13</a><span class="lvl">Level 2</span><strong>Check your workflows with zizmor.</strong> It finds the problems above, such as untrusted text in <code>run:</code> lines, broad tokens, unpinned actions and credentials left behind. Run <code>uvx zizmor .github/workflows/</code> before you push, or add it to your security workflow.</p></div></li>
+  </ol>
+  <div class="check"><h3>Check it worked</h3><p>Open a pull request that pins an old library with a known vulnerability in <code>manifest.json</code>. pip-audit should fail. For a card, add it to <code>package.json</code> instead, and dependency review and npm audit should both fail. CodeQL's check should run on the pull request.</p></div>
+  <p class="barkley">Barkley lists the security scanners, update bots and pre-commit hooks it finds in a repository.</p>

@@ -1,0 +1,12 @@
+{{- /* Generated at build time from data/journeys/*.yaml and appended to site.css (see head.html).
+  For each `when` used by a phase or a step: hide it unless one of its answers is picked. */ -}}
+{{- $whens := slice -}}
+{{- range $name, $j := hugo.Data.journeys }}{{ range $j.phases }}
+  {{- with .when }}{{ $whens = $whens | append . }}{{ end }}
+  {{- range .steps }}{{ with .when }}{{ $whens = $whens | append . }}{{ end }}{{ end }}
+{{- end }}{{ end -}}
+/* Walk-through answers (generated) */
+{{ range uniq $whens -}}
+{{- $ids := slice }}{{ range split . " " }}{{ $kv := split . ":" }}{{ $ids = $ids | append (printf "#q-%s-%s:checked" (index $kv 0) (index $kv 1)) }}{{ end -}}
+.journey:not(:has({{ delimit $ids ", " }})) [data-when="{{ . }}"] { display: none; }
+{{ end -}}

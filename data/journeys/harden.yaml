@@ -1,0 +1,197 @@
+# Walk-through: harden a project people already use. See new-org.yaml for the format. A step can
+# add `breaks` ("What can break") and `undo` ("To undo") in Markdown under the guide's text.
+# Order: turn on what only reports, fix what it finds, then make checks block.
+label: "About your project"
+questions:
+  - id: kind
+    legend: "What is it?"
+    options:
+      - { value: integration, label: "An integration", default: true }
+      - { value: card, label: "A dashboard card" }
+      - { value: app, label: "An app (add-on)" }
+  - id: home
+    legend: "Where does the repository live?"
+    options:
+      - { value: personal, label: "My own account", default: true }
+      - { value: org, label: "An organization with a security configuration" }
+phases:
+  - title: "Turn on the checks that only report"
+    intro: "None of these blocks anything yet. They show you what's already there, so you can fix it before anything starts failing."
+    steps:
+      - id: j-hd-apply
+        level: 1
+        when: "home:org"
+        title: "Apply your organization's configuration to this repository."
+        body: "A repository that was moved into the organization doesn't get it automatically. On the organization's Settings → Advanced Security → Configurations page, open the Repositories tab and select this repository's checkbox. Then choose Apply configuration, pick your configuration, and choose Apply."
+        breaks: "Push protection starts rejecting pushes that contain a token it recognizes."
+      - control: pol-1
+        when: "home:personal"
+      - control: ci-1
+        when: "home:personal"
+      - control: ci-3
+        when: "home:personal"
+        breaks: "A push that contains a token GitHub recognizes is rejected. If it's a test value, you can bypass the block and give a reason. If it's real, revoke it, as the next phase describes."
+        undo: "Turn push protection off on the same page."
+      - control: ci-2
+        breaks: "Nothing breaks, but expect several pull requests in the first week. They're only proposals until you merge them."
+        undo: "Delete `.github/dependabot.yml` to stop version updates."
+      - control: dep-4
+
+  - title: "Add the files people look for"
+    intro: "These change nothing for the people who use your app."
+    steps:
+      - control: pol-2
+      - control: repo-2
+      - control: repo-1
+      - control: repo-5
+      - control: repo-3
+        breaks: "Nothing, but a `.gitignore` doesn't remove files that are already committed. Run `git ls-files` and look for anything secret, such as `.env` or a key file."
+
+  - title: "Fix what the checks find"
+    intro: "Give the checks a few days, then work through the repository's Security and quality tab. Fix or dismiss what's there before the later phases make checks block, or every pull request will fail on old findings."
+    steps:
+      - control: sec-5
+        note: "Do this first, for anything secret scanning found and anything secret in `git ls-files`."
+      - id: j-hd-alerts
+        level: 1
+        title: "Work through the other alerts."
+        body: "Update the packages Dependabot flags, and fix each code scanning alert or dismiss it with a reason. Close the Dependabot pull requests you don't want, and it won't propose that version again."
+      - control: dep-3
+        breaks: "An integration's exact pin can clash with a version Home Assistant or another integration needs, and then Home Assistant can't install your integration's requirements. Test with the current Home Assistant release."
+        undo: "Loosen the pin and release again."
+      - control: dep-1
+        when: "kind:integration"
+        breaks: "Your integration then uses Home Assistant's version of the package, which may differ from the one you tested with."
+        undo: "Put the requirement back."
+      - control: dep-2
+      - control: dep-6
+
+  - title: "Review the integration's code"
+    when: "kind:integration"
+    intro: "Change one thing per release, so a user who hits a problem can tell what changed."
+    steps:
+      - control: int-1
+        breaks: "If the code installed a package while it ran, that package now has to be in `manifest.json`, or the integration fails to load."
+      - control: int-2
+        breaks: "Anything that called the page without logging in, such as a device or a phone app, now gets 401 Unauthorized. Move those callers to a webhook first."
+        undo: "Turn `requires_auth` off again for that view."
+      - control: int-3
+        breaks: "Users lose what the old file held unless you move it across. Read the old file once, save it with the storage helper, then delete it."
+      - control: int-4
+        breaks: "Devices with self-signed certificates stop connecting until their users turn on the option this step describes."
+      - control: int-5
+        breaks: "`yaml.safe_load` refuses Python-specific tags that `yaml.load` accepted. Files your own code wrote are usually fine."
+      - control: int-6
+      - control: sec-1
+        breaks: "Existing setups keep their credentials wherever they are now, such as `configuration.yaml`. Add an import step so they move into a config entry, or users have to set the integration up again."
+      - control: sec-2
+
+  - title: "Review the card's code"
+    when: "kind:card"
+    intro: "Change one thing per release, so a user who hits a problem can tell what changed."
+    steps:
+      - control: card-1
+        breaks: "The card file gets bigger, because the library is now inside it."
+      - control: card-2
+        breaks: "Calls the card made to an outside service stop working until an integration makes them for it."
+      - control: card-3
+        breaks: "Text that used to render as HTML, such as a formatted attribute, now shows as plain text."
+      - control: card-4
+
+  - title: "Review the app's config"
+    when: "kind:app"
+    intro: "Change one thing per release, so a user who hits a problem can tell what changed."
+    steps:
+      - control: app-1
+        breaks: "A feature that used the access you removed stops working, for example one that read a host folder or talked to Docker. Test each feature on a real install first."
+        undo: "Put the option back in `config.yaml` and release again."
+      - control: app-2
+        breaks: "Anyone who opened the app at `http://<host>:<port>` has to open it from the Home Assistant sidebar instead, and anything that called that port directly stops reaching it."
+        undo: "Add the port back under `ports:` in `config.yaml`."
+      - control: app-3
+        breaks: "A profile that's too strict stops the app from reading or writing what it needs. The denials show in the host's logs."
+        undo: "Loosen the profile for that path, or set `apparmor: false` while you fix it."
+      - control: app-4
+        breaks: "A newer base image can change package versions, and a non-root user can't write to folders root owned. Test the image before you release it."
+
+  - title: "Make your workflows safe"
+    intro: "Change one workflow at a time and watch its next run."
+    steps:
+      - control: ci-7
+        breaks: "A job that writes, such as one that pushes, comments or publishes a release, fails with a 403 error."
+        undo: "Give that job the permission it needs in its own `permissions:` block, instead of widening the whole workflow."
+      - control: ci-8
+      - control: ci-9
+        breaks: "A workflow moved to `pull_request` no longer gets your secrets for pull requests from forks. That's the point. A job that only labels or comments can stay on `pull_request_target`, as long as it never checks out the pull request's code."
+      - control: ci-10
+        breaks: "A wrong SHA fails the run straight away, so you'll notice. Dependabot keeps the pins current after that."
+      - control: ci-11
+        breaks: "A later step that pushes, such as one that commits a version bump, fails."
+        undo: "Turn it back on in that job only."
+      - control: ci-4
+        when: "kind:integration kind:card"
+        breaks: "Nothing blocks yet. Its first runs may fail on existing problems, so fix those before you require it."
+      - control: ci-4
+        when: "kind:app"
+        note: "For an app, keep the dependency review job, and point the audit job at the app's own `requirements.txt` or `package.json`, if it has one. `manifest.json` is an integration's file."
+        breaks: "Nothing blocks yet. Its first runs may fail on existing problems, so fix those before you require it."
+      - control: dep-5
+        note: "The security workflow above does this."
+      - control: ci-5
+        when: "kind:integration kind:card"
+        breaks: "hassfest and the Marketplace check may fail on things that worked before, such as a missing key in `manifest.json`. Nothing blocks until you require them."
+      - control: ci-5
+        when: "kind:app"
+        note: "For an app, leave out both jobs. hassfest only checks integrations, and the Marketplace action only checks integrations and cards. `frenck/action-addon-linter` checks an app's `config.yaml` instead."
+        breaks: "The linter may fail on things that worked before. Nothing blocks until you require it."
+      - control: ci-13
+      - control: ci-12
+        breaks: "A step that used the old token, such as one that pushes or starts another workflow, fails until it uses the app's token."
+        undo: "Point the step back at the old secret, then revoke that token once the app's token works."
+
+  - title: "Make the checks block"
+    intro: "Do this once the checks pass on main. From here, a failing check stops a merge."
+    steps:
+      - control: gate-3
+        breaks: "A check that was failing quietly now fails for real. Fix what it finds first."
+      - control: br-1
+        breaks: "Pushing straight to main is rejected, for you and for any workflow or tool that commits to main."
+        undo: "Set the ruleset's Enforcement to *Disabled*. It keeps its settings, so you can turn it back on."
+      - control: gate-2
+        breaks: "A required check that doesn't run on a pull request, for example because its job was renamed or skipped by a path filter, leaves the pull request waiting forever."
+        undo: "Remove that check from the ruleset's list."
+      - control: gate-1
+        breaks: "Code scanning alerts of High or higher in the changed code block the merge. Fix or dismiss the existing ones first."
+      - control: br-3
+      - control: gate-4
+
+  - title: "Release from CI"
+    intro: "Switch with your next release. Keep notes on the old way until a release from CI has worked."
+    steps:
+      - control: rel-1
+        breaks: "Users get whatever the new workflow publishes, so install the first one yourself before you announce it."
+        undo: "Publish the next release the old way. For an integration, also remove `zip_release` and `filename` from `hacs.json`, and the Marketplace installs from the repository again."
+        note: "For an app, the release is its container image. Build and push the image in the workflow and name it as `image` in `config.yaml`. Without `image`, each user's Home Assistant builds the Dockerfile itself."
+      - control: rel-4
+        when: "kind:card"
+      - control: rel-2
+      - control: sec-4
+        breaks: "With trusted publishing set up, a publish from anywhere else, such as your laptop, is refused."
+        undo: "Remove the trusted publisher on PyPI or npm and go back to a token."
+      - control: br-4
+        breaks: "With *Restrict creations* on, nobody outside the bypass list can push a release tag, and that includes you until the Repository admin role is on it."
+        undo: "Set the ruleset's Enforcement to *Disabled*."
+      - control: rel-3
+        breaks: "A published release can't be changed, so a forgotten file means a new version. Releases published while it's on stay that way even if you turn it off later."
+        undo: "Turn it off for future releases. The ones already published stay immutable."
+
+  - title: "Plan for the long run"
+    intro: "These come up once reports and issues arrive."
+    steps:
+      - control: pol-4
+      - control: repo-4
+      - control: acc-4
+        note: "Commits you made before you started signing stay unsigned. Only new ones show \"Verified\"."
+      - control: acc-5
+      - control: acc-6
+next: "Check where you stand on the [checklist](/security/checklist/?level=3). It lists every step, including the few this walk-through leaves out."

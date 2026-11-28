@@ -1,0 +1,7 @@
+{{- $root := . -}}
+<ol class="findings">
+  {{- range where .RegularPages.ByWeight "Params.finding" "!=" nil }}
+  <li><a href="{{ .RelPermalink }}"><span class="num">{{ .Params.finding }}</span><span><span class="ft">{{ .Title }}</span><span class="fs">{{ .Params.summary }}</span></span></a></li>
+  {{- end }}
+</ol>
+<p class="small">Each finding links to the guide that covers it. Every percentage is shown with the two counts it comes from, and each chart's limits are written under it.{{ with $root.GetPage "about-the-scan" }} <a href="{{ .RelPermalink }}">About the scan</a> covers what was scanned and where AI was used.{{ end }}</p>

@@ -1,0 +1,13 @@
+{{- /* The top of every Markdown copy: title, lede, where it came from and, on the Security pages,
+  what HASC is and how to read a control's level line. */ -}}
+{{- $p := . -}}
+{{- $h := printf "<h1>%s</h1>" $p.Title -}}
+{{- with $p.Params.lede }}{{ $h = printf "%s<p>%s</p>" $h (. | markdownify) }}{{ end -}}
+{{- $h = printf "%s<p>Source: %s</p>" $h $p.Permalink -}}
+{{- if and (eq $p.Section "security") (ne $p.Layout "catalog") }}
+  {{- $h = printf "%s<p>%s</p>" $h `From HASC, the Home Assistant Security Controls for integrations, cards and apps. A community catalog, not an official Home Assistant or Open Home Foundation project.` }}
+  {{- if or $p.Params.family $p.Params.journey (eq $p.Layout "checklist") }}
+  {{- $h = printf "%s<p>%s</p>" $h `Each control has an ID, cited as HASC-CI-4, and a level from 1 to 3. "Level marker" means anyone can check the control from outside the project, and levels are graded on those controls only.` }}
+  {{- end }}
+{{- end -}}
+{{- return (partial "md/convert.html" $h) -}}

@@ -1,0 +1,58 @@
+# Walk-through: secure a new organization. Each step is either a control (`control: id`, shown
+# with the control's own text and sharing its tick) or a short step that only this walk-through
+# needs (`id`, `title`, `body` in Markdown). A phase or step with `when: "question:value"` shows
+# only for that answer; the CSS for it is generated (assets/css/journeys.css). The build fails
+# if a control or an answer doesn't exist.
+questions:
+  - id: size
+    legend: "How many repositories will it hold?"
+    options:
+      - { value: one, label: "One", default: true }
+      - { value: several, label: "Several apps" }
+  - id: moving
+    legend: "Are you moving repositories in from your own account?"
+    options:
+      - { value: "no", label: "No", default: true }
+      - { value: "yes", label: "Yes" }
+phases:
+  - title: "Secure your own account first"
+    intro: "Whoever holds an owner's login controls the organization and every repository in it. If you've done these already, they're ticked."
+    steps:
+      - control: acc-1
+      - control: acc-2
+      - control: acc-3
+  - title: "Create the organization"
+    intro: "Settings made here apply to everyone you add later, so set them while it's just you."
+    steps:
+      - control: org-1
+      - control: org-2
+      - control: org-3
+      - control: org-4
+  - title: "Set what every new repository gets"
+    intro: "Do this before you create any repositories. The default configuration only reaches repositories created after you set it."
+    steps:
+      - control: org-5
+      - control: org-6
+      - id: j-org-pin
+        level: 2
+        title: "Plan to pin actions in every workflow."
+        body: "With SHA pinning required, a workflow that uses a tag like `@v7` or a branch like `@main` fails. When you copy a workflow from these controls, swap each tag for the full commit SHA from the action's releases page. Dependabot then keeps them current ([Pin actions to a full commit SHA](/security/controls/ci/#ci-10))."
+  - title: "Share files across your apps"
+    when: "size:several"
+    intro: "One security policy and one set of issue settings for every app, and a starting point for each new one."
+    steps:
+      - control: org-7
+      - control: org-8
+  - title: "Move your repositories in"
+    when: "moving:yes"
+    intro: "Move one repository at a time, and check it before you move the next."
+    steps:
+      - control: org-9
+  - title: "Check it worked"
+    intro: "A throwaway repository shows whether new repositories really get your settings."
+    steps:
+      - id: j-org-test
+        level: 1
+        title: "Create a test repository and look at its settings."
+        body: "Its Settings → Advanced Security page should show the organization's configuration, with Dependabot alerts, secret scanning, push protection, private reporting and CodeQL turned on. If you set an Actions policy, its Settings → Actions → General page should show it too. Delete the test repository afterwards."
+next: "Next, create the organization's first repository. [Secure a new project](/security/walk-throughs/new-project/) walks you through it."

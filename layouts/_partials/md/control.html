@@ -1,0 +1,19 @@
+{{- /* One control (or a walk-through's own step) as HTML for the Markdown copy: a heading with its
+  ID and title, a line with its level, whether it's a level marker and what it applies to, then its
+  text. Takes (dict "c" control "only" "A dashboard card" "extra" "<p>…</p>"); only and extra are
+  optional. A title that's a whole sentence moves to the heading; one that runs on into its
+  paragraph ("Turn on Dependabot alerts in the same Settings page, …") stays in the text too. */ -}}
+{{- $c := .c -}}
+{{- $kn := dict "integration" "integrations" "card" "cards" "app" "apps" -}}
+{{- $meta := slice $c.lvl -}}
+{{- with $c.vis }}{{ $meta = $meta | append . }}{{ end -}}
+{{- with $c.kinds }}{{ $k := slice }}{{ range . }}{{ $k = $k | append (index $kn .) }}{{ end }}{{ $meta = $meta | append (printf "Applies to %s" (delimit $k ", " " and ")) }}{{ end -}}
+{{- with .only }}{{ $meta = $meta | append (printf "Only for: %s" .) }}{{ end -}}
+{{- $t := $c.title -}}
+{{- $b := replaceRE `(?s)^<p>.*?<strong>` "<p><strong>" $c.body 1 -}}
+{{- if findRE `[.:!?]$` $t }}
+  {{- $b = replace $b (printf "<p><strong>%s</strong>" $t) "<p>" 1 | replaceRE `^<p>\s+` "<p>" | replaceRE `^<p></p>` "" -}}
+{{- end -}}
+{{- $name := $t | replaceRE `[.:,]$` "" -}}
+{{- with $c.cid }}{{ $name = printf "%s: %s" . $name }}{{ end -}}
+{{- return (printf `<h3>%s</h3><p><em>%s</em></p>%s%s` $name (delimit $meta " · ") $b (.extra | default "")) -}}

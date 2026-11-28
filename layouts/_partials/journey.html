@@ -1,0 +1,74 @@
+{{- /* A walk-through: phases of steps in order, from data/journeys/<name>.yaml. A step that names a
+  `control` shows that step's own text from the guides (read from their HTML at build time) and shares
+  its tick with the guide and the checklist. A phase or a step with `when: "question:value"` shows
+  only for that answer; several pairs separated by spaces mean any of them. The CSS rules for each
+  `when` are generated from the data (assets/css/journeys.css), so nothing here needs JavaScript.
+  A step may add `note`, `breaks` and `undo` (Markdown) under the guide's text. */ -}}
+{{- $j := index hugo.Data.journeys .Params.journey -}}
+{{- if not $j }}{{ errorf "journey: no data/journeys/%s.yaml" .Params.journey }}{{ end -}}
+{{- $name := .Params.journey -}}
+{{- /* The Markdown copy in pieces, one beside each phase and step, so "Copy as Markdown" (md.js)
+  copies only what's shown. */ -}}
+{{- $md := partial "md/journey.html" . -}}
+{{- /* The pages a link can open in the side panel: the control families, and pages that set peek. */ -}}
+{{- $guides := slice }}{{ range partial "bookpages.html" .CurrentSection }}{{ if or .Params.family .Params.peek }}{{ $guides = $guides | append . }}{{ end }}{{ end -}}
+{{- $controls := (partialCached "hasc/controls.html" "all").byId -}}
+{{- /* Every `when` must name a question and one of its answers. */ -}}
+{{- $answers := slice -}}
+{{- range $j.questions }}{{ $q := . }}{{ range .options }}{{ $answers = $answers | append (printf "%s:%s" $q.id .value) }}{{ end }}{{ end -}}
+{{- $whens := slice -}}
+{{- range $j.phases }}{{ with .when }}{{ $whens = $whens | append . }}{{ end }}{{ range .steps }}{{ with .when }}{{ $whens = $whens | append . }}{{ end }}{{ end }}{{ end -}}
+{{- range $whens }}{{ range split . " " }}{{ if not (in $answers .) }}{{ errorf "journey %s: when %q doesn't match a question's answer" $name . }}{{ end }}{{ end }}{{ end -}}
+<div class="journey" id="journey">
+  <template class="md-chunk" data-head>{{ $md.head }}</template>
+  {{- with $j.questions }}
+  <form class="pick" aria-label="{{ $j.label | default "Your answers" }}">
+    {{- range . }}{{ $q := . }}
+    <fieldset>
+      <legend>{{ $q.legend }}</legend>
+      <div class="seg">
+        {{- range $q.options }}
+        <input type="radio" name="q-{{ $q.id }}" id="q-{{ $q.id }}-{{ .value }}" value="{{ .value }}"{{ if .default }} checked{{ end }}><label for="q-{{ $q.id }}-{{ .value }}">{{ .label }}</label>
+        {{- end }}
+      </div>
+    </fieldset>
+    {{- end }}
+  </form>
+  {{- end }}
+  {{- range $p, $phase := $j.phases }}
+  <section class="phase"{{ with .when }} data-when="{{ . }}"{{ end }}>
+    <template class="md-chunk">{{ (index $md.phases $p).md }}</template>
+    <h2>{{ .title }}</h2>
+    {{- with .intro }}<p class="phase-intro">{{ partial "journey-md.html" . }}</p>{{ end }}
+    <p class="progress" data-count></p>
+    <ol class="steps">
+      {{- range $i, $step := .steps }}
+      {{- $id := .control | default .id }}
+      {{- $lv := .level }}
+      {{- with .control }}{{ with index $controls . }}{{ $lv = .level }}{{ end }}{{ end }}
+      {{- if not $lv }}{{ errorf "journey %s: step %q needs a level" $name $id }}{{ end }}
+      <li data-level="{{ $lv }}"{{ with .when }} data-when="{{ . }}"{{ end }}><input type="checkbox" aria-label="Done" data-step="{{ $id }}" id="j-{{ $p }}-{{ $i }}"><div>
+        {{- if .control }}{{ $c := index $controls .control }}
+        {{- if not $c }}{{ errorf "journey %s: control %q isn't on any control page" $name .control }}{{ end }}
+        {{- if $c.withdrawn }}{{ errorf "journey %s: control %q is withdrawn" $name .control }}{{ end }}
+        {{- $c.body | safeHTML }}
+        {{- else }}
+        <p><strong>{{ .title }}</strong> {{ partial "journey-md.html" .body }}</p>
+        {{- end }}
+        {{- with .note }}<p class="j-note">{{ partial "journey-md.html" . }}</p>{{ end }}
+        {{- if or .breaks .undo }}
+        <dl class="j-risk">
+          {{- with .breaks }}<dt>What can break</dt><dd>{{ partial "journey-md.html" . }}</dd>{{ end }}
+          {{- with .undo }}<dt>To undo</dt><dd>{{ partial "journey-md.html" . }}</dd>{{ end }}
+        </dl>
+        {{- end }}</div><template class="md-chunk" data-step="{{ $id }}">{{ index (index $md.phases $p).steps $i }}</template></li>
+      {{- end }}
+    </ol>
+  </section>
+  {{- end }}
+  {{- with $md.next }}<template class="md-chunk">{{ . }}</template>{{ end }}
+  {{- with $j.next }}
+  <aside class="next">{{ partial "journey-md.html" . }}</aside>
+  {{- end }}
+</div>
+{{ partial "peek.html" (dict "pages" ($guides | append .CurrentSection)) }}

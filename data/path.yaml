@@ -1,0 +1,78 @@
+# The checklist's path through the controls: each level's goal and its controls, grouped into
+# stages in the order to do them. Titles and levels come from the control pages themselves
+# (content/security/*.html); the build fails if a control is missing here, listed twice,
+# or sits under the wrong level.
+levels:
+  - level: 1
+    title: "Basics"
+    goal: "Lock your account and give people a private way to report problems. GitHub's free checks then watch every change."
+    climb: "Already at level 1? Check that each of these is in place before you climb."
+    stages:
+      - title: "Lock your account"
+        steps: [acc-1, acc-2, acc-3]
+      - title: "Set up the organization"
+        org: true
+        steps: [org-1, org-2, org-3, org-4, org-5, org-7, org-9]
+      - title: "Give people a private way to report problems"
+        steps: [pol-1, pol-2, repo-2, pol-4]
+      - title: "Turn on GitHub's checks"
+        steps: [ci-1, ci-4, ci-2, ci-3, ci-5, ci-6]
+      - title: "Keep your workflows safe"
+        steps: [ci-7, ci-8, ci-9]
+      - title: "Keep secrets out"
+        steps: [repo-3, sec-1, sec-2, sec-5]
+      - title: "Keep dependencies few and pinned"
+        steps: [dep-1, dep-2, dep-3, dep-4, dep-5]
+      - title: "Build it safely"
+        steps: [int-1, int-2, int-3, int-4, int-5, int-6, card-1, card-2, card-3, app-1, app-2]
+      - title: "Tell users what to expect"
+        steps: [repo-1, repo-5]
+  - level: 2
+    title: "Checks that block"
+    goal: "Make main the only way in, so every change passes your checks before it reaches anyone."
+    climb: "Already at level 2? Check that each of these is in place before you climb."
+    stages:
+      - title: "Protect main"
+        steps: [br-1, br-3]
+      - title: "Make the checks block"
+        steps: [gate-1, gate-2, gate-3]
+      - title: "Lock down your workflows"
+        steps: [ci-10, ci-11, ci-12, ci-13]
+      - title: "Send signed changes through pull requests"
+        steps: [gate-4, acc-4, acc-5]
+      - title: "Harden your build and your app"
+        steps: [sec-4, dep-6, card-4, app-3, app-4]
+      - title: "Plan for the long run"
+        steps: [acc-6, repo-4]
+      - title: "Share settings across the organization"
+        org: true
+        steps: [org-6, org-8]
+  - level: 3
+    title: "Releases people can check"
+    goal: "Build releases in CI from main and lock them, so what people install matches the code anyone can read."
+    stages:
+      - title: "Build releases in CI"
+        steps: [rel-1, rel-2, rel-4]
+      - title: "Lock published releases"
+        steps: [br-4, rel-3]
+
+# Steps that apply only to some kinds of project. Every other step applies to all of them.
+kinds:
+  int-1: [integration]
+  int-2: [integration]
+  int-3: [integration]
+  int-4: [integration]
+  int-5: [integration]
+  int-6: [integration]
+  sec-1: [integration]
+  sec-2: [integration]
+  dep-1: [integration]
+  card-1: [card]
+  card-2: [card]
+  card-3: [card]
+  card-4: [card]
+  app-1: [app]
+  app-2: [app]
+  app-3: [app]
+  app-4: [app]
+  ci-5: [integration, card]

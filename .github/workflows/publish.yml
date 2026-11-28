@@ -1,0 +1,85 @@
+# Publish the site. Merging to main changes nothing live: a release tag (v*) on main builds the
+# site, records it as a GitHub release with a provenance attestation, and deploys that exact
+# build to GitHub Pages. Each job gets only the permissions it needs.
+#
+# Set up once in the repository's settings (see the guides' "Releases people can check" and
+# "Protect main and your tags"):
+#   - Pages → Source: GitHub Actions.
+#   - Environments → github-pages → Deployment branches and tags: only tags matching v*.
+#   - A tag ruleset for v* with Restrict creations, updates and deletions.
+#   - General → Releases → immutable releases.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and attest the site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read        # to check out the code
+      id-token: write       # to sign the attestation
+      attestations: write   # to store the attestation
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Only publish code that's on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Check the report's numbers
+        run: python3 -I tools/check_numbers.py
+
+      - name: Build with Hugo (the same pinned container as tools/hugo.sh)
+        run: tools/hugo.sh build
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: public
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/artifact.tar
+
+  release:
+    name: Record the build as a release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # to create the release
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+
+      - name: Record the build as a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          mv artifact.tar "site-$TAG.tar"
+          gh release create "$TAG" "site-$TAG.tar" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write          # to deploy the site
+      id-token: write       # deploy-pages proves where the build came from
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

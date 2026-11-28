@@ -1,0 +1,50 @@
+---
+title: "Releases"
+weight: 17
+navLabel: "Releases"
+group: "Controls"
+eyebrow: "Controls · REL"
+family: "REL"
+url: "/security/controls/releases/"
+lede: "Most people install your release, but reviewers and scanners read your repository. If the release is built in CI from code on main, the two match."
+---
+<div class="seen"><b>From the 2026 sweep</b>84 apps ship a release that differs from the repository's code at its tag, 85 released a tag whose commit isn't on main, and 9 ship code that isn't in the repository at all. The version scanned for 3,705 of 6,753 apps (54.9%) wasn't signed. The <a href="/marketplace/2026/releases/">Marketplace report</a> has more on this.</div>
+  <h2>Controls</h2>
+  <ol class="steps">
+    <li data-id="rel-1"><input type="checkbox" aria-label="Done" data-step="rel-1" id="rel-1"><div><p><a class="cid" href="/security/controls/releases/#rel-1">REL-1</a><span class="lvl">Level 3</span><a class="vis" href="/security/#levels">Level marker</a><strong>Build and publish releases from a workflow</strong> instead of your laptop. This one zips an integration, refuses a tag that isn't on main, adds a provenance attestation, and publishes the release with the zip in one step.</p>
+      <div class="code"><div class="file">.github/workflows/release.yaml<button type="button">Copy</button></div><pre>name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Only release code that's on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: Zip the integration
+        run: |
+          cd custom_components/your_domain
+          zip -r "$GITHUB_WORKSPACE/your_domain.zip" .
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: your_domain.zip
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" your_domain.zip --verify-tag --generate-notes</pre></div>
+      <p>Tell the Marketplace to install the zip with <code>"zip_release": true</code> and <code>"filename": "your_domain.zip"</code> in <code>hacs.json</code>. For a card, build the bundle in the workflow and attach the built file instead.</p>
+      <p>The "Only release code that's on main" step catches a tag pushed from the wrong branch by mistake. It can't stop someone with write access. The workflow that runs is the one in the tagged commit, so they could tag a commit whose workflow leaves that step out. A tag ruleset with <em>Restrict creations</em> stops that, because only the people on its bypass list can create release tags (see <a href="/security/controls/branches-and-tags/">Branch and tag protection</a>).</p></div></li>
+    <li data-id="rel-2"><input type="checkbox" aria-label="Done" data-step="rel-2" id="rel-2"><div><p><a class="cid" href="/security/controls/releases/#rel-2">REL-2</a><span class="lvl">Level 3</span><strong>Keep publishing secrets in a release environment.</strong> If the release needs a secret, for example to push an image or publish a package, create an environment under Settings → Environments. Under Deployment branches and tags, allow only your release tags, add the secret to the environment instead of the repository, and add <code>environment: release</code> to the release job. A job started from any other branch or tag can't read it. With the tag ruleset above, only you can start one that can. Trusted publishing, where the registry supports it, needs no secret at all.</p></div></li>
+    <li data-id="rel-3"><input type="checkbox" aria-label="Done" data-step="rel-3" id="rel-3"><div><p><a class="cid" href="/security/controls/releases/#rel-3">REL-3</a><span class="lvl">Level 3 (or a tag ruleset)</span><a class="vis" href="/security/#levels">Level marker</a><strong>Turn on immutable releases</strong> (Settings → General → Releases), so a published release's files and tag can't be swapped later. It applies to releases you publish after turning it on. Because assets can't be added after publishing, the workflow above creates the release and its file together.</p></div></li>
+    <li data-id="rel-4"><input type="checkbox" aria-label="Done" data-step="rel-4" id="rel-4"><div><p><a class="cid" href="/security/controls/releases/#rel-4">REL-4</a><span class="lvl">Level 3</span><strong>Don't commit build output you also release.</strong> If a card's <code>dist/</code> is in the repository, make the release workflow fail when a fresh build doesn't match it.</p></div></li>
+  </ol>
+  <div class="check"><h3>Check it worked</h3><p>Run <code>gh attestation verify your_domain.zip --repo OWNER/REPO</code> on a downloaded release. It should name your workflow and the commit it built from.</p></div>
+  <p class="barkley">Barkley compares the release you'd install with the repository's code at its tag, and checks that the tag is on main.</p>

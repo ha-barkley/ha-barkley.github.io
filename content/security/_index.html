@@ -1,0 +1,71 @@
+---
+title: "Security for Home Assistant developers"
+sideTitle: "Security"
+outputs: ["html", "markdown", "hasc"]
+navLabel: "Start here"
+group: "Get started"
+navFeature: true
+navHint: "The levels, and where to begin"
+eyebrow: "For Marketplace and app developers"
+lede: "Custom integrations run inside Home Assistant with full access, and cards run on the same page as your login. These controls cover how to keep both safe, and the walk-throughs take you through them in order."
+---
+<p>The controls come from what I learned building Barkley, a scanner for Marketplace apps, and from a scan of all 6,753 Marketplace apps in November 2026. The scan found no malware. Mostly it found missing habits that are quick to add. Together they make up the <a href="/security/controls/">Home Assistant Security Controls (HASC)</a>, a community catalog. Each control has an ID, such as CI-4, that you can cite in an issue or a pull request.</p>
+  <h2 id="levels">Levels</h2>
+  <p>Every control belongs to one of three levels, and each level needs everything in the one below. Some controls can be checked from outside your project, such as a security policy or a protected main branch, and those are tagged "Level marker". A scan, Barkley's included, grades a level on its markers, so a project needs every marker up to that level. The controls nobody can check from outside, like two-factor login, belong to their level just the same.</p>
+  <div class="levels">
+    <div class="level">
+      <h3>Level 1 · Basics</h3>
+      <p class="mk">Level markers</p>
+      <ul>
+        <li>A <a href="/security/controls/security-policy/">security policy</a></li>
+        <li><a href="/security/controls/ci/">Dependabot or Renovate</a></li>
+        <li>A <a href="/security/controls/ci/">security scanner in CI</a>, such as CodeQL</li>
+      </ul>
+      <p class="also">Also in level 1: <a href="/security/controls/account/">two-factor login</a> with a passkey, <a href="/security/controls/ci/">push protection</a>, and the other level 1 controls on the <a href="/security/checklist/">checklist</a>.</p>
+    </div>
+    <div class="level">
+      <h3>Level 2 · Checks that block</h3>
+      <p class="mk">Level markers</p>
+      <ul>
+        <li>The <a href="/security/controls/branches-and-tags/">main branch protected</a></li>
+        <li>A <a href="/security/controls/blocking-checks/">required security check</a> that fails on what it finds</li>
+        <li>Changes reach main <a href="/security/controls/blocking-checks/">through pull requests</a></li>
+        <li><a href="/security/controls/account/">Signed commits</a></li>
+      </ul>
+      <p class="also">Also in level 2: a <a href="/security/controls/branches-and-tags/">short bypass list</a>, <a href="/security/controls/account/">vigilant mode</a>, and the other level 2 controls on the <a href="/security/checklist/">checklist</a>.</p>
+    </div>
+    <div class="level">
+      <h3>Level 3 · Releases people can check</h3>
+      <p class="mk">Level markers</p>
+      <ul>
+        <li><a href="/security/controls/branches-and-tags/">Release tags protected</a>, by a tag ruleset or <a href="/security/controls/releases/">immutable releases</a></li>
+        <li>Your <a href="/security/controls/releases/">latest release's tag is on main</a>, and any files attached to it were uploaded by CI</li>
+      </ul>
+      <p class="also">Also in level 3: <a href="/security/controls/releases/">don't commit build output</a> you also release.</p>
+    </div>
+  </div>
+  <p>The <a href="/marketplace/2026/">November 2026 sweep</a> checked these markers, with two exceptions. Signed commits and pull requests became level 2 markers later, and it only counted a security policy kept in the repository itself. 222 of 6,753 apps met the level 1 markers, 46 met level 2's and 14 met level 3's. Another 40 apps require a blocking security check but don't meet level 1; 38 of them have no security policy.</p>
+  <h2 id="where-to-start">Where to start</h2>
+  <p>A walk-through takes you through the controls for one situation, in order:</p>
+  <div class="cards">
+    <a href="/security/walk-throughs/new-organization/"><strong>Secure a new organization</strong><span>The settings every new repository gets, done before the first one.</span></a>
+    <a href="/security/walk-throughs/new-project/"><strong>Secure a new project</strong><span>An integration or a card, from the first commit to the first release.</span></a>
+    <a href="/security/walk-throughs/existing-project/"><strong>Secure an existing project</strong><span>Checks that only report, then fixes, then checks that block, with what can break at each step.</span></a>
+  </div>
+  <p>Or turn on two-factor login first, then <a href="/security/checklist/?level=1">work through level 1</a>. The <a href="/security/checklist/">checklist</a> lists every control for each level in order, and <a href="/security/controls/">All controls</a> lists them by family.</p>
+  <h2 id="families">The controls, by family</h2>
+  <div class="cards">
+    <a href="/security/controls/account/"><strong>Your GitHub account</strong><span>ACC · Two-factor login, fine-grained tokens and signed commits.</span></a>
+    <a href="/security/controls/branches-and-tags/"><strong>Branch and tag protection</strong><span>BR · Rules that keep main and your release tags from being rewritten.</span></a>
+    <a href="/security/controls/ci/"><strong>Checks in CI</strong><span>CI · CodeQL, dependency checks and secret scanning are free for public repos.</span></a>
+    <a href="/security/controls/blocking-checks/"><strong>Checks that block</strong><span>GATE · A failing check is only a warning until main requires it.</span></a>
+    <a href="/security/controls/security-policy/"><strong>Security policy</strong><span>POL · Give people a private way to tell you about a problem.</span></a>
+    <a href="/security/controls/secrets/"><strong>Secrets</strong><span>SEC · Keep tokens out of the repo, the logs and the diagnostics.</span></a>
+    <a href="/security/controls/repository/"><strong>Repository basics</strong><span>REPO · Issue forms, a .gitignore, and closing issues when you fix them.</span></a>
+    <a href="/security/controls/releases/"><strong>Releases</strong><span>REL · Build in CI from main, so the release matches the code.</span></a>
+    <a href="/security/controls/organizations/"><strong>Organizations</strong><span>ORG · Share a project safely and give every repository the same settings.</span></a>
+    <a href="/security/controls/integrations/"><strong>Integrations</strong><span>INT · Keep the login on every page, use the storage helper and never download code.</span></a>
+    <a href="/security/controls/cards/"><strong>Dashboard cards</strong><span>CARD · Bundle your code and keep the login token where it is.</span></a>
+    <a href="/security/controls/dependencies/"><strong>Dependencies</strong><span>DEP · Use fewer packages, pin their versions and keep them updated.</span></a>
+    <a href="/security/controls/apps/"><strong>Apps (add-ons)</strong><span>APP · Ask Home Assistant for only the access the app needs.</span></a>
+  </div>
