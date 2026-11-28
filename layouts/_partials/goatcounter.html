@@ -1,0 +1,10 @@
+{{- /* Page views, counted by GoatCounter (no cookies). count.js is GoatCounter's own script
+     (ISC license), copied unchanged from tag v2.7.0 of github.com/arp242/goatcounter
+     (public/count.js, SHA-256 030ad75a7c80a04107a9b91f79e4b1572da0a583a80a9b67e111b310da11cbe9).
+     It isn't minified, so the published file can be compared with upstream.
+     It sends one request per page view to the endpoint below, allowed by connect-src in head.html.
+     Production builds only, so the live preview never counts. */ -}}
+{{- if and hugo.IsProduction site.Params.goatcounter }}
+{{- $js := resources.Get "js/vendor/goatcounter-count.js" | fingerprint "sha384" }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-goatcounter="{{ site.Params.goatcounter }}/count" defer></script>
+{{- end }}
