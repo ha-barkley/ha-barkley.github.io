@@ -9,7 +9,7 @@ url: "/security/controls/releases/"
 lede: "Most people install your release, but reviewers and scanners read your repository. If the release is built in CI from code on main, the two match."
 ---
 <div class="seen"><b>From the 2026 sweep</b>84 apps ship a release that differs from the repository's code at its tag, 85 released a tag whose commit isn't on main, and 9 ship code that isn't in the repository at all. The version scanned for 3,705 of 6,753 apps (54.9%) wasn't signed. The <a href="/marketplace/2026/releases/">Marketplace report</a> has more on this.</div>
-  <h2>Controls</h2>
+  <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="rel-1"><input type="checkbox" aria-label="Done" data-step="rel-1" id="rel-1"><div><p><a class="cid" href="/security/controls/releases/#rel-1">REL-1</a><span class="lvl">Level 3</span><a class="vis" href="/security/#levels">Level marker</a><strong>Build and publish releases from a workflow</strong> instead of your laptop. This one zips an integration, refuses a tag that isn't on main, adds a provenance attestation, and publishes the release with the zip in one step.</p>
       <div class="code"><div class="file">.github/workflows/release.yaml<button type="button">Copy</button></div><pre>name: Release
@@ -46,5 +46,5 @@ jobs:
     <li data-id="rel-3"><input type="checkbox" aria-label="Done" data-step="rel-3" id="rel-3"><div><p><a class="cid" href="/security/controls/releases/#rel-3">REL-3</a><span class="lvl">Level 3 (or a tag ruleset)</span><a class="vis" href="/security/#levels">Level marker</a><strong>Turn on immutable releases</strong> (Settings → General → Releases), so a published release's files and tag can't be swapped later. It applies to releases you publish after turning it on. Because assets can't be added after publishing, the workflow above creates the release and its file together.</p></div></li>
     <li data-id="rel-4"><input type="checkbox" aria-label="Done" data-step="rel-4" id="rel-4"><div><p><a class="cid" href="/security/controls/releases/#rel-4">REL-4</a><span class="lvl">Level 3</span><strong>Don't commit build output you also release.</strong> If a card's <code>dist/</code> is in the repository, make the release workflow fail when a fresh build doesn't match it.</p></div></li>
   </ol>
-  <div class="check"><h3>Check it worked</h3><p>Run <code>gh attestation verify your_domain.zip --repo OWNER/REPO</code> on a downloaded release. It should name your workflow and the commit it built from.</p></div>
+  <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>Run <code>gh attestation verify your_domain.zip --repo OWNER/REPO</code> on a downloaded release. It should name your workflow and the commit it built from.</p></div>
   <p class="barkley">Barkley compares the release you'd install with the repository's code at its tag, and checks that the tag is on main.</p>

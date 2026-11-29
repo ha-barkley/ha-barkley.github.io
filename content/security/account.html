@@ -9,7 +9,7 @@ url: "/security/controls/account/"
 lede: "Whoever controls your GitHub account controls what every user of your app installs next. Nothing in the repository can protect against a stolen login."
 ---
 <div class="seen"><b>From the 2026 sweep</b>Of the 137 accounts that publish five or more apps, 72 (52.6%) have only ever had one account publish releases. If that one login is stolen, there's no second maintainer to notice or step in. The <a href="/marketplace/2026/accounts-and-reach/">Marketplace report</a> has more on this.</div>
-  <h2>Controls</h2>
+  <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="acc-1"><input type="checkbox" aria-label="Done" data-step="acc-1" id="acc-1"><div><p><a class="cid" href="/security/controls/account/#acc-1">ACC-1</a><span class="lvl">Level 1</span><strong>Turn on two-factor login with a passkey or a security key.</strong></p>
       <p class="why"><b>Why</b> A common way to take over an account is a page that looks like a real login. A password and an authenticator code work on any site you type them into, and a lookalike can pass them straight on to the real one. A passkey or security key only works on the site it was made for. In 2025, phishing like this was used to publish malware from maintainers' accounts on both PyPI and npm (<a href="/security/attacks/#phishing">how it happened</a>).</p>
@@ -55,5 +55,5 @@ gh ssh-key add ~/.ssh/id_ed25519.pub --type signing --title "My laptop"</pre></d
       <p class="why"><b>Why</b> When one person can publish, nobody notices an odd release from that account, and nobody can step in if that person loses access or moves on. If its maintainer leaves without a plan, a project can pass to whoever asks for it. In 2018, someone posing as a maintainer took over the event-stream package on npm and added code that stole from bitcoin wallets (<a href="/security/attacks/#event-stream">how it happened</a>).</p>
       <p>A free GitHub organization lets several people share a project and can require two-factor login for all of them. <a href="/security/controls/organizations/">Organizations</a> covers when it's worth it. If you're on your own, write down in the README who can take over.</p></div></li>
   </ol>
-  <div class="check"><h3>Check it worked</h3><p>Settings → Password and authentication lists a passkey or security key. Settings → Developer settings shows no classic tokens. Your recent commits show "Verified".</p></div>
+  <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>Settings → Password and authentication lists a passkey or security key. Settings → Developer settings shows no classic tokens. Your recent commits show "Verified".</p></div>
   <p class="barkley">Barkley shows who has published an app's releases and flags a release from a new publisher. It can't see how an account is protected.</p>

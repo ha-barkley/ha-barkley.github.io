@@ -244,4 +244,11 @@
       opener = null;
     });
   }
+  // The browser jumps to the address's #heading before this script shows and hides steps, which
+  // can move the heading away, so jump again now.
+  if (location.hash) {
+    let t = null;
+    try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch { /* a malformed hash */ }
+    if (t) t.scrollIntoView();
+  }
 })();

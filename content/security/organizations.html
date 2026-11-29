@@ -10,14 +10,14 @@ lede: "An organization owns repositories the way your own account does, but it c
 ---
 <div class="seen"><b>From the 2026 sweep</b>307 of the 4,424 accounts that publish Marketplace apps (6.9%) are organizations. Among the 137 accounts with five or more apps, 17 are. The <a href="/marketplace/2026/accounts-and-reach/">Marketplace report</a> has more on this.</div>
   <p>These steps apply only if your project is in an organization. A project on a personal account can reach every level without one.</p>
-  <h2>When an organization helps</h2>
+  <h2 id="when-an-organization-helps">When an organization helps</h2>
   <ul class="plain">
     <li>More than one person works on the project.</li>
     <li>You publish several apps and want them all to start with the same settings.</li>
     <li>You might hand the project over one day. Changing who's in an organization is easier than transferring every repository.</li>
   </ul>
   <p>If you maintain one app on your own, you don't need one. Start with <a href="/security/controls/account/">Your GitHub account</a> instead.</p>
-  <h2>What you gain and what it costs</h2>
+  <h2 id="what-you-gain-and-what-it-costs">What you gain and what it costs</h2>
   <p>On the free plan, an organization gives you:</p>
   <ul class="plain">
     <li>Several owners, each with their own login, so nobody shares a password or a token.</li>
@@ -32,7 +32,7 @@ lede: "An organization owns repositories the way your own account does, but it c
     <li>Moving an existing repository in has side effects. GitHub redirects the old address, but container images on ghcr.io don't follow, and the default security configuration isn't applied to a repository you move in.</li>
     <li>It's one more thing to protect. An owner can change or delete every repository in the organization.</li>
   </ul>
-  <h2>Controls</h2>
+  <h2 id="controls">Controls</h2>
   <p>Do these in order, and finish the first five before you create or move any repositories into the organization. The default security configuration only reaches repositories created after you set it.</p>
   <ol class="steps">
     <li data-id="org-1"><input type="checkbox" aria-label="Done" data-step="org-1" id="org-1"><div><p><a class="cid" href="/security/controls/organizations/#org-1">ORG-1</a><span class="lvl">Level 1</span><strong>Secure your own account first, then create the organization from it.</strong> Settings → Organizations → New organization, on the free plan. Whoever holds an owner's login controls the organization, so do the steps in <a href="/security/controls/account/">Your GitHub account</a> before this one.</p></div></li>
@@ -79,4 +79,4 @@ lede: "An organization owns repositories the way your own account does, but it c
       <p>A template only copies files. Each new repository still needs its own rulesets for main and tags. Set them up once, export them (Settings → Rules → Rulesets, then Export on each ruleset), and import them into the next repository with New ruleset → Import a ruleset. The bypass list isn't exported, so add it again.</p></div></li>
     <li data-id="org-9"><input type="checkbox" aria-label="Done" data-step="org-9" id="org-9"><div><p><a class="cid" href="/security/controls/organizations/#org-9">ORG-9</a><span class="lvl">Level 1</span><strong>If you move an existing repository in,</strong> check what depends on its old address. GitHub redirects links, clones and the Marketplace's entry, but only until someone creates a repository with the old name. Container images on ghcr.io keep their old path, so update the image name in your app's config. Then apply the security configuration to the repository.</p></div></li>
   </ol>
-  <div class="check"><h3>Check it worked</h3><p>Create a test repository from your template. Its Settings → Advanced Security page should show the organization's configuration, with Dependabot alerts, secret scanning, push protection, private reporting and CodeQL turned on. Its Security and quality tab should show the security policy while you're signed out. Delete the test repository afterwards.</p></div>
+  <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>Create a test repository from your template. Its Settings → Advanced Security page should show the organization's configuration, with Dependabot alerts, secret scanning, push protection, private reporting and CodeQL turned on. Its Security and quality tab should show the security policy while you're signed out. Delete the test repository afterwards.</p></div>

@@ -1,0 +1,62 @@
+{{- /* The search index for search.js, built once (call it as partialCached "search/index.html" "all")
+  and returned as a fingerprinted JSON file. One entry per page (its title, lede and text before
+  the first heading), one per heading with an id (its text up to the next heading), and one per
+  HASC control. Each entry is {t: what the result shows as its title, p: where it is, u: its
+  address, x: its text}. A walk-through phase that only shows for some answers links with the
+  first of them in the address (?what=account), so it opens showing.
+  Control text is indexed once, under the control: it's cut out of the family pages and the
+  walk-throughs, and the checklist and the catalog index only their headings, since they list the
+  controls again. Templates (the Markdown copies), dialogs (the side panel) and forms aren't text
+  anyone reads, so they're left out too. */ -}}
+{{- $all := partialCached "hasc/controls.html" "all" -}}
+{{- $label := dict "docs" "Docs" "security" "Security" "marketplace" "Marketplace 2026" "disclosure" "disclosure.yaml" -}}
+{{- /* Block tags become spaces, inline ones (strong, a, code) vanish, so "<strong>no</strong>." stays "no.". */ -}}
+{{- $block := `(?i)</?(?:p|li|div|h[1-6]|br|hr|td|th|tr|dt|dd|pre|ul|ol|dl|table|section|aside|figure|figcaption|blockquote|summary|details|img)\b[^>]*>` -}}
+{{- $tags := `(?s)<[^>]+>` -}}
+{{- $out := slice (dict "t" site.Title "p" "Home" "u" ("/" | relURL) "x" (printf "%s, %s. %s" site.Title site.Home.Params.tagline site.Params.description)) -}}
+{{- range $p := site.Pages }}
+  {{- if or $p.IsHome (not (in (slice "page" "section") $p.Kind)) }}{{ continue }}{{ end }}
+  {{- $where := index $label $p.Section | default "" }}
+  {{- if and $where (ne $p.Title $where) }}{{ $where = printf "%s › %s" $where $p.Title }}{{ end }}
+  {{- $html := string $p.Content }}
+  {{- if eq $p.Layout "journey" }}{{ $html = printf "%s%s" $html (partial "journey.html" $p) }}{{ end }}
+  {{- if eq $p.Layout "checklist" }}{{ $html = printf "%s%s" $html (partial "checklist.html" $p) }}{{ end }}
+  {{- if eq $p.Layout "catalog" }}{{ $html = printf "%s%s" $html (partial "catalog.html" $p) }}{{ end }}
+  {{- if and $p.IsSection (where $p.RegularPages "Params.finding" "!=" nil) }}{{ $html = printf "%s%s" $html (partial "findings.html" $p) }}{{ end }}
+  {{- $html = $html | replaceRE `(?s)<template.*?</template>|<dialog.*?</dialog>|<form.*?</form>` "" }}
+  {{- range $all.byId }}{{ $html = replace $html .body "" }}{{ end }}
+  {{- $headsOnly := in (slice "checklist" "catalog") $p.Layout }}
+  {{- /* Walk the page heading by heading. Splitting on "<h" also splits <hr> and the like, which
+    are glued back on. A heading without an id stays in the text of the one before it. */}}
+  {{- $parts := split $html "<h" }}
+  {{- $cur := dict "t" $p.Title "p" $where "u" $p.RelPermalink "x" (printf "%s " ($p.Params.lede | default "" | markdownify)) }}
+  {{- $secs := slice }}
+  {{- range $i, $part := $parts }}
+    {{- if eq $i 0 }}{{ $cur = merge $cur (dict "x" (printf "%s%s" $cur.x $part)) }}{{ continue }}{{ end }}
+    {{- $m := index (findRESubmatch `(?s)^([2-4])([^>]*)>(.*?)</h[2-4]>(.*)$` $part 1) 0 }}
+    {{- $id := "" }}{{ with $m }}{{ with index (findRESubmatch `id="?([^"\s>]+)` (index $m 2) 1) 0 }}{{ $id = index . 1 }}{{ end }}{{ end }}
+    {{- if $id }}
+      {{- $secs = $secs | append $cur }}
+      {{- $query := "" }}{{ with index (findRESubmatch `data-query="([^"]+)"` (index $m 2) 1) 0 }}{{ $query = printf "?%s" (index . 1) }}{{ end }}
+      {{- $named := "" }}{{ with index (findRESubmatch `data-search="([^"]+)"` (index $m 2) 1) 0 }}{{ $named = index . 1 | htmlUnescape }}{{ end }}
+      {{- $cur = dict "t" (or $named (index $m 3 | replaceRE $block " " | replaceRE $tags "" | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace)) "p" $where "u" (printf "%s%s#%s" $p.RelPermalink $query $id) "x" (cond $headsOnly "" (index $m 4)) }}
+    {{- else if not $headsOnly }}
+      {{- $cur = merge $cur (dict "x" (printf "%s<h%s" $cur.x $part)) }}
+    {{- end }}
+  {{- end }}
+  {{- $secs = $secs | append $cur }}
+  {{- range $secs }}
+    {{- $out = $out | append (dict "t" .t "p" .p "u" .u "x" (.x | replaceRE $block " " | replaceRE $tags "" | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace)) }}
+  {{- end }}
+{{- end }}
+{{- range $fam := $all.families }}{{ $f := $fam.page }}
+  {{- range $fam.ids }}{{ $c := index $all.byId . }}
+    {{- if $c.withdrawn }}{{ continue }}{{ end }}
+    {{- $out = $out | append (dict
+      "t" (printf "%s · %s" $c.cid ($c.title | replaceRE $tags "" | htmlUnescape | replaceRE `[.:,]$` ""))
+      "p" (printf "Security › %s" $f.Title)
+      "u" (printf "%s#%s" $f.RelPermalink $c.id)
+      "x" ($c.body | replaceRE `(?s)^<p>.*?</strong>` "" | replace "<b>Why</b>" "" | replaceRE $block " " | replaceRE $tags "" | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace)) }}
+  {{- end }}
+{{- end }}
+{{- return (resources.FromString "search.json" ($out | jsonify) | fingerprint "sha384") -}}

@@ -9,7 +9,7 @@ url: "/security/controls/ci/"
 lede: "GitHub runs most of these for free on public repositories. Some are a switch in Settings; the rest are a short workflow file."
 ---
 <div class="seen"><b>From the 2026 sweep</b>909 of 6,753 apps (13.5%) run a security scanner, and 1,602 (23.7%) use Dependabot or Renovate to keep libraries current. 824 apps (12%) use a library version with a newer release out. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
-  <h2>Controls</h2>
+  <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="ci-1"><input type="checkbox" aria-label="Done" data-step="ci-1" id="ci-1"><div><p><a class="cid" href="/security/controls/ci/#ci-1">CI-1</a><span class="lvl">Level 1 (or a security workflow)</span><a class="vis" href="/security/#levels">Level marker</a><strong>Turn on CodeQL default setup.</strong> Settings → Advanced Security → Code scanning → CodeQL analysis → Set up → Default. It picks up Python, JavaScript and TypeScript, and runs on every pull request. Check that GitHub Actions is in its list of languages too, because that's the language that scans your workflow files, and default setup doesn't always include it. If it's missing, choose View CodeQL configuration, then Edit, select GitHub Actions under Languages, and choose Save changes.</p></div></li>
     <li data-id="ci-2"><input type="checkbox" aria-label="Done" data-step="ci-2" id="ci-2"><div><p><a class="cid" href="/security/controls/ci/#ci-2">CI-2</a><span class="lvl">Level 1</span><a class="vis" href="/security/#levels">Level marker</a><strong>Turn on Dependabot alerts and security updates</strong> in the same Settings page, then add version updates for your package files and your workflow actions.</p>
@@ -107,7 +107,7 @@ jobs:
     hooks:
       - id: gitleaks</pre></div></div></li>
   </ol>
-  <h2>Keep the workflows and their tokens safe</h2>
+  <h2 id="keep-the-workflows-and-their-tokens-safe">Keep the workflows and their tokens safe</h2>
   <p>Every workflow run gets a token that can act on your repository, and every action and script in the run can use it. These steps keep that token weak and keep strangers' text from running as code.</p>
   <ol class="steps">
     <li data-id="ci-7"><input type="checkbox" aria-label="Done" data-step="ci-7" id="ci-7"><div><p><a class="cid" href="/security/controls/ci/#ci-7">CI-7</a><span class="lvl">Level 1</span><strong>Give workflows read-only tokens.</strong> Set <code>permissions: contents: read</code> at the top of every workflow and widen it only in the job that needs more. Then make read-only the default under Settings → Actions → General → Workflow permissions, and untick <em>Allow GitHub Actions to create and approve pull requests</em>. Repositories created since 2023 start read-only, but older ones may still give every workflow write access.</p></div></li>
@@ -129,5 +129,5 @@ jobs:
     <li data-id="ci-12"><input type="checkbox" aria-label="Done" data-step="ci-12" id="ci-12"><div><p><a class="cid" href="/security/controls/ci/#ci-12">CI-12</a><span class="lvl">Level 2</span><strong>Use a GitHub App token instead of a personal access token.</strong> When the built-in token can't do something, such as triggering another workflow, create a GitHub App with only the permissions it needs and install it on the repositories that need it. <code>actions/create-github-app-token</code> turns it into a token that expires after an hour. The app's private key is still a stored secret, but each token reaches only what you picked, and nothing is tied to your own account.</p></div></li>
     <li data-id="ci-13"><input type="checkbox" aria-label="Done" data-step="ci-13" id="ci-13"><div><p><a class="cid" href="/security/controls/ci/#ci-13">CI-13</a><span class="lvl">Level 2</span><strong>Check your workflows with zizmor.</strong> It finds the problems above, such as untrusted text in <code>run:</code> lines, broad tokens, unpinned actions and credentials left behind. Run <code>uvx zizmor .github/workflows/</code> before you push, or add it to your security workflow.</p></div></li>
   </ol>
-  <div class="check"><h3>Check it worked</h3><p>Open a pull request that pins an old library with a known vulnerability in <code>manifest.json</code>. pip-audit should fail. For a card, add it to <code>package.json</code> instead, and dependency review and npm audit should both fail. CodeQL's check should run on the pull request.</p></div>
+  <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>Open a pull request that pins an old library with a known vulnerability in <code>manifest.json</code>. pip-audit should fail. For a card, add it to <code>package.json</code> instead, and dependency review and npm audit should both fail. CodeQL's check should run on the pull request.</p></div>
   <p class="barkley">Barkley lists the security scanners, update bots and pre-commit hooks it finds in a repository.</p>

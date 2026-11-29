@@ -10,7 +10,7 @@ lede: "A custom integration runs inside Home Assistant's own Python process and 
 ---
 <div class="seen"><b>From the 2026 sweep</b>235 integrations add at least one page that opens without logging in to Home Assistant. 69 install a Python package version with a known vulnerability. The <a href="/marketplace/2026/malware-and-ways-in/">Marketplace report</a> has more on this.</div>
   <p>These steps apply only if you publish an integration.</p>
-  <h2>Controls</h2>
+  <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="int-1"><input type="checkbox" aria-label="Done" data-step="int-1" id="int-1"><div><p><a class="cid" href="/security/controls/integrations/#int-1">INT-1</a><span class="lvl">Level 1</span><strong>Never fetch code at run time.</strong> Don't run <code>pip install</code> from inside the integration, and don't download a script and run it. List packages in <code>manifest.json</code> with exact versions, and Home Assistant installs them.</p>
       <div class="code"><div class="file">manifest.json (part)<button type="button">Copy</button></div><pre>"requirements": ["examplelib==2.4.1"]</pre></div></div></li>
@@ -49,5 +49,5 @@ session = async_get_clientsession(hass)</pre></div></div></li>
     <li data-id="int-5"><input type="checkbox" aria-label="Done" data-step="int-5" id="int-5"><div><p><a class="cid" href="/security/controls/integrations/#int-5">INT-5</a><span class="lvl">Level 1</span><strong>Avoid the calls that turn data into code:</strong> <code>pickle.load</code>, <code>eval</code>, <code>exec</code>, <code>yaml.load</code> without a safe loader, and <code>subprocess</code> with <code>shell=True</code>.</p></div></li>
     <li data-id="int-6"><input type="checkbox" aria-label="Done" data-step="int-6" id="int-6"><div><p><a class="cid" href="/security/controls/integrations/#int-6">INT-6</a><span class="lvl">Level 1</span><strong>Send each credential only to its own service.</strong> A Supervisor token goes to the Supervisor, a user's cloud token goes to that cloud, and nothing goes to your own server unless the README says so.</p></div></li>
   </ol>
-  <div class="check"><h3>Check it worked</h3><p>With Home Assistant running, open each page your integration adds in a private browser window. Every one should ask you to log in, or answer 401, except the ones you opened on purpose for a reason above.</p></div>
+  <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>With Home Assistant running, open each page your integration adds in a private browser window. Every one should ask you to log in, or answer 401, except the ones you opened on purpose for a reason above.</p></div>
   <p class="barkley">Barkley flags pages that skip the login, credentials sent somewhere other than their owner, code downloaded and run, pickle of stored data, and libraries with known vulnerabilities.</p>

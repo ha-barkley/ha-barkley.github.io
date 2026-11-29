@@ -9,7 +9,7 @@ url: "/security/controls/repository/"
 lede: "Good issue forms get you the version, the logs and the setup on the first try. Closing what you fix tells users which problems are gone."
 ---
 <div class="seen"><b>From the 2026 sweep</b>Of the 2,612 apps with open issues that were old enough to judge, 306 (11.7%) have never closed one, so their users can't tell what's fixed. The <a href="/marketplace/2026/apps-that-went-quiet/">Marketplace report</a> has more on this.</div>
-  <h2>Controls</h2>
+  <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="repo-1"><input type="checkbox" aria-label="Done" data-step="repo-1" id="repo-1"><div><p><a class="cid" href="/security/controls/repository/#repo-1">REPO-1</a><span class="lvl">Level 1</span><strong>Add a bug report form.</strong></p>
       <div class="code"><div class="file">.github/ISSUE_TEMPLATE/bug_report.yml<button type="button">Copy</button></div><pre>name: Bug report
@@ -78,4 +78,4 @@ secrets.yaml
     <li data-id="repo-4"><input type="checkbox" aria-label="Done" data-step="repo-4" id="repo-4"><div><p><a class="cid" href="/security/controls/repository/#repo-4">REPO-4</a><span class="lvl">Level 2</span><strong>Close issues with the fix.</strong> Write <code>Fixes #123</code> in the pull request, and GitHub closes the issue when it merges. Close stale questions with a short note rather than leaving them open.</p></div></li>
     <li data-id="repo-5"><input type="checkbox" aria-label="Done" data-step="repo-5" id="repo-5"><div><p><a class="cid" href="/security/controls/repository/#repo-5">REPO-5</a><span class="lvl">Level 1</span><strong>List the servers your app talks to</strong> in the README, and what it sends to each. Users can't see that from the dashboard.</p></div></li>
   </ol>
-  <div class="check"><h3>Check it worked</h3><p>Click "New issue" on your repository. You should see the bug form and the security link, and no blank issue option.</p></div>
+  <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>Click "New issue" on your repository. You should see the bug form and the security link, and no blank issue option.</p></div>

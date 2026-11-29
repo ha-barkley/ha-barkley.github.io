@@ -10,7 +10,7 @@ lede: "A card runs on the same page as the user's Home Assistant login. Anything
 ---
 <div class="seen"><b>From the 2026 sweep</b>30 cards load code from another site whose version is decided while the card runs, so whoever publishes that code decides what runs in the dashboard. 94 cards (7.8%) build with a tool that has a known vulnerability. The <a href="/marketplace/2026/malware-and-ways-in/">Marketplace report</a> has more on this.</div>
   <p>These steps apply only if you publish a dashboard card.</p>
-  <h2>Controls</h2>
+  <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="card-1"><input type="checkbox" aria-label="Done" data-step="card-1" id="card-1"><div><p><a class="cid" href="/security/controls/cards/#card-1">CARD-1</a><span class="lvl">Level 1</span><strong>Bundle your libraries into the card</strong> at build time instead of loading them from a CDN when the card runs.</p>
       <div class="pair">
@@ -31,5 +31,5 @@ lede: "A card runs on the same page as the user's Home Assistant login. Anything
     <li data-id="card-3"><input type="checkbox" aria-label="Done" data-step="card-3" id="card-3"><div><p><a class="cid" href="/security/controls/cards/#card-3">CARD-3</a><span class="lvl">Level 1</span><strong>Render with Lit templates, not innerHTML.</strong> Entity names and attributes come from devices and other apps. Lit escapes them. <code>innerHTML</code> turns them into live HTML, and an attribute such as <code>onerror</code> can run script with the user's login.</p></div></li>
     <li data-id="card-4"><input type="checkbox" aria-label="Done" data-step="card-4" id="card-4"><div><p><a class="cid" href="/security/controls/cards/#card-4">CARD-4</a><span class="lvl">Level 2</span><strong>Keep build tools current,</strong> commit the lockfile, and build with <code>npm ci</code>. Dependabot's npm updates cover development packages too.</p></div></li>
   </ol>
-  <div class="check"><h3>Check it worked</h3><p>Open the dashboard with your browser's developer tools on the Network tab. The card shouldn't fetch any script from another site, and no request should carry your token outside Home Assistant.</p></div>
+  <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>Open the dashboard with your browser's developer tools on the Network tab. The card shouldn't fetch any script from another site, and no request should carry your token outside Home Assistant.</p></div>
   <p class="barkley">Barkley flags cards that load code from another site, send the login token outside Home Assistant, or build with a vulnerable tool.</p>
