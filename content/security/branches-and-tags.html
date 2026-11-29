@@ -9,10 +9,10 @@ url: "/security/controls/branches-and-tags/"
 lede: "Only people with write access can push to your repository. These rules stop a mistake, a rushed push or someone with a leaked token from changing what users install."
 ---
 <div class="seen"><b>From the 2026 sweep</b>Of the 909 apps that run a security check, 537 protect their main branch, and across the whole Marketplace, 85 apps released a tag whose commit isn't on main at all. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
-  <h2>Why this matters</h2>
+  <h2 id="why-this-matters">Why this matters</h2>
   <p>Your checks only protect users if code can't reach them any other way. Branch rules make main that place. Nothing lands there without passing the checks, and nobody can rewrite what's already there.</p>
   <p>That only helps if your releases come from main too. A tag can point at any commit, including one on a side branch that never ran your checks, and a release built from it skips all of them. Tag rules then keep a published version from being moved to different code later.</p>
-  <h2>Controls</h2>
+  <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="br-1"><input type="checkbox" aria-label="Done" data-step="br-1" id="br-1"><div><p><a class="cid" href="/security/controls/branches-and-tags/#br-1">BR-1</a><span class="lvl">Level 2</span><a class="vis" href="/security/#levels">Level marker</a><strong>Add a branch ruleset for main.</strong> Settings → Rules → Rulesets → New branch ruleset.</p>
       <ul class="plain">
@@ -32,5 +32,5 @@ lede: "Only people with write access can push to your repository. These rules st
         <li>Turn on <em>Restrict creations</em> if only you should cut releases. Then add the Repository admin role to the bypass list, or you won't be able to push new tags either.</li>
       </ul></div></li>
   </ol>
-  <div class="check"><h3>Check it worked</h3><p>In a test clone, change the last commit with <code>git commit --amend</code> and try <code>git push --force</code> to main. GitHub should refuse it. Then move an old tag with <code>git tag -f v1.0.0 HEAD</code> and <code>git push --force origin v1.0.0</code>, which GitHub should refuse too. <code>git fetch --tags --force</code> puts your local tag back. If you're on the bypass list, both pushes go through.</p></div>
+  <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>In a test clone, change the last commit with <code>git commit --amend</code> and try <code>git push --force</code> to main. GitHub should refuse it. Then move an old tag with <code>git tag -f v1.0.0 HEAD</code> and <code>git push --force origin v1.0.0</code>, which GitHub should refuse too. <code>git fetch --tags --force</code> puts your local tag back. If you're on the bypass list, both pushes go through.</p></div>
   <p class="barkley">Barkley flags a release tag whose commit isn't on the main branch.</p>

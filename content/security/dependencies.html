@@ -9,7 +9,7 @@ url: "/security/controls/dependencies/"
 lede: "Every package you add runs with the same access as your own code, and its maintainers can ship a new version at any time."
 ---
 <div class="seen"><b>From the 2026 sweep</b>Marketplace apps install 1,827 distinct packages, and 1,416 of them are used by only one app. 128 apps use a run-time library version with a known vulnerability. The <a href="/marketplace/2026/malware-and-ways-in/">Marketplace report</a> has more on this.</div>
-  <h2>Controls</h2>
+  <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="dep-1"><input type="checkbox" aria-label="Done" data-step="dep-1" id="dep-1"><div><p><a class="cid" href="/security/controls/dependencies/#dep-1">DEP-1</a><span class="lvl">Level 1</span><strong>Use what Home Assistant already ships first.</strong></p>
       <p class="why"><b>Why</b> Each package you add is code from more people you have to trust, and one more account that can be taken over. Home Assistant already ships and updates the common ones, so using them doesn't add anyone new for your users to trust.</p>
@@ -30,5 +30,5 @@ lede: "Every package you add runs with the same access as your own code, and its
       <p class="why"><b>Why</b> A package nobody maintains gets no security fixes, and nobody is watching when it changes hands.</p>
       <p>If a library hasn't had a release in years and has open security reports, switch to a maintained one or take over a fork in the open.</p></div></li>
   </ol>
-  <div class="check"><h3>Check it worked</h3><p>pip-audit or npm audit passes on main, and you merge Dependabot's pull requests as they come in.</p></div>
+  <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>pip-audit or npm audit passes on main, and you merge Dependabot's pull requests as they come in.</p></div>
   <p class="barkley">Barkley checks each library version against known vulnerabilities, notes libraries with newer releases, and flags lookalike package names.</p>

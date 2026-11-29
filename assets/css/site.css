@@ -43,6 +43,20 @@ h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; }
 h1 { font-size: var(--t28); font-weight: 700; letter-spacing: -0.015em; }
 h2 { font-size: var(--t20); font-weight: 700; letter-spacing: -0.01em; }
 h3 { font-size: var(--t17); font-weight: 600; }
+/* Heading links (anchors.js): a link icon after the heading, shown on hover or keyboard focus,
+  and always on touch screens. On wide screens it sits in the margin left of the heading, except
+  in the walk-through phases and checklist levels, whose blue left border is in that margin. */
+.hlink { position: relative; display: inline-flex; align-items: center; vertical-align: middle; margin-left: var(--s4); padding: var(--s4); color: var(--muted); border-radius: var(--r4); opacity: 0; transition: opacity 150ms ease-out, color 150ms ease-out; }
+.hlink svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.hlink:hover { color: var(--brand); }
+:is(h2, h3, h4):hover > .hlink, .hlink:focus-visible, .hlink.copied { opacity: 1; }
+@media (hover: none) { .hlink { opacity: 1; } }
+@media (hover: hover) and (min-width: 960px) {
+  :is(h2, h3, h4):not(.phase *, .lv *):has(> .hlink) { position: relative; }
+  :is(h2, h3, h4):not(.phase *, .lv *) > .hlink { position: absolute; right: 100%; top: 0; height: 1.2em; margin: 0; padding: 0 var(--s4); }
+}
+.hlink.copied::after { content: attr(data-msg); position: absolute; z-index: 5; left: 0; top: calc(100% + var(--s4)); font: 500 var(--t13) var(--f-mono); letter-spacing: 0; white-space: nowrap; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: var(--r6); padding: 2px var(--s8); box-shadow: 0 2px 10px rgb(0 0 0 / 0.07); }
+@media print { .hlink { display: none; } }
 p { margin: 0; }
 code { font-family: var(--f-mono); font-size: var(--t15); background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r4); padding: 0 var(--s4); }
 pre { margin: 0; font-family: var(--f-mono); font-size: var(--t13); line-height: 1.55; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r8); padding: var(--s12); overflow-x: auto; }
