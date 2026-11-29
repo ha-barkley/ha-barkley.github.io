@@ -40,7 +40,9 @@
     const a = e.target.closest("a.hlink");
     if (!a) return;
     // The link itself jumps to the heading and puts it in the address bar, so this only copies.
-    const url = location.origin + location.pathname + a.getAttribute("href");
+    // A walk-through keeps its answers in the address (?kind=card), and the copy keeps them too,
+    // so whoever opens it sees the same steps.
+    const url = location.origin + location.pathname + location.search + a.getAttribute("href");
     let msg = "Link copied";
     try { await navigator.clipboard.writeText(url); }
     catch { msg = "Couldn't copy. The link is in the address bar."; }

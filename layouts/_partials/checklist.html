@@ -56,7 +56,7 @@
     {{- range $si, $st := $l.stages }}{{ $smd := index $lmd.stages $si }}
     <div class="stage"{{ if .org }} data-org{{ end }}>
       <template class="md-chunk">{{ $smd.md }}</template>
-      <h3 id="lv{{ $l.level }}-{{ .title | anchorize }}">{{ .title }}</h3>
+      <h3>{{ .title }}</h3>
       <ul class="cl-list">
         {{- range $ri, $_ := .steps }}{{ $s := index $steps . }}{{ $k := index $path.kinds . }}
         {{- $alt := $s.lvl | replaceRE `^Level \d\s*` "" | replaceRE `^\((.*)\)$` "$1" | replaceRE `^· ` "" }}

@@ -58,7 +58,9 @@ h3 { font-size: var(--t17); font-weight: 600; }
 .hlink.copied::after { content: attr(data-msg); position: absolute; z-index: 5; left: 0; top: calc(100% + var(--s4)); font: 500 var(--t13) var(--f-mono); letter-spacing: 0; white-space: nowrap; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: var(--r6); padding: 2px var(--s8); box-shadow: 0 2px 10px rgb(0 0 0 / 0.07); }
 @media print { .hlink { display: none; } }
 p { margin: 0; }
-code { font-family: var(--f-mono); font-size: var(--t15); background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r4); padding: 0 var(--s4); }
+/* overflow-wrap: a long name or address in code breaks onto the next line instead of making the
+  page wider than a phone. A code block (pre) doesn't wrap, and scrolls instead. */
+code { font-family: var(--f-mono); font-size: var(--t15); background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r4); padding: 0 var(--s4); overflow-wrap: anywhere; }
 pre { margin: 0; font-family: var(--f-mono); font-size: var(--t13); line-height: 1.55; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r8); padding: var(--s12); overflow-x: auto; }
 pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 img { max-width: 100%; height: auto; }
@@ -81,6 +83,32 @@ img { max-width: 100%; height: auto; }
 .site-nav a.mono { font-family: var(--f-mono); }
 .topbar .ext { margin-left: auto; display: flex; align-items: center; gap: var(--s4); font-size: var(--t15); padding-block: var(--s8); }
 .topbar .ext svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Search (search.js): the box sits before the GitHub link, and on a phone it gets its own row.
+  The results open under it, above everything else, the pinned target level bar included. */
+.search { position: relative; margin-left: auto; display: flex; align-items: center; }
+.search[hidden] { display: none; }
+.search:not([hidden]) + .ext { margin-left: 0; }
+.search input { width: 240px; font: 400 var(--t15) var(--f-body); color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: var(--r6); padding: var(--s4) var(--s32) var(--s4) var(--s12); transition: border-color 150ms ease-out; }
+.search input::placeholder { color: var(--muted); }
+.search input:focus { border-color: var(--brand); outline: none; box-shadow: 0 0 0 1px var(--brand); }
+.search input::-webkit-search-cancel-button { display: none; }
+.search kbd { position: absolute; right: var(--s8); font: 500 var(--t13) var(--f-mono); color: var(--muted); border: 1px solid var(--line); border-radius: var(--r4); padding: 0 var(--s4); line-height: 1.4; pointer-events: none; }
+.search input:focus ~ kbd, .search input:not(:placeholder-shown) ~ kbd { display: none; }
+#search-results { position: absolute; z-index: 20; top: calc(100% + var(--s8)); right: 0; width: min(480px, calc(100vw - 2 * var(--s16))); max-height: 70vh; overflow-y: auto; margin: 0; padding: var(--s4); list-style: none; background: var(--card); border: 1px solid var(--line); border-radius: var(--r8); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+#search-results[hidden] { display: none; }
+#search-results a { display: grid; gap: 2px; padding: var(--s8) var(--s12); border-radius: var(--r6); color: var(--fg); text-decoration: none; }
+#search-results a:hover, #search-results [aria-selected="true"] a { background: var(--soft); }
+#search-results .r-t { font-weight: 600; line-height: 1.3; }
+#search-results .r-p { font: 400 var(--t13) var(--f-mono); color: var(--muted); }
+#search-results .r-x { font-size: var(--t15); line-height: 1.45; color: var(--fg2); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+#search-results mark { background: var(--brand-bg); color: inherit; border-radius: 2px; }
+#search-results .none { padding: var(--s8) var(--s12); color: var(--muted); font-size: var(--t15); }
+@media (max-width: 720px) {
+  .search { order: 3; flex-basis: 100%; margin-left: 0; }
+  .search input { width: 100%; }
+  .search:not([hidden]) + .ext { margin-left: auto; }
+  #search-results { left: 0; right: auto; width: 100%; }
+}
 
 /* Section frame: sidebar and one reading column */
 .book { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s24) var(--s48); padding-block: var(--s24) var(--s48); }
@@ -121,7 +149,8 @@ img { max-width: 100%; height: auto; }
 .prose { display: flex; flex-direction: column; gap: var(--s16); }
 .prose > h2 { margin-top: var(--s16); }
 .prose > h3 { margin-top: var(--s8); }
-.prose ul, .prose ol { margin: 0; padding-left: var(--s24); display: grid; gap: var(--s4); }
+/* minmax(0, 1fr): a code block in a list scrolls instead of making the page wider than a phone. */
+.prose ul, .prose ol { margin: 0; padding-left: var(--s24); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .prose table { border-collapse: collapse; font-size: var(--t15); display: block; overflow-x: auto; }
 .prose th, .prose td { text-align: left; vertical-align: top; padding: var(--s8) var(--s12); border-bottom: 1px solid var(--line); }
 .prose th { font-weight: 600; }
@@ -217,13 +246,13 @@ details.nums th[scope="row"], details.nums thead th:first-child { text-align: le
 ol.steps { list-style: none; padding: 0; display: grid; gap: var(--s12); }
 ol.steps > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s12); align-items: start; }
 ol.steps > li > input, .cl-item input { width: 20px; height: 20px; margin: var(--s4) 0 0; accent-color: var(--brand); }
-ol.steps > li > div { min-width: 0; display: grid; gap: var(--s8); }
+ol.steps > li > div { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); }
 /* A withdrawn control keeps its place and ID, with no checkbox. */
 ol.steps > li.withdrawn > div { grid-column: 2; }
 ol.steps > li.withdrawn, .catalog tr.withdrawn { opacity: 0.5; }
 ul.plain { padding-left: var(--s24); display: grid; gap: var(--s8); }
 .code { position: relative; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--r8); min-width: 0; }
-.code .file { font-family: var(--f-mono); font-size: var(--t13); color: var(--muted); padding: var(--s8) var(--s12); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: var(--s8); }
+.code .file { font-family: var(--f-mono); font-size: var(--t13); color: var(--muted); padding: var(--s8) var(--s12); border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: var(--s8); overflow-wrap: anywhere; }
 .code pre { border: 0; border-radius: 0 0 var(--r8) var(--r8); background: none; }
 .code button { font: 500 var(--t13) var(--f-mono); color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: var(--r6); padding: 0 var(--s8); cursor: pointer; }
 .code button:hover { border-color: var(--brand); }
@@ -254,6 +283,8 @@ ul.plain { padding-left: var(--s24); display: grid; gap: var(--s8); }
 a.cid:hover { color: var(--brand); text-decoration: underline; }
 .lvl { display: inline-block; font: 500 var(--t13) var(--f-mono); letter-spacing: 0.04em; color: var(--brand); border: 1px solid var(--brand); border-radius: 999px; padding: 0 var(--s8); margin-right: var(--s8); vertical-align: 2px; white-space: nowrap; }
 .vis { display: inline-block; font: 500 var(--t13) var(--f-mono); letter-spacing: 0.04em; color: var(--brand); background: var(--brand-bg); border: 1px solid var(--brand); border-radius: 999px; padding: 0 var(--s8); margin-right: var(--s8); vertical-align: 2px; white-space: nowrap; }
+/* The longest badges ("Level 1 (or a security workflow)") don't fit the narrowest phones on one line. */
+@media (max-width: 400px) { .lvl, .vis { white-space: normal; } }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s12); }
 @media (max-width: 560px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 .cards a { background: var(--card); border: 1px solid var(--line); border-radius: var(--r12); padding: var(--s12) var(--s16); text-decoration: none; color: var(--fg); display: grid; gap: var(--s4); align-content: start; transition: border-color 150ms ease-out; }
@@ -317,9 +348,9 @@ html:has(dialog.peek[open]) { overflow: hidden; }
 /* The rules that hide a phase or step for the answers picked are generated: assets/css/journeys.css. */
 
 /* Checklist: pick a level and a kind of project, then the steps in order */
-.path { display: grid; gap: var(--s32); }
-.pick { display: grid; gap: var(--s16); background: var(--card); border: 1px solid var(--line); border-radius: var(--r12); padding: var(--s16); }
-.pick fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s8); }
+.path { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s32); }
+.pick { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s16); background: var(--card); border: 1px solid var(--line); border-radius: var(--r12); padding: var(--s16); }
+.pick fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: var(--s8); }
 .pick legend { font-weight: 600; padding: 0; margin-bottom: var(--s8); }
 .seg { display: flex; flex-wrap: wrap; gap: var(--s8); }
 .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -427,7 +458,9 @@ a.vis:is(:hover, :focus-visible)::after { content: "Anyone can check this contro
 @media (min-width: 960px) { .install { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
 .install > div { display: flex; flex-direction: column; gap: var(--s12); }
 .install ol { margin: 0; padding-left: var(--s24); display: grid; gap: var(--s8); font-size: var(--t15); }
-.install code.url { display: inline-block; margin-top: var(--s4); white-space: nowrap; background: var(--card); }
+.install code.url { display: inline-block; max-width: 100%; margin-top: var(--s4); white-space: nowrap; background: var(--card); }
+/* On the narrowest phones the address can't fit on one line, so it breaks. */
+@media (max-width: 400px) { .install code.url { white-space: normal; } }
 
 /* Lightbox */
 dialog.lightbox { width: min(1400px, 96vw); max-height: 96vh; padding: 0; border: 0; border-radius: var(--r12); background: var(--card); color: var(--fg); overflow: auto; }

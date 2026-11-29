@@ -40,10 +40,16 @@
   {{- $count := dict }}{{ range $j.phases }}{{ $count = merge $count (dict (anchorize .title) (add 1 (index $count (anchorize .title) | default 0))) }}{{ end }}
   {{- range $p, $phase := $j.phases }}
   {{- $hid := .title | anchorize }}
-  {{- if and .when (gt (index $count $hid) 1) }}{{ $hid = printf "%s-%s" $hid (.when | replaceRE `[\w-]+:` "" | anchorize) }}{{ end }}
+  {{- /* Search shows such a phase with its answers too (data-search), as "Afterwards: A token or key leaked". */}}
+  {{- $sname := "" }}
+  {{- if and .when (gt (index $count $hid) 1) }}{{ $hid = printf "%s-%s" $hid (.when | replaceRE `[\w-]+:` "" | anchorize) }}
+    {{- $ls := slice }}{{ range split .when " " }}{{ $w := split . ":" }}{{ range $j.questions }}{{ if eq .id (index $w 0) }}{{ range .options }}{{ if eq .value (index $w 1) }}{{ $ls = $ls | append .label }}{{ end }}{{ end }}{{ end }}{{ end }}{{ end }}
+    {{- $sname = printf "%s: %s" .title (delimit $ls " or ") }}
+  {{- end }}
   <section class="phase"{{ with .when }} data-when="{{ . }}"{{ end }}>
     <template class="md-chunk">{{ (index $md.phases $p).md }}</template>
-    <h2 id="{{ $hid }}">{{ .title }}</h2>
+    {{- /* data-query: the answer that shows this phase, for search results that link to it. */}}
+    <h2 id="{{ $hid }}"{{ with $sname }} data-search="{{ . }}"{{ end }}{{ with .when }} data-query="{{ index (split . " ") 0 | replaceRE ":" "=" }}"{{ end }}>{{ .title }}</h2>
     {{- with .intro }}<p class="phase-intro">{{ partial "journey-md.html" . }}</p>{{ end }}
     <p class="progress" data-count></p>
     <ol class="steps">
