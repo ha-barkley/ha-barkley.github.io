@@ -162,6 +162,9 @@ phases:
         undo: "Remove that check from the ruleset's list."
       - control: gate-1
         breaks: "Code scanning alerts of High or higher in the changed code block the merge. Fix or dismiss the existing ones first."
+      - control: gate-5
+        breaks: "A CodeQL job that stops running, for example after you change the languages in your CodeQL setup, leaves pull requests waiting until you update the list."
+        undo: "Remove the jobs from the ruleset's list."
       - control: br-3
       - control: gate-4
 

@@ -35,7 +35,7 @@ levels:
       - title: "Protect main"
         steps: [br-1, br-3]
       - title: "Make the checks block"
-        steps: [gate-1, gate-2, gate-3]
+        steps: [gate-1, gate-5, gate-2, gate-3]
       - title: "Lock down your workflows"
         steps: [ci-10, ci-11, ci-12, ci-13]
       - title: "Send signed changes through pull requests"

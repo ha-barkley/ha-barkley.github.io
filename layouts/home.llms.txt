@@ -4,7 +4,7 @@
 
 > {{ site.Params.description }}
 
-This site has Barkley's docs, HASC (the Home Assistant Security Controls for integrations, cards and apps), a report on the Home Assistant Marketplace in 2026 and the disclosure.yaml spec. HASC is a community catalog, not an official Home Assistant or Open Home Foundation project. Every page below is plain Markdown. The HTML version of each is at the same address without index.md.
+This site has Barkley's docs, HASC (the Home Assistant Security Controls for integrations, cards and apps), a report on the Home Assistant Marketplace in 2026 and the disclosure.yaml spec. HASC is a community catalog, not an official Home Assistant or Open Home Foundation project. Every page below is plain Markdown. The HTML version of each is at the same address without index.md. The text is under CC BY 4.0, the disclosure.yaml spec is under CC0 1.0, and Barkley's docs are under MIT, the same license as Barkley.
 {{ range site.Menus.main }}{{ with .Page }}
 ## {{ if eq .Section "security" }}Security controls (HASC){{ else if eq .Section "docs" }}Barkley docs{{ else }}{{ .Title }}{{ end }}
 {{ range partial "bookpages.html" . }}
