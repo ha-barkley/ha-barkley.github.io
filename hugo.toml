@@ -38,9 +38,11 @@ enableRobotsTXT = true
 
 [params]
   repo = "https://github.com/SeriesOfTubez/ha-barkley"
+  # This site's own repository, for the license links in the footer.
+  siteRepo = "https://github.com/ha-barkley/ha-barkley.github.io"
   # The HASC catalog's version, in /security/hasc.json. Bump it when a control is added,
   # withdrawn or changes level.
-  hasc = { version = "0.1", status = "draft" }
+  hasc = { version = "0.2", status = "draft" }
   # GoatCounter counts page views (assets/js/vendor/goatcounter-count.js). Production builds only.
   goatcounter = "https://ha-barkley.goatcounter.com"
   description = "Barkley reads the code of Home Assistant Marketplace integrations and cards and tells you what it found."
