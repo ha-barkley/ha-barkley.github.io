@@ -53,7 +53,7 @@ lede: "How six attacks on npm, PyPI and GitHub Actions worked, and which control
   <p>The release tarballs of xz-utils 5.6.0 and 5.6.1 contained a backdoor (CVE-2024-3094). The project's original maintainer wrote that they were created and signed by Jia Tan, and that the backdoor's files in the repository were harmless without the trigger code, which "was never included in the Git repository". So reading the repository wouldn't have shown the backdoor, because only the release files had all of it.</p>
   <ol class="chain">
     <li><p>A release file is made by hand, outside CI.</p><p class="stops"><a class="cid" href="/security/controls/releases/#rel-1">REL-1</a> When a workflow builds the release from main and attests it, the release is the code in the repository, and anyone can check that with <code>gh attestation verify</code>.</p></li>
-    <li><p>Reviewers read the repository, and users install the release.</p><p class="stops">The <a href="/marketplace/2026/releases/">2026 sweep</a> found 84 Marketplace apps whose release code differs from their repository.</p></li>
+    <li><p>Reviewers read the repository, and users install the release.</p><p class="stops">The <a href="/marketplace/2026/releases/">2026 sweep</a> found 84 Marketplace projects whose release code differs from their repository.</p></li>
   </ol>
   <p class="sources">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-3094">CVE-2024-3094</a>, <a href="https://tukaani.org/xz-backdoor/">the maintainer's page on the backdoor</a>.</p>
 

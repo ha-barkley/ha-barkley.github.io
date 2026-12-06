@@ -37,7 +37,7 @@ enableRobotsTXT = true
   codeFences = false
 
 [params]
-  repo = "https://github.com/SeriesOfTubez/ha-barkley"
+  repo = "https://github.com/ha-barkley/ha-barkley"
   # This site's own repository, for the license links in the footer.
   siteRepo = "https://github.com/ha-barkley/ha-barkley.github.io"
   # The HASC catalog's version, in /security/hasc.json. Bump it when a control is added,

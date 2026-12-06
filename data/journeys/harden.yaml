@@ -38,7 +38,7 @@ phases:
       - control: dep-4
 
   - title: "Add the files people look for"
-    intro: "These change nothing for the people who use your app."
+    intro: "These change nothing for the people who use your project."
     steps:
       - control: pol-2
       - control: repo-2
@@ -146,8 +146,8 @@ phases:
         breaks: "The linter may fail on things that worked before. Nothing blocks until you require it."
       - control: ci-13
       - control: ci-12
-        breaks: "A step that used the old token, such as one that pushes or starts another workflow, fails until it uses the app's token."
-        undo: "Point the step back at the old secret, then revoke that token once the app's token works."
+        breaks: "A step that used the old token, such as one that pushes or starts another workflow, fails until it uses the GitHub App's token."
+        undo: "Point the step back at the old secret, then revoke that token once the GitHub App's token works."
 
   - title: "Make the checks block"
     intro: "Do this once the checks pass on main. From here, a failing check stops a merge."

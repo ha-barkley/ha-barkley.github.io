@@ -8,7 +8,7 @@ family: "GATE"
 url: "/security/controls/blocking-checks/"
 lede: "A failing check only stops code from reaching main when main requires that check to pass. Otherwise it's a warning, and the code can still be merged."
 ---
-<div class="seen"><b>From the 2026 sweep</b>Of the 909 apps that run a security check, 86 (9.5%) require one that blocks on what it finds. Another 35 require a scan to run but not to pass, because CodeQL's analysis job passes whatever it finds. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
+<div class="seen"><b>From the 2026 sweep</b>Of the 909 projects that run a security check, 86 (9.5%) require one that blocks on what it finds. Another 35 require a scan to run but not to pass, because CodeQL's analysis job passes whatever it finds. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
   <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="gate-1"><input type="checkbox" aria-label="Done" data-step="gate-1" id="gate-1"><div><p><a class="cid" href="/security/controls/blocking-checks/#gate-1">GATE-1</a><span class="lvl">Level 2 (or a required check)</span><a class="vis" href="/security/#levels">Level marker</a><strong>For CodeQL, require code scanning results.</strong> In your main branch ruleset, turn on <em>Require code scanning results</em>, add CodeQL, and set it to block on security alerts of "High or higher". Requiring "Analyze (python)" on its own only proves the scan ran, because the job passes whatever CodeQL finds. Require it as well, for the reason in <a class="cid" href="/security/controls/blocking-checks/#gate-5">GATE-5</a>.</p></div></li>

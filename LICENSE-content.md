@@ -18,6 +18,6 @@ The code that builds the site is under the [MIT license](LICENSE). That covers `
 
 - **The Barkley name and logo** (`assets/images/logo.png`, which the site also uses as its icon) aren't covered by either license. All rights are reserved, so please don't use them for your own project or in a way that suggests it's Barkley.
 - **The disclosure.yaml spec** (`content/disclosure/` and `static/disclosure/`, including the schema and the example file) is dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). You don't need to give credit.
-- **Barkley's docs** (`content/docs/` and `assets/images/docs/`) are imported from [Barkley's repository](https://github.com/SeriesOfTubez/ha-barkley) and are under its MIT license.
+- **Barkley's docs** (`content/docs/` and `assets/images/docs/`) are imported from [Barkley's repository](https://github.com/ha-barkley/ha-barkley) and are under its MIT license.
 - **The Geist and Geist Mono fonts** (`static/fonts/`) are under the SIL Open Font License 1.1, in `static/fonts/LICENSE-OFL.txt`.
 - **GoatCounter's script** (`assets/js/vendor/goatcounter-count.js`) is under the ISC license, as its first lines say.

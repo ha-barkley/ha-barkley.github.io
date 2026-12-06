@@ -1,6 +1,6 @@
 # ha-barkley.github.io
 
-The website for [Barkley](https://github.com/SeriesOfTubez/ha-barkley), a security scanner for Home Assistant Marketplace integrations and cards. It has Barkley's docs, the Home Assistant Security Controls (HASC) with walk-throughs for developers, a report on the Marketplace in 2026, and the `disclosure.yaml` spec.
+The website for [Barkley](https://github.com/ha-barkley/ha-barkley), a security scanner for Home Assistant Marketplace integrations and cards. It has Barkley's docs, the Home Assistant Security Controls (HASC) with walk-throughs for developers, a report on the Marketplace in 2026, and the `disclosure.yaml` spec.
 
 ## Running it locally
 

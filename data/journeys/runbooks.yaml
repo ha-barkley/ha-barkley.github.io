@@ -41,7 +41,7 @@ phases:
       - control: acc-1
         note: "A lookalike login page can pass on an authenticator app's code as well as your password. Add a passkey or a security key, and generate new recovery codes on the same page."
       - control: acc-3
-        note: "Sign out every session you don't recognize, and remove every SSH key and app you didn't add. A new password doesn't stop any of them."
+        note: "Sign out every session you don't recognize, and remove every SSH key, OAuth app and GitHub App you didn't add. A new password doesn't stop any of them."
       - control: acc-2
         note: "Delete every token you don't recognize and every token that was on the affected machine, then create new ones."
 
@@ -52,7 +52,7 @@ phases:
       - id: j-rb-log
         level: 1
         title: "Read your security log."
-        body: "Settings → Security log lists what was done with your account in the last 90 days. Look for new tokens, keys, apps and email addresses, and for changes to repositories ([GitHub's docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log)). In an organization, an owner can also read its audit log, which goes back 180 days ([GitHub's docs](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization))."
+        body: "Settings → Security log lists what was done with your account in the last 90 days. Look for new tokens, keys, OAuth apps, GitHub Apps and email addresses, and for changes to repositories ([GitHub's docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/reviewing-your-security-log)). In an organization, an owner can also read its audit log, which goes back 180 days ([GitHub's docs](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization))."
       - id: j-rb-repos
         level: 1
         title: "Check every repository you can write to."

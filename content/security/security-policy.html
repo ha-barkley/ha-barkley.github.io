@@ -6,9 +6,9 @@ group: "Controls"
 eyebrow: "Controls · POL"
 family: "POL"
 url: "/security/controls/security-policy/"
-lede: "When someone finds a problem in your app, they need a way to tell you that isn't a public issue, because a public issue tells everyone else before you've had a chance to fix it."
+lede: "When someone finds a problem in your project, they need a way to tell you that isn't a public issue, because a public issue tells everyone else before you've had a chance to fix it."
 ---
-<div class="seen"><b>From the 2026 sweep</b>641 of 6,753 apps (9.5%) have a security policy. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
+<div class="seen"><b>From the 2026 sweep</b>641 of 6,753 projects (9.5%) have a security policy. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
   <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="pol-1"><input type="checkbox" aria-label="Done" data-step="pol-1" id="pol-1"><div><p><a class="cid" href="/security/controls/security-policy/#pol-1">POL-1</a><span class="lvl">Level 1</span><strong>Turn on private vulnerability reporting.</strong> Settings → Advanced Security → Private vulnerability reporting → Enable. People then get a "Report a vulnerability" button on your Security and quality tab, and their report reaches you privately. You can ask questions, reject it, or accept it as a draft advisory to work in.</p></div></li>
@@ -29,4 +29,4 @@ Only the latest release gets security fixes.</pre></div></div></li>
     <li data-id="pol-4"><input type="checkbox" aria-label="Done" data-step="pol-4" id="pol-4"><div><p><a class="cid" href="/security/controls/security-policy/#pol-4">POL-4</a><span class="lvl">Level 1</span><strong>When a report comes in,</strong> fix it in the advisory's private fork, release the fix, then publish the advisory. You can request a CVE from the advisory. If your code is also published as a package on PyPI or npm, Dependabot then alerts the projects that depend on it.</p></div></li>
   </ol>
   <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>Open your repository's Security and quality tab while signed out. You should see the policy. Anyone who is signed in also gets a "Report a vulnerability" button on the Advisories page.</p></div>
-  <p class="barkley">Barkley notes whether an app has a security policy.</p>
+  <p class="barkley">Barkley notes whether a project has a security policy.</p>

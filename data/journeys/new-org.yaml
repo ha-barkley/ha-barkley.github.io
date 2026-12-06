@@ -8,7 +8,7 @@ questions:
     legend: "How many repositories will it hold?"
     options:
       - { value: one, label: "One", default: true }
-      - { value: several, label: "Several apps" }
+      - { value: several, label: "Several projects" }
   - id: moving
     legend: "Are you moving repositories in from your own account?"
     options:
@@ -37,9 +37,9 @@ phases:
         level: 2
         title: "Plan to pin actions in every workflow."
         body: "With SHA pinning required, a workflow that uses a tag like `@v7` or a branch like `@main` fails. When you copy a workflow from these controls, swap each tag for the full commit SHA from the action's releases page. Dependabot then keeps them current ([Pin actions to a full commit SHA](/security/controls/ci/#ci-10))."
-  - title: "Share files across your apps"
+  - title: "Share files across your projects"
     when: "size:several"
-    intro: "One security policy and one set of issue settings for every app, and a starting point for each new one."
+    intro: "One security policy and one set of issue settings for every project, and a starting point for each new one."
     steps:
       - control: org-7
       - control: org-8

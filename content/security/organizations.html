@@ -8,15 +8,15 @@ family: "ORG"
 url: "/security/controls/organizations/"
 lede: "An organization owns repositories the way your own account does, but it can have several owners and one set of security settings that every new repository starts with."
 ---
-<div class="seen"><b>From the 2026 sweep</b>307 of the 4,424 accounts that publish Marketplace apps (6.9%) are organizations. Among the 137 accounts with five or more apps, 17 are. The <a href="/marketplace/2026/accounts-and-reach/">Marketplace report</a> has more on this.</div>
+<div class="seen"><b>From the 2026 sweep</b>307 of the 4,424 accounts that publish Marketplace integrations and cards (6.9%) are organizations. Among the 137 accounts with five or more projects, 17 are. The <a href="/marketplace/2026/accounts-and-reach/">Marketplace report</a> has more on this.</div>
   <p>These steps apply only if your project is in an organization. A project on a personal account can reach every level without one.</p>
   <h2 id="when-an-organization-helps">When an organization helps</h2>
   <ul class="plain">
     <li>More than one person works on the project.</li>
-    <li>You publish several apps and want them all to start with the same settings.</li>
+    <li>You publish several projects and want them all to start with the same settings.</li>
     <li>You might hand the project over one day. Changing who's in an organization is easier than transferring every repository.</li>
   </ul>
-  <p>If you maintain one app on your own, you don't need one. Start with <a href="/security/controls/account/">Your GitHub account</a> instead.</p>
+  <p>If you maintain one project on your own, you don't need one. Start with <a href="/security/controls/account/">Your GitHub account</a> instead.</p>
   <h2 id="what-you-gain-and-what-it-costs">What you gain and what it costs</h2>
   <p>On the free plan, an organization gives you:</p>
   <ul class="plain">
@@ -68,8 +68,8 @@ lede: "An organization owns repositories the way your own account does, but it c
         <li>Under Workflow permissions, choose read-only access, so a workflow without its own <code>permissions</code> block can't write.</li>
         <li>Untick <em>Allow GitHub Actions to create and approve pull requests</em>.</li>
       </ul></div></li>
-    <li data-id="org-7"><input type="checkbox" aria-label="Done" data-step="org-7" id="org-7"><div><p><a class="cid" href="/security/controls/organizations/#org-7">ORG-7</a><span class="lvl">Level 1</span><strong>If the organization holds several apps, add a public <code>.github</code> repository with default community files.</strong> A <code>SECURITY.md</code> and <code>.github/ISSUE_TEMPLATE/config.yml</code> there show on every repository that doesn't have its own, and that <code>SECURITY.md</code> counts as each of those repositories' security policy for level 1. Use the files from <a href="/security/controls/security-policy/">Security policy</a> and <a href="/security/controls/repository/">Repository basics</a>, with the organization's name in place of a single repository. Some tools only read a repository's own files, so the template below carries a copy too.</p></div></li>
-    <li data-id="org-8"><input type="checkbox" aria-label="Done" data-step="org-8" id="org-8"><div><p><a class="cid" href="/security/controls/organizations/#org-8">ORG-8</a><span class="lvl">Level 2</span><strong>If the organization holds several apps, start new ones from a template repository.</strong> Add the files every new app should start with, then tick Settings → General → Template repository.</p>
+    <li data-id="org-7"><input type="checkbox" aria-label="Done" data-step="org-7" id="org-7"><div><p><a class="cid" href="/security/controls/organizations/#org-7">ORG-7</a><span class="lvl">Level 1</span><strong>If the organization holds several projects, add a public <code>.github</code> repository with default community files.</strong> A <code>SECURITY.md</code> and <code>.github/ISSUE_TEMPLATE/config.yml</code> there show on every repository that doesn't have its own, and that <code>SECURITY.md</code> counts as each of those repositories' security policy for level 1. Use the files from <a href="/security/controls/security-policy/">Security policy</a> and <a href="/security/controls/repository/">Repository basics</a>, with the organization's name in place of a single repository. Some tools only read a repository's own files, so the template below carries a copy too.</p></div></li>
+    <li data-id="org-8"><input type="checkbox" aria-label="Done" data-step="org-8" id="org-8"><div><p><a class="cid" href="/security/controls/organizations/#org-8">ORG-8</a><span class="lvl">Level 2</span><strong>If the organization holds several projects, start new ones from a template repository.</strong> Add the files every new project should start with, then tick Settings → General → Template repository.</p>
       <ul class="plain">
         <li><code>SECURITY.md</code>, issue forms and a <code>.gitignore</code> with secret patterns</li>
         <li><code>.github/dependabot.yml</code> with a 7-day cooldown</li>

@@ -1,4 +1,4 @@
-{{- /* Apps joining the list each year, split by whether they were AI-assisted when they joined.
+{{- /* Projects joining the list each year, split by whether they were AI-assisted when they joined.
      Numbers: data/marketplace2026.json, growth.joined_by_year_ai. */ -}}
 {{- $d := hugo.Data.marketplace2026.growth.joined_by_year_ai -}}
 {{- $years := slice }}{{ $top := 0.0 }}
@@ -9,11 +9,11 @@
 {{- $id := printf "joined-%d" .Ordinal -}}
 {{- $tbl := "" }}{{ $tbl = printf "%s" (partial "joined-table.html" $d) | safeHTML -}}
 <figure class="chart">
-  <figcaption><span class="ct">Apps joining the list each year, and how many were AI-assisted when they joined</span>
-  <span class="cs">Number of apps. 2026 runs to November 22. The list's history starts in October 2019, so 2019 includes everything older.</span></figcaption>
+  <figcaption><span class="ct">Projects joining the list each year, and how many were AI-assisted when they joined</span>
+  <span class="cs">Number of projects. 2026 runs to November 22. The list's history starts in October 2019, so 2019 includes everything older.</span></figcaption>
   <div class="legend"><span><i class="sw c-ai"></i>AI-assisted when it joined</span><span><i class="sw c-base"></i>No sign of AI assistance</span></div>
   <svg class="plot" viewBox="0 0 640 284" role="img" aria-labelledby="{{ $id }}-t">
-    <title id="{{ $id }}-t">Apps joining the Marketplace's list each year, 2019 to 2026, split by AI assistance. The table below has the numbers.</title>
+    <title id="{{ $id }}-t">Projects joining the Marketplace's list each year, 2019 to 2026, split by AI assistance. The table below has the numbers.</title>
     {{- range $g := seq 1000 1000 (int (sub $max 1)) }}{{ $gy := sub $yb (mul (div (float $g) $max) $ph) }}
     <line class="grid" x1="{{ $x0 }}" x2="{{ $x1 }}" y1="{{ $gy }}" y2="{{ $gy }}"/>
     <text class="axis" x="{{ sub $x0 8 }}" y="{{ add $gy 4 }}" text-anchor="end">{{ lang.FormatNumber 0 $g }}</text>
@@ -26,7 +26,7 @@
     {{- $gap := cond (gt $ai 0.0) 2.0 0.0 }}{{ $topY := sub (sub (sub $yb $hn) $gap) $ha }}
     {{- $label := cond (eq $i 0) (printf "≤%s" $y) $y }}
     <g class="col">
-      <title>{{ cond (eq $i 0) "Joined in 2019 or earlier" (printf "Joined in %s" $y) }}: {{ lang.FormatNumber 0 $v.apps }} apps, {{ lang.FormatNumber 0 $ai }} AI-assisted when they joined</title>
+      <title>{{ cond (eq $i 0) "Joined in 2019 or earlier" (printf "Joined in %s" $y) }}: {{ lang.FormatNumber 0 $v.apps }} projects, {{ lang.FormatNumber 0 $ai }} AI-assisted when they joined</title>
       <path class="c-base" d="{{ partial "barpath.html" (dict "x" $bx "y" (sub $yb $hn) "w" $bw "h" $hn "r" (cond (gt $ai 0.0) 0.0 4.0)) }}"/>
       {{- if gt $ai 0.0 }}<path class="c-ai" d="{{ partial "barpath.html" (dict "x" $bx "y" $topY "w" $bw "h" $ha "r" 4.0) }}"/>{{ end }}
       <text class="val{{ if ge $v.apps 1000 }} strong{{ end }}" x="{{ $cx }}" y="{{ sub $topY 8 }}" text-anchor="middle">{{ lang.FormatNumber 0 $v.apps }}</text>
@@ -42,4 +42,4 @@
     {{ $tbl }}
   </details>
 </figure>
-<template class="md-only"><p><strong>Apps joining the list each year, and how many were AI-assisted when they joined.</strong> Number of apps. 2026 runs to November 22. The list's history starts in October 2019, so 2019 includes everything older.</p>{{ $tbl }}</template>
+<template class="md-only"><p><strong>Projects joining the list each year, and how many were AI-assisted when they joined.</strong> Number of projects. 2026 runs to November 22. The list's history starts in October 2019, so 2019 includes everything older.</p>{{ $tbl }}</template>

@@ -7,7 +7,7 @@
 {{- $groups := slice (dict "g" "ai" "cls" "c-ai" "name" "AI-assisted") (dict "g" "not" "cls" "c-base" "name" "No sign") -}}
 <figure class="chart">
   <figcaption><span class="ct">AI-assisted projects started in {{ $year }} run security tools more often</span>
-  <span class="cs">Share of the {{ lang.FormatNumber 0 (add $c.ai.apps $c.not.apps) }} apps whose repository was created in {{ $year }}: {{ lang.FormatNumber 0 $c.ai.apps }} AI-assisted, {{ lang.FormatNumber 0 $c.not.apps }} with no sign.</span></figcaption>
+  <span class="cs">Share of the {{ lang.FormatNumber 0 (add $c.ai.apps $c.not.apps) }} projects whose repository was created in {{ $year }}: {{ lang.FormatNumber 0 $c.ai.apps }} AI-assisted, {{ lang.FormatNumber 0 $c.not.apps }} with no sign.</span></figcaption>
   <div class="legend"><span><i class="sw c-ai"></i>AI-assisted</span><span><i class="sw c-base"></i>No sign of AI assistance</span></div>
   <div class="hchart">
     {{- range $rows }}{{ $k := .k }}
@@ -20,6 +20,6 @@
     <div class="hscale"><span>0%</span><span>{{ $scale }}%</span></div>
   </div>
 </figure>
-<template class="md-only"><p><strong>AI-assisted projects started in {{ $year }} run security tools more often.</strong> Share of the {{ lang.FormatNumber 0 (add $c.ai.apps $c.not.apps) }} apps whose repository was created in {{ $year }}: {{ lang.FormatNumber 0 $c.ai.apps }} AI-assisted, {{ lang.FormatNumber 0 $c.not.apps }} with no sign.</p><table><thead><tr><th></th>{{ range $groups }}<th>{{ .name }}</th>{{ end }}</tr></thead><tbody>
+<template class="md-only"><p><strong>AI-assisted projects started in {{ $year }} run security tools more often.</strong> Share of the {{ lang.FormatNumber 0 (add $c.ai.apps $c.not.apps) }} projects whose repository was created in {{ $year }}: {{ lang.FormatNumber 0 $c.ai.apps }} AI-assisted, {{ lang.FormatNumber 0 $c.not.apps }} with no sign.</p><table><thead><tr><th></th>{{ range $groups }}<th>{{ .name }}</th>{{ end }}</tr></thead><tbody>
   {{- range $rows }}{{ $k := .k }}<tr><td>{{ .l }}</td>{{ range $groups }}{{ $grp := index $c .g }}{{ $n := index $grp $k }}<td>{{ lang.FormatNumber 1 (mul 100.0 (div (float $n) (float $grp.apps))) }}% ({{ lang.FormatNumber 0 $n }} of {{ lang.FormatNumber 0 $grp.apps }})</td>{{ end }}</tr>{{ end -}}
 </tbody></table></template>

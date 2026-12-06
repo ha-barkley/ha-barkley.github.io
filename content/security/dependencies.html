@@ -8,7 +8,7 @@ family: "DEP"
 url: "/security/controls/dependencies/"
 lede: "Every package you add runs with the same access as your own code, and its maintainers can ship a new version at any time."
 ---
-<div class="seen"><b>From the 2026 sweep</b>Marketplace apps install 1,827 distinct packages, and 1,416 of them are used by only one app. 128 apps use a run-time library version with a known vulnerability. The <a href="/marketplace/2026/malware-and-ways-in/">Marketplace report</a> has more on this.</div>
+<div class="seen"><b>From the 2026 sweep</b>Marketplace integrations and cards install 1,827 distinct packages, and 1,416 of them are used by only one project. 128 projects use a run-time library version with a known vulnerability. The <a href="/marketplace/2026/malware-and-ways-in/">Marketplace report</a> has more on this.</div>
   <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="dep-1"><input type="checkbox" aria-label="Done" data-step="dep-1" id="dep-1"><div><p><a class="cid" href="/security/controls/dependencies/#dep-1">DEP-1</a><span class="lvl">Level 1</span><strong>Use what Home Assistant already ships first.</strong></p>
@@ -24,7 +24,7 @@ lede: "Every package you add runs with the same access as your own code, and its
       <p class="why"><b>Why</b> Malicious versions are usually found and removed fast. npm removed the September 2025 phishing versions the same day, and TanStack's within about four and a half hours. With a 7-day cooldown, Dependabot only offers a release once it has been public for a week, so versions like these have been removed before it offers them (<a href="/security/attacks/#phishing">how it happened</a>).</p>
       <p>Set <code>cooldown: default-days: 7</code> in <code>dependabot.yml</code> (Dependabot waits 3 days if you set nothing), or <code>"minimumReleaseAge": "7 days"</code> in Renovate. Security updates aren't delayed.</p></div></li>
     <li data-id="dep-5"><input type="checkbox" aria-label="Done" data-step="dep-5" id="dep-5"><div><p><a class="cid" href="/security/controls/dependencies/#dep-5">DEP-5</a><span class="lvl">Level 1</span><strong>Check for known vulnerabilities in CI.</strong></p>
-      <p class="why"><b>Why</b> Most vulnerable code in an app is an old version of a library that already has a fix. A check in CI tells you when a package you use gets an advisory, before a user reports it.</p>
+      <p class="why"><b>Why</b> Most vulnerable code in a project is an old version of a library that already has a fix. A check in CI tells you when a package you use gets an advisory, before a user reports it.</p>
       <p>Use pip-audit or npm audit (see <a href="/security/controls/ci/">Checks in CI</a>).</p></div></li>
     <li data-id="dep-6"><input type="checkbox" aria-label="Done" data-step="dep-6" id="dep-6"><div><p><a class="cid" href="/security/controls/dependencies/#dep-6">DEP-6</a><span class="lvl">Level 2</span><strong>Replace dead packages.</strong></p>
       <p class="why"><b>Why</b> A package nobody maintains gets no security fixes, and nobody is watching when it changes hands.</p>

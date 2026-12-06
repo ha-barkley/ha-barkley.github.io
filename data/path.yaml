@@ -40,7 +40,7 @@ levels:
         steps: [ci-10, ci-11, ci-12, ci-13]
       - title: "Send signed changes through pull requests"
         steps: [gate-4, acc-4, acc-5]
-      - title: "Harden your build and your app"
+      - title: "Harden your build and your project"
         steps: [sec-4, dep-6, card-4, app-3, app-4]
       - title: "Plan for the long run"
         steps: [acc-6, repo-4]

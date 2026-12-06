@@ -1,7 +1,7 @@
 {{- /* The numbers table for chart-joined-ai, shown under the chart and in the Markdown copy. */ -}}
 {{- $d := . -}}
 {{- $years := slice }}{{ range $y, $v := $d }}{{ $years = $years | append $y }}{{ end -}}
-<table><thead><tr><th scope="col">Joined</th><th scope="col">Apps</th><th scope="col">AI-assisted when it joined</th><th scope="col">No sign</th></tr></thead><tbody>
+<table><thead><tr><th scope="col">Joined</th><th scope="col">Projects</th><th scope="col">AI-assisted when it joined</th><th scope="col">No sign</th></tr></thead><tbody>
     {{- range $i, $y := $years }}{{ $v := index $d $y }}
     <tr><th scope="row">{{ cond (eq $i 0) "2019 or earlier" $y }}</th><td>{{ lang.FormatNumber 0 $v.apps }}</td><td>{{ lang.FormatNumber 0 $v.ai_sign_on_or_before_joining }}</td><td>{{ lang.FormatNumber 0 (sub $v.apps $v.ai_sign_on_or_before_joining) }}</td></tr>
     {{- end }}
