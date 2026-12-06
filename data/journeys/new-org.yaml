@@ -54,5 +54,5 @@ phases:
       - id: j-org-test
         level: 1
         title: "Create a test repository and look at its settings."
-        body: "Its Settings → Advanced Security page should show the organization's configuration, with Dependabot alerts, secret scanning, push protection, private reporting and CodeQL turned on. If you set an Actions policy, its Settings → Actions → General page should show it too. Delete the test repository afterwards."
+        body: "Its Settings → Advanced Security page should show the organization's configuration, with Dependabot alerts, secret scanning, push protection and private reporting turned on, and CodeQL default setup not set. If you set an Actions policy, its Settings → Actions → General page should show it too. Delete the test repository afterwards."
 next: "Next, create the organization's first repository. [Secure a new project](/security/walk-throughs/new-project/) walks you through it."
