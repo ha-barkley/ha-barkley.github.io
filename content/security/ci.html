@@ -11,7 +11,39 @@ lede: "GitHub runs most of these for free on public repositories. Some are a swi
 <div class="seen"><b>From the 2026 sweep</b>909 of 6,753 projects (13.5%) run a security scanner, and 1,602 (23.7%) use Dependabot or Renovate to keep libraries current. 824 projects (12%) use a library version with a newer release out. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
   <h2 id="controls">Controls</h2>
   <ol class="steps">
-    <li data-id="ci-1"><input type="checkbox" aria-label="Done" data-step="ci-1" id="ci-1"><div><p><a class="cid" href="/security/controls/ci/#ci-1">CI-1</a><span class="lvl">Level 1 (or a security workflow)</span><a class="vis" href="/security/#levels">Level marker</a><strong>Turn on CodeQL default setup.</strong> Settings → Advanced Security → Code scanning → CodeQL analysis → Set up → Default. It picks up Python, JavaScript and TypeScript, and runs on every pull request. Check that GitHub Actions is in its list of languages too, because that's the language that scans your workflow files, and default setup doesn't always include it. If it's missing, choose View CodeQL configuration, then Edit, select GitHub Actions under Languages, and choose Save changes.</p></div></li>
+    <li data-id="ci-1"><input type="checkbox" aria-label="Done" data-step="ci-1" id="ci-1"><div><p><a class="cid" href="/security/controls/ci/#ci-1">CI-1</a><span class="lvl">Level 1 (or a security workflow)</span><a class="vis" href="/security/#levels">Level marker</a><strong>Run CodeQL from a workflow.</strong> GitHub calls this advanced setup. The file below scans your code on every pull request, on main and once a week. List the languages your repository has: <code>python</code> for an integration, <code>javascript-typescript</code> for a card, and <code>actions</code> in both, because that's the one that scans your workflow files. If CodeQL's default setup is on, turn it off first (Settings → Advanced Security → Code scanning → CodeQL analysis → ⋯ → Disable CodeQL), because GitHub doesn't process results from a workflow while default setup is on. Default setup needs no file, but it doesn't analyze Dependabot's pull requests, so once you require CodeQL's checks (<a class="cid" href="/security/controls/blocking-checks/#gate-5">GATE-5</a>), Dependabot's updates can't merge.</p>
+      <div class="code"><div class="file">.github/workflows/codeql.yml<button type="button">Copy</button></div><pre>name: CodeQL
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, actions]   # a card: [javascript-typescript, actions]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:${{ matrix.language }}"</pre></div>
+      <p>The job's name gives checks called <code>Analyze (python)</code>, <code>Analyze (actions)</code> and so on, the names <a class="cid" href="/security/controls/blocking-checks/#gate-5">GATE-5</a> asks you to require.</p></div></li>
     <li data-id="ci-2"><input type="checkbox" aria-label="Done" data-step="ci-2" id="ci-2"><div><p><a class="cid" href="/security/controls/ci/#ci-2">CI-2</a><span class="lvl">Level 1</span><a class="vis" href="/security/#levels">Level marker</a><strong>Turn on Dependabot alerts and security updates</strong> in the same Settings page, then add version updates for your package files and your workflow actions.</p>
       <div class="code"><div class="file">.github/dependabot.yml<button type="button">Copy</button></div><pre>version: 2
 updates:
