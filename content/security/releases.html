@@ -8,7 +8,7 @@ family: "REL"
 url: "/security/controls/releases/"
 lede: "Most people install your release, but reviewers and scanners read your repository. If the release is built in CI from code on main, the two match."
 ---
-<div class="seen"><b>From the 2026 sweep</b>84 apps ship a release that differs from the repository's code at its tag, 85 released a tag whose commit isn't on main, and 9 ship code that isn't in the repository at all. The version scanned for 3,705 of 6,753 apps (54.9%) wasn't signed. The <a href="/marketplace/2026/releases/">Marketplace report</a> has more on this.</div>
+<div class="seen"><b>From the 2026 sweep</b>84 projects ship a release that differs from the repository's code at its tag, 85 released a tag whose commit isn't on main, and 9 ship code that isn't in the repository at all. The version scanned for 3,705 of 6,753 projects (54.9%) wasn't signed. The <a href="/marketplace/2026/releases/">Marketplace report</a> has more on this.</div>
   <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="rel-1"><input type="checkbox" aria-label="Done" data-step="rel-1" id="rel-1"><div><p><a class="cid" href="/security/controls/releases/#rel-1">REL-1</a><span class="lvl">Level 3</span><a class="vis" href="/security/#levels">Level marker</a><strong>Build and publish releases from a workflow</strong> instead of your laptop. This one zips an integration, refuses a tag that isn't on main, adds a provenance attestation, and publishes the release with the zip in one step.</p>

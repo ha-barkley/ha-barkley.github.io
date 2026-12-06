@@ -10,7 +10,7 @@
 <section class="wrap hero">
   <div class="hero-text">
     <div class="crumb">For Home Assistant Marketplace integrations and dashboard cards</div>
-    <h1>Barkley reads a Marketplace app's code before it runs in your home.</h1>
+    <h1>Barkley reads Marketplace integrations and cards before they run in your home.</h1>
     <p class="lede">Barkley is a static security scanner. It downloads the code of a Marketplace (formerly HACS) integration or card, reads it, and tells you what it found. It never runs, builds or installs that code. Barkley runs as an app in your Home Assistant sidebar, or on its own next to Home Assistant.</p>
     <div class="actions">
       <a class="btn primary" href="#install">Install Barkley</a>
@@ -20,8 +20,8 @@
   </div>
   {{- with index $shot "petal-top" }}
   <figure class="hero-shot">
-    <a class="zoom" data-set="hero" href="{{ .full.RelPermalink }}"><img src="{{ .thumb.RelPermalink }}" width="{{ .thumb.Width }}" height="{{ .thumb.Height }}" alt="Barkley's page for an app with no threat and low Exposure: one page opens without a login, and one library has published vulnerabilities"></a>
-    <figcaption>Barkley found no threat in this app and rated its Exposure low, but one of its pages opens without a login and one of its libraries has published vulnerabilities. All screenshots use Barkley's own made-up demo apps.</figcaption>
+    <a class="zoom" data-set="hero" href="{{ .full.RelPermalink }}"><img src="{{ .thumb.RelPermalink }}" width="{{ .thumb.Width }}" height="{{ .thumb.Height }}" alt="Barkley's page for a project with no threat and low Exposure: one page opens without a login, and one library has published vulnerabilities"></a>
+    <figcaption>Barkley found no threat in this project and rated its Exposure low, but one of its pages opens without a login and one of its libraries has published vulnerabilities. All screenshots use Barkley's own made-up demo projects.</figcaption>
   </figure>
   {{- end }}
 </section>
@@ -30,9 +30,9 @@
   <div class="know">
     <h2 id="know">Before you rely on it</h2>
     <div class="cols3">
-      <div><h3>A clean result doesn't make an app safe</h3><p>Barkley only catches what its rules describe, so a clean result means none of them matched. It reports what it finds and never blocks or removes an app.</p></div>
+      <div><h3>A clean result doesn't make a project safe</h3><p>Barkley only catches what its rules describe, so a clean result means none of them matched. It reports what it finds and never blocks or removes an integration or card.</p></div>
       <div><h3>It reads integrations and cards</h3><p>Barkley reads Marketplace integrations and dashboard cards. Support for Home Assistant apps (add-ons), AppDaemon apps and Python scripts is planned. Themes aren't checked.</p></div>
-      <div><h3>The readings come from fixed rules</h3><p>Each app gets two readings, Threat and Exposure. The optional AI features can explain a result, but they can't change it.</p></div>
+      <div><h3>The readings come from fixed rules</h3><p>Each integration or card gets two readings, Threat and Exposure. The optional AI features can explain a result, but they can't change it.</p></div>
     </div>
   </div>
 </section>
@@ -42,10 +42,10 @@
   <p class="sub">Each item links to its page in the docs.</p>
   <div class="cards3">
     {{- range slice
-      (slice "sniff-before-you-install" "Sniff before you install" "Search the Marketplace catalog and scan an app at the version it would install, before Home Assistant runs any of it.")
-      (slice "checks-and-scoring" "Two readings per app" "Threat looks for signs of malicious behavior. Exposure, from 0 to 10, rates what the app opens up to someone who isn't an administrator.")
-      (slice "the-list" "See what you already have" "Barkley asks the Marketplace what's installed and lists the apps that need a look first.")
-      (slice "auto-sniff-and-notifications" "Auto-sniff and notifications" "When the Marketplace installs an app or offers an update, Barkley scans that version and sends you a notification.")
+      (slice "sniff-before-you-install" "Sniff before you install" "Search the Marketplace catalog and scan an integration or card at the version it would install, before Home Assistant runs any of it.")
+      (slice "checks-and-scoring" "Two readings per project" "Threat looks for signs of malicious behavior. Exposure, from 0 to 10, rates what it opens up to someone who isn't an administrator.")
+      (slice "the-list" "See what you already have" "Barkley asks the Marketplace what's installed and lists the integrations and cards that need a look first.")
+      (slice "auto-sniff-and-notifications" "Auto-sniff and notifications" "When the Marketplace installs an integration or card, or offers an update, Barkley scans that version and sends you a notification.")
       (slice "update-comparison" "What an update would change" "Barkley compares the version you run with the one you'd get, and lists the changes that matter at the top.")
       (slice "advisory-re-checks" "Advisories checked daily" "Once a day Barkley checks each scan's packages against the advisory database again, without downloading any code.") }}
     {{- $p := site.GetPage (printf "/docs/%s" (index . 0)) }}
@@ -58,9 +58,9 @@
   <h2 id="shots">Screenshots</h2>
   <div class="shots3">
     {{- range slice
-      (slice "petal-picture" "The picture of what an app touches in your home and where it connects" "What it touches, and where its data goes")
+      (slice "petal-picture" "The picture of what a project touches in your home and where it connects" "What it touches, and where its data goes")
       (slice "petal-vuln" "A library with three published vulnerabilities, the versions that fix them, and what you can do" "A library with published vulnerabilities")
-      (slice "threat-top" "An app page with a found threat: a card that sends your login token to another site" "When Barkley finds a threat") }}
+      (slice "threat-top" "Barkley's page for a card with a found threat: it sends your login token to another site" "When Barkley finds a threat") }}
     {{- $s := index $shot (index . 0) }}
     <figure>
       <a class="zoom" data-set="gallery" href="{{ $s.full.RelPermalink }}"><img src="{{ $s.thumb.RelPermalink }}" width="{{ $s.thumb.Width }}" height="{{ $s.thumb.Height }}" alt="{{ index . 1 }}" loading="lazy"></a>
@@ -97,10 +97,10 @@
   <div class="cards3">
     <a class="card" href="{{ $sec.RelPermalink }}"><span class="path">/security/</span><strong>Security controls</strong><span>{{ $n }} controls for integration, card and app developers in {{ len $fams }} families, with walk-throughs for new and existing projects and three levels to work through.</span></a>
     {{- with site.GetPage "/marketplace/2026" }}
-    <a class="card" href="{{ .RelPermalink }}"><span class="path">/marketplace/2026/</span><strong>The Marketplace in 2026</strong><span>What a scan of all 6,753 integrations and cards in the Marketplace found in November 2026, shown in aggregate. No app or developer is named.</span></a>
+    <a class="card" href="{{ .RelPermalink }}"><span class="path">/marketplace/2026/</span><strong>The Marketplace in 2026</strong><span>What a scan of all 6,753 integrations and cards in the Marketplace found in November 2026, shown in aggregate. No project or developer is named.</span></a>
     {{- end }}
     {{- with site.GetPage "/disclosure" }}
-    <a class="card" href="{{ .RelPermalink }}"><span class="path">/disclosure/</span><strong>disclosure.yaml</strong><span>An open spec for a file where an app lists what it connects to, the credentials it handles and any pages that open without a login. Editors and CI can check the file against a published schema, with or without Barkley.</span></a>
+    <a class="card" href="{{ .RelPermalink }}"><span class="path">/disclosure/</span><strong>disclosure.yaml</strong><span>An open spec for a file where an integration, card or app lists what it connects to, the credentials it handles and any pages that open without a login. Editors and CI can check the file against a published schema, with or without Barkley.</span></a>
     {{- end }}
   </div>
 </section>

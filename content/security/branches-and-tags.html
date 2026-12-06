@@ -8,7 +8,7 @@ family: "BR"
 url: "/security/controls/branches-and-tags/"
 lede: "Only people with write access can push to your repository. These rules stop a mistake, a rushed push or someone with a leaked token from changing what users install."
 ---
-<div class="seen"><b>From the 2026 sweep</b>Of the 909 apps that run a security check, 537 protect their main branch, and across the whole Marketplace, 85 apps released a tag whose commit isn't on main at all. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
+<div class="seen"><b>From the 2026 sweep</b>Of the 909 projects that run a security check, 537 protect their main branch, and across the whole Marketplace, 85 projects released a tag whose commit isn't on main at all. The <a href="/marketplace/2026/security-basics/">Marketplace report</a> has more on this.</div>
   <h2 id="why-this-matters">Why this matters</h2>
   <p>Your checks only protect users if code can't reach them any other way. Branch rules make main that place. Nothing lands there without passing the checks, and nobody can rewrite what's already there.</p>
   <p>That only helps if your releases come from main too. A tag can point at any commit, including one on a side branch that never ran your checks, and a release built from it skips all of them. Tag rules then keep a published version from being moved to different code later.</p>
@@ -23,7 +23,7 @@ lede: "Only people with write access can push to your repository. These rules st
         <li>Turn on <em>Require a pull request before merging</em>. Zero required approvals is fine if you work alone, because the pull request still runs your checks before anything lands.</li>
       </ul></div></li>
     <li data-id="br-2" id="br-2" class="withdrawn"><div><p><a class="cid" href="/security/controls/branches-and-tags/#br-2">BR-2</a><span class="lvl">Withdrawn</span><strong>Require your checks to pass.</strong> Withdrawn on November 27, 2026, because <a class="cid" href="/security/controls/blocking-checks/#gate-1">GATE-1</a> and <a class="cid" href="/security/controls/blocking-checks/#gate-2">GATE-2</a> require the same checks and name them.</p></div></li>
-    <li data-id="br-3"><input type="checkbox" aria-label="Done" data-step="br-3" id="br-3"><div><p><a class="cid" href="/security/controls/branches-and-tags/#br-3">BR-3</a><span class="lvl">Level 2</span><strong>Keep the bypass list short.</strong> If you add yourself so you can merge in an emergency, every bypass is logged. Don't add bots or apps you don't control.</p></div></li>
+    <li data-id="br-3"><input type="checkbox" aria-label="Done" data-step="br-3" id="br-3"><div><p><a class="cid" href="/security/controls/branches-and-tags/#br-3">BR-3</a><span class="lvl">Level 2</span><strong>Keep the bypass list short.</strong> If you add yourself so you can merge in an emergency, every bypass is logged. Don't add bots or GitHub Apps you don't control.</p></div></li>
     <li data-id="br-4"><input type="checkbox" aria-label="Done" data-step="br-4" id="br-4"><div><p><a class="cid" href="/security/controls/branches-and-tags/#br-4">BR-4</a><span class="lvl">Level 3 (or immutable releases)</span><a class="vis" href="/security/#levels">Level marker</a><strong>Add a tag ruleset for your release tags.</strong> Settings → Rules → Rulesets → New tag ruleset.</p>
       <ul class="plain">
         <li>Enforcement: <em>Active</em>. A disabled ruleset protects nothing.</li>

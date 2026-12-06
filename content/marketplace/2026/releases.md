@@ -5,8 +5,8 @@ finding: 5
 navLabel: "5. Releases"
 group: "Findings"
 toc: true
-summary: "84 apps publish releases whose code differs from their repository, and in 9 the release adds code the repository doesn't have."
-lede: "When you install an app from the Marketplace, you usually get a release, often a zip or a built file. Reviewers and scanners mostly read the repository. In 84 apps the release's code differs from the repository at its tag, and in 9 the release adds code the repository doesn't have at all."
+summary: "84 projects publish releases whose code differs from their repository, and in 9 the release adds code the repository doesn't have."
+lede: "When you install an integration or card from the Marketplace, you usually get a release, often a zip or a built file. Reviewers and scanners mostly read the repository. In 84 projects the release's code differs from the repository at its tag, and in 9 the release adds code the repository doesn't have at all."
 todo:
   - title: "Releases"
     url: "/security/controls/releases/"
@@ -25,4 +25,4 @@ A signature records which account made a commit. GitHub signs commits made on gi
 
 ## Repositories that changed hands {#ownership}
 
-70 repositories changed hands. 53 moved to a new owner, and 17 had a recent release from a new maintainer. A new owner can publish a release to every home that runs the app.
+70 repositories changed hands. 53 moved to a new owner, and 17 had a recent release from a new maintainer. A new owner can publish a release to every home that runs the project.

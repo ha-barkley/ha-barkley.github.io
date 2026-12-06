@@ -2,7 +2,7 @@
 title: "Auto-sniff and notifications"
 weight: 8
 navLabel: "Auto-sniff and notifications"
-imported: "Imported from docs/ in Barkley's repository at v0.15.0 (50fc47a) by tools/import_docs.py. Edit Barkley's docs, not this file."
+imported: "Imported from docs/ in Barkley's repository at v0.15.1 (b670615) by tools/import_docs.py. Edit Barkley's docs, not this file."
 group: "What Barkley does"
 ---
 
@@ -23,10 +23,10 @@ missed while it was stopped.
 ## Read this before you rely on it
 
 **A new integration runs as soon as it is installed.** Home Assistant opens its setup
-dialog right after the files land, which loads its code. For a new install, auto-sniff can only report on what you already let in. To check a new app before it runs, [sniff it from search first](/docs/sniff-before-you-install/). An update's new code waits for
+dialog right after the files land, which loads its code. For a new install, auto-sniff can only report on what you already let in. To check a new integration or card before it runs, [sniff it from search first](/docs/sniff-before-you-install/). An update's new code waits for
 the next restart, so there the sniff and the comparison come before the code runs.
 
-Barkley only reports. It never moves, refuses or blocks an app.
+Barkley only reports. It never moves, refuses or blocks a project.
 
 ## Notifications
 
@@ -38,14 +38,14 @@ Settings → Notify when can limit what's sent to Exposure medium or high, Expos
 or only signs of malicious behavior. Signs of malicious behavior always notify, and so
 does a sniff that didn't finish or couldn't run, unless notifications are disabled.
 Every result is still listed under Auto-sniff activity on the Settings page and on the
-app's page. A notify service (for example your phone through the companion app) gets
-a shorter message: the app and version are in its title, the body starts with the two
+project's page. A notify service (for example your phone through the companion app) gets
+a shorter message: the project and version are in its title, the body starts with the two
 readings, and tapping it opens Barkley. **Send a test notification** there sends a sample to what you picked. Recent
 auto-sniffs are listed on the Settings page too.
 
 A notification carries:
 
-- the app's `owner/repo` name and version;
+- the project's `owner/repo` name and version;
 - the two readings, each with a colored light: 🟢 for no threat found or Low exposure,
   🟡 for a possible threat or Medium exposure, 🔴 for a found threat or High exposure.
   The Exposure number is given when it isn't 0, and for an update the number before it

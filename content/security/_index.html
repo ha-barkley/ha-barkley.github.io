@@ -9,7 +9,7 @@ navHint: "The levels, and where to begin"
 eyebrow: "For Marketplace and app developers"
 lede: "Custom integrations run inside Home Assistant with full access, and cards run on the same page as your login. These controls cover how to keep both safe, and the walk-throughs take you through them in order."
 ---
-<p>The controls come from what I learned building Barkley, a scanner for Marketplace apps, and from a scan of all 6,753 Marketplace apps in November 2026. The scan found no malware. Mostly it found missing habits that are quick to add. Together they make up the <a href="/security/controls/">Home Assistant Security Controls (HASC)</a>, a community catalog. Each control has an ID, such as CI-4, that you can cite in an issue or a pull request.</p>
+<p>The controls come from what I learned building Barkley, a scanner for Marketplace integrations and cards, and from a scan of all 6,753 of them in November 2026. The scan found no malware. Mostly it found missing habits that are quick to add. Together they make up the <a href="/security/controls/">Home Assistant Security Controls (HASC)</a>, a community catalog. Each control has an ID, such as CI-4, that you can cite in an issue or a pull request.</p>
   <h2 id="levels">Levels</h2>
   <p>Every control belongs to one of three levels, and each level needs everything in the one below. Some controls can be checked from outside your project, such as a security policy or a protected main branch, and those are tagged "Level marker". A scan, Barkley's included, grades a level on its markers, so a project needs every marker up to that level. The controls nobody can check from outside, like two-factor login, belong to their level just the same.</p>
   <div class="levels">
@@ -44,7 +44,7 @@ lede: "Custom integrations run inside Home Assistant with full access, and cards
       <p class="also">Also in level 3: <a href="/security/controls/releases/">don't commit build output</a> you also release.</p>
     </div>
   </div>
-  <p>The <a href="/marketplace/2026/">November 2026 sweep</a> checked these markers, with two exceptions. Signed commits and pull requests became level 2 markers later, and it only counted a security policy kept in the repository itself. 222 of 6,753 apps met the level 1 markers, 46 met level 2's and 14 met level 3's. Another 40 apps require a blocking security check but don't meet level 1; 38 of them have no security policy.</p>
+  <p>The <a href="/marketplace/2026/">November 2026 sweep</a> checked these markers, with two exceptions. Signed commits and pull requests became level 2 markers later, and it only counted a security policy kept in the repository itself. 222 of 6,753 projects met the level 1 markers, 46 met level 2's and 14 met level 3's. Another 40 projects require a blocking security check but don't meet level 1; 38 of them have no security policy.</p>
   <h2 id="where-to-start">Where to start</h2>
   <p>A walk-through takes you through the controls for one situation, in order:</p>
   <div class="cards">

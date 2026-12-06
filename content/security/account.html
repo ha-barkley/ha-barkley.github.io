@@ -6,9 +6,9 @@ group: "Controls"
 eyebrow: "Controls · ACC"
 family: "ACC"
 url: "/security/controls/account/"
-lede: "Whoever controls your GitHub account controls what every user of your app installs next. Nothing in the repository can protect against a stolen login."
+lede: "Whoever controls your GitHub account controls what every user of your project installs next. Nothing in the repository can protect against a stolen login."
 ---
-<div class="seen"><b>From the 2026 sweep</b>Of the 137 accounts that publish five or more apps, 72 (52.6%) have only ever had one account publish releases. If that one login is stolen, there's no second maintainer to notice or step in. The <a href="/marketplace/2026/accounts-and-reach/">Marketplace report</a> has more on this.</div>
+<div class="seen"><b>From the 2026 sweep</b>Of the 137 accounts that publish five or more projects, 72 (52.6%) have only ever had one account publish releases. If that one login is stolen, there's no second maintainer to notice or step in. The <a href="/marketplace/2026/accounts-and-reach/">Marketplace report</a> has more on this.</div>
   <h2 id="controls">Controls</h2>
   <ol class="steps">
     <li data-id="acc-1"><input type="checkbox" aria-label="Done" data-step="acc-1" id="acc-1"><div><p><a class="cid" href="/security/controls/account/#acc-1">ACC-1</a><span class="lvl">Level 1</span><strong>Turn on two-factor login with a passkey or a security key.</strong></p>
@@ -42,7 +42,7 @@ gh ssh-key add ~/.ssh/id_ed25519.pub --type signing --title "My laptop"</pre></d
         <tbody>
           <tr><td data-label="Where the key is">A file with no passphrase</td><td data-label="Someone copies your files">They have your key</td><td data-label="Malware runs as you">Can sign</td><td data-label="Day to day">Nothing to type</td></tr>
           <tr><td data-label="Where the key is">A file with a passphrase, loaded into the SSH agent</td><td data-label="Someone copies your files">Useless without the passphrase</td><td data-label="Malware runs as you">Can sign while the key is loaded</td><td data-label="Day to day">Unlock once per login. macOS can keep the passphrase in Keychain.</td></tr>
-          <tr><td data-label="Where the key is">A password manager's SSH agent</td><td data-label="Someone copies your files">There's no key file</td><td data-label="Malware runs as you">Asks before each app uses the key</td><td data-label="Day to day">Approve each app</td></tr>
+          <tr><td data-label="Where the key is">A password manager's SSH agent</td><td data-label="Someone copies your files">There's no key file</td><td data-label="Malware runs as you">Asks before each program uses the key</td><td data-label="Day to day">Approve each program</td></tr>
           <tr><td data-label="Where the key is">A security key (<code>ssh-keygen -t ed25519-sk</code>)</td><td data-label="Someone copies your files">The key never leaves the hardware</td><td data-label="Malware runs as you">Needs a touch for every signature</td><td data-label="Day to day">A touch for every commit, so a rebase of 20 commits is 20 touches</td></tr>
         </tbody>
       </table>
@@ -56,4 +56,4 @@ gh ssh-key add ~/.ssh/id_ed25519.pub --type signing --title "My laptop"</pre></d
       <p>A free GitHub organization lets several people share a project and can require two-factor login for all of them. <a href="/security/controls/organizations/">Organizations</a> covers when it's worth it. If you're on your own, write down in the README who can take over.</p></div></li>
   </ol>
   <div class="check"><h3 id="check-it-worked">Check it worked</h3><p>Settings → Password and authentication lists a passkey or security key. Settings → Developer settings shows no classic tokens. Your recent commits show "Verified".</p></div>
-  <p class="barkley">Barkley shows who has published an app's releases and flags a release from a new publisher. It can't see how an account is protected.</p>
+  <p class="barkley">Barkley shows who has published a project's releases and flags a release from a new publisher. It can't see how an account is protected.</p>

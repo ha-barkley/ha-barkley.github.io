@@ -3,14 +3,14 @@ title: "disclosure.yaml"
 sideTitle: "disclosure.yaml"
 navLabel: "The spec, version 1"
 eyebrow: "An open spec for Home Assistant integrations, cards and apps"
-lede: "A file where an app lists what it connects to, the credentials it handles and any pages that open without a login. Anyone can read it, and any JSON Schema validator can check it."
+lede: "A file where an integration, card or app lists what it connects to, the credentials it handles and any pages that open without a login. Anyone can read it, and any JSON Schema validator can check it."
 description: "disclosure.yaml, version 1: a file where a Home Assistant integration, card or app lists what it connects to and handles, with a JSON Schema to check it."
 toc: true
 ---
 
 ## What the file is for {#purpose}
 
-Home Assistant integrations, cards and apps can reach a lot. An integration runs inside Home Assistant itself, and a card runs on the same page as the user's login. Users and reviewers can read the code, but working out from code which servers an app talks to, and why, takes time.
+Home Assistant integrations, cards and apps can reach a lot. An integration runs inside Home Assistant itself, and a card runs on the same page as the user's login. Users and reviewers can read the code, but working out from code which servers a project talks to, and why, takes time.
 
 `disclosure.yaml` is the developer's own account of that, in a form people can read and tools can check. Nothing in it is proven, so a tool that reads it should show it as what the developer says, compare it with what it finds in the code, and point out where the two differ. A connection listed in the file isn't safe because it's listed.
 
@@ -20,7 +20,7 @@ When the code shows something different from the file, the code wins. A tool sho
 
 At the root of the repository, named `disclosure.yaml`, and changed in the same commit as the code it describes. When the repository holds more than one integration, card or app, one file covers them all, and entries can say which one they're about with `component`.
 
-Every section is optional, and the difference between leaving a section out and leaving it empty matters. A section that's missing means "not stated". An empty list (`[]`) means "none", so `telemetry: []` says the app sends no telemetry. The same goes for `sends`: `sends: []` says the requests carry nothing beyond the request itself.
+Every section is optional, and the difference between leaving a section out and leaving it empty matters. A section that's missing means "not stated". An empty list (`[]`) means "none", so `telemetry: []` says the project sends no telemetry. The same goes for `sends`: `sends: []` says the requests carry nothing beyond the request itself.
 
 Every entry can carry a `note` and a `component`. Any key that starts with `x-` is allowed anywhere, for details a developer or a tool wants to try out. Every other key is checked.
 
@@ -32,16 +32,16 @@ The file starts with `version: 1`, which is required. Then any of these sections
 
 ### connections {.field}
 
-Servers outside Home Assistant that the app contacts.
+Servers outside Home Assistant that the project contacts.
 
 | Field | Required | What it says |
 |---|---|---|
 | `source` | yes | Where the connection starts: `home_assistant` (Home Assistant itself) or `browser` (the browser showing the dashboard) |
 | `destination` | `destination` or `destination_set_by` | The server it goes to: a host name, `*.` plus a domain for any of its subdomains, or an IP address. A list of them is fine when everything else in the entry is the same |
-| `destination_set_by` | `destination` or `destination_set_by` | Who supplies the address when it isn't written in the code: `setup` (the user enters it while setting the app up), `setting` (a setting the user can change later) or `server_reply` (a server's answer says where to go next) |
+| `destination_set_by` | `destination` or `destination_set_by` | Who supplies the address when it isn't written in the code: `setup` (the user enters it while setting it up), `setting` (a setting the user can change later) or `server_reply` (a server's answer says where to go next) |
 | `port` | no | Only when it isn't the usual port for the protocol |
 | `purpose` | yes | Why, in a sentence |
-| `run_by` | no | Who runs the server: `developer` (the app's developer), `vendor` (the company or public body whose device or service the app is for), `third_party` (anyone else, such as a map tile service) or `user` (the user's own device or server) |
+| `run_by` | no | Who runs the server: `developer` (the project's developer), `vendor` (the company or public body whose device or service the project is for), `third_party` (anyone else, such as a map tile service) or `user` (the user's own device or server) |
 | `run_by_name` | no | Their name, such as a company or a town |
 | `network` | no | Where the server is: `home` (the user's home network), `internet`, or `either`, depending on the user's setup |
 | `encrypted` | no | `always`, `never`, or `setting` when a setting decides |
@@ -65,27 +65,27 @@ Servers outside Home Assistant that the app contacts.
 | `ha_address` | The address of the user's Home Assistant, for example in a `Referer` header |
 | `media` | Camera images, audio or video |
 | `personal_details` | A name, email address or phone number |
-| `versions` | The app's or Home Assistant's version |
+| `versions` | The project's or Home Assistant's version |
 
 ### links {.field}
 
-Sites the app only links to. They open when a person selects the link. Each entry has a `host` or a `url`, and can have a `purpose`.
+Sites the project only links to. They open when a person selects the link. Each entry has a `host` or a `url`, and can have a `purpose`.
 
 ### pages {.field}
 
-Pages and endpoints the app adds that answer without a Home Assistant login.
+Pages and endpoints the project adds that answer without a Home Assistant login.
 
 | Field | Required | What it says |
 |---|---|---|
 | `path` | yes | The path, starting with `/` |
-| `protection` | yes | What stands in for the login: `none` (nothing, so anyone who can reach Home Assistant gets an answer), `own_token` (the app checks a token of its own), `signed_link` (a link Home Assistant signed) or `webhook` (a Home Assistant webhook id) |
+| `protection` | yes | What stands in for the login: `none` (nothing, so anyone who can reach Home Assistant gets an answer), `own_token` (the project checks a token of its own), `signed_link` (a link Home Assistant signed) or `webhook` (a Home Assistant webhook id) |
 | `local_only` | no | `true` when it only answers on the local network |
 | `purpose` | yes | Why it opens without a login |
-| `checks` | no | What the app checks itself before it answers |
+| `checks` | no | What the project checks itself before it answers |
 
 ### credentials {.field}
 
-Passwords, tokens and keys the app asks the user for.
+Passwords, tokens and keys the project asks the user for.
 
 | Field | Required | What it says |
 |---|---|---|
@@ -96,7 +96,7 @@ Passwords, tokens and keys the app asks the user for.
 
 ### login_tokens {.field}
 
-Home Assistant login tokens the app creates, reads or hands on. Tokens the user pastes in for another service go under `credentials`.
+Home Assistant login tokens the project creates, reads or hands on. Tokens the user pastes in for another service go under `credentials`.
 
 | Field | Required | What it says |
 |---|---|---|
@@ -104,11 +104,11 @@ Home Assistant login tokens the app creates, reads or hands on. Tokens the user 
 | `admin_user` | no | `true` when the token belongs to an administrator |
 | `lifetime` | no | How long it lasts, such as `30 minutes` or `365 days` |
 | `given_to` | no | Where it goes outside Home Assistant: hosts, or `setup_address`. An empty list says it stays in Home Assistant, or in the browser for a `dashboard_session` |
-| `purpose` | yes | Why the app needs it |
+| `purpose` | yes | Why the project needs it |
 
 ### home_assistant_access {.field}
 
-Parts of Home Assistant the app uses beyond its own entities and settings. Each entry has `uses` and a `purpose`.
+Parts of Home Assistant the project uses beyond its own entities and settings. Each entry has `uses` and a `purpose`.
 
 | `uses` | Means |
 |---|---|
@@ -126,7 +126,7 @@ Parts of Home Assistant the app uses beyond its own entities and settings. Each 
 
 ### embedded_keys {.field}
 
-Keys, tokens and certificates written into the code the app ships.
+Keys, tokens and certificates written into the code the project ships.
 
 | Field | Required | What it says |
 |---|---|---|
@@ -154,7 +154,7 @@ Large base64, hex or compressed content in the code. Each entry has the `file` a
 
 ### compiled_code {.field}
 
-Compiled files the app ships, such as native modules or Python bytecode.
+Compiled files the project ships, such as native modules or Python bytecode.
 
 | Field | Required | What it says |
 |---|---|---|
@@ -164,7 +164,7 @@ Compiled files the app ships, such as native modules or Python bytecode.
 
 ### runtime_downloads {.field}
 
-Code the app downloads and runs while it runs.
+Code the project downloads and runs while it runs.
 
 | Field | Required | What it says |
 |---|---|---|
@@ -172,11 +172,11 @@ Code the app downloads and runs while it runs.
 | `kind` | yes | `python_package`, `javascript`, `script`, `lua` or `binary` |
 | `destination` or `destination_set_by` | one of them | Where it comes from: a host or URL, or who supplies the address, as in connections |
 | `setting` | when `destination_set_by` is `setting` | The setting's name |
-| `pinned` | yes | `true` when the app asks for one exact version or checks a checksum |
+| `pinned` | yes | `true` when the project asks for one exact version or checks a checksum |
 
 ### generated_files {.field}
 
-Files the app writes outside its own storage, such as a card it copies into `www/`. Each entry has the `path`.
+Files the project writes outside its own storage, such as a card it copies into `www/`. Each entry has the `path`.
 
 ## An example file {#example}
 

@@ -23,7 +23,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 DEST = SITE / "content" / "docs"
-REPO_URL = "https://github.com/SeriesOfTubez/ha-barkley"
+REPO_URL = "https://github.com/ha-barkley/ha-barkley"
 
 PICTURE = re.compile(
     r'<picture><source media="\(prefers-color-scheme: dark\)" srcset="images/([a-z0-9-]+)-dark\.png">'
